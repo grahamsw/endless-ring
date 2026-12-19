@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+.firebaserc
+.gcloudignore
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/

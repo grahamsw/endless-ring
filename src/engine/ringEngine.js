@@ -1,0 +1,687 @@
+/**
+ * The Endless Ring — Generative Leitmotif Engine
+ *
+ * Schedules 1–4 overlapping polyphonic Wagner leitmotifs with:
+ * - Precision Web Audio lookahead clock
+ * - Smart harmonic transposition & Wagnerian chromatic-mediant key drift
+ * - Independent rubato (tempo breathing) & dynamic swells
+ * - Smooth per-slot stereo panning and gain crossfading
+ * - Interactive summoning, locking, and instrument switching
+ */
+
+import {
+  INSTRUMENTS,
+  createHallReverb,
+  createRhinePedal,
+  playOrchestralNote,
+} from './instruments.js';
+
+export const PITCH_NAMES = [
+  'C', 'D♭', 'D', 'E♭', 'E', 'F',
+  'G♭', 'G', 'A♭', 'A', 'B♭', 'B',
+];
+
+const PAN_POSITIONS = [-0.42, 0.42, -0.18, 0.22];
+
+// Lookahead scheduling constants
+const SCHEDULER_INTERVAL_MS = 40;
+const LOOKAHEAD_SEC = 0.16;
+
+export class RingEngine {
+  constructor(motives, callbacks = {}) {
+    this.motives = motives;
+    this.motifById = new Map(motives.map((m) => [m.id, m]));
+    this.onStateChange = callbacks.onStateChange || (() => {});
+    this.onNoteEvent = callbacks.onNoteEvent || (() => {});
+    this.onTransition = callbacks.onTransition || (() => {});
+
+    // Audio graph
+    this.ctx = null;
+    this.masterGain = null;
+    this.dryBus = null;
+    this.wetBus = null;
+    this.pedal = null;
+
+    // Playback state
+    this.isPlaying = false;
+    this.schedulerTimer = null;
+    this.elapsedSeconds = 0;
+    this.lastTickTime = null;
+
+    // Generative parameters (user-controllable)
+    this.drama = 0.42;           // 0 = Pastoral Rhine, 0.5 = Heroic, 1 = Twilight/Doom
+    this.targetDensity = 2;      // 1..4 simultaneous motif slots
+    this.tempoMultiplier = 1.0;  // 0.55..1.45
+    this.dwellSeconds = 24;      // 6..90s average stay before switching
+    this.dwellVariance = 0.72;   // 0..1 heavy-tailed variation (some motifs linger 3x-4.5x)
+    this.modulationMode = 'wagnerian'; // 'wagnerian' | 'fifths' | 'locked'
+    this.pedalEnabled = true;
+    this.masterVolume = 0.78;
+
+    // Evolving musical state
+    this.targetPitch = 3; // E♭ — the primordial key of Das Rheingold
+    this.baseBpm = 96;
+    this.currentBpm = 96;
+    this.dynamicLevel = 0.62; // 0.3..1.0
+    this.driftPhaseTempo = Math.random() * Math.PI * 2;
+    this.driftPhaseDyn = Math.random() * Math.PI * 2;
+    this.nextModulationAt = 0;
+    this.nextSlotId = 1;
+
+    // Active motif slots & recent history
+    this.slots = [];
+    this.recentMotifIds = [];
+  }
+
+  ensureAudio() {
+    if (this.ctx) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AudioCtx();
+
+    // Master limiter/compressor to prevent clipping during 4-voice Wagnerian swells
+    const compressor = this.ctx.createDynamicsCompressor();
+    compressor.threshold.value = -14;
+    compressor.knee.value = 18;
+    compressor.ratio.value = 4;
+    compressor.attack.value = 0.015;
+    compressor.release.value = 0.25;
+
+    this.masterGain = this.ctx.createGain();
+    this.masterGain.gain.value = this.masterVolume;
+
+    this.dryBus = this.ctx.createGain();
+    this.dryBus.gain.value = 0.64;
+
+    this.wetBus = this.ctx.createGain();
+    this.wetBus.gain.value = 0.52;
+
+    const reverb = createHallReverb(this.ctx, 3.4, 2.5);
+
+    this.dryBus.connect(compressor);
+    this.wetBus.connect(reverb).connect(compressor);
+    compressor.connect(this.masterGain).connect(this.ctx.destination);
+
+    this.pedal = createRhinePedal(this.ctx, this.wetBus);
+  }
+
+  async start() {
+    this.ensureAudio();
+    if (this.ctx.state === 'suspended') {
+      await this.ctx.resume();
+    }
+    if (this.isPlaying) return;
+
+    this.isPlaying = true;
+    this.lastTickTime = performance.now();
+    this.nextModulationAt = this.ctx.currentTime + 28 + Math.random() * 18;
+
+    if (this.pedal) {
+      this.pedal.start(this.targetPitch);
+      this.pedal.setEnabled(this.pedalEnabled, true);
+    }
+
+    // Seed initial slots if empty
+    if (this.slots.length === 0) {
+      // Open with Nature or The Rhine if drama is low/medium, or Hunding/Erda if high
+      const opener = this.pickNextMotif(null, true);
+      this.spawnSlot(opener, { fadeInSec: 2.2 });
+      if (this.targetDensity >= 2) {
+        const second = this.pickNextMotif(opener, false);
+        this.spawnSlot(second, {
+          delaySec: 2.8,
+          fadeInSec: 3.4,
+        });
+      }
+    } else {
+      // Restore paused slot gains
+      const now = this.ctx.currentTime;
+      for (const slot of this.slots) {
+        slot.lastScheduledBeat = slot.currentBeat;
+        slot.nextBeatTime = now + 0.08;
+        if (!slot.fadingOut) {
+          slot.gainNode.gain.setTargetAtTime(slot.targetGain, now, 0.5);
+        }
+      }
+    }
+
+    this.schedulerTimer = window.setInterval(() => this.tick(), SCHEDULER_INTERVAL_MS);
+    this.emitState();
+  }
+
+  pause() {
+    if (!this.isPlaying) return;
+    this.isPlaying = false;
+    if (this.schedulerTimer) {
+      clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
+    }
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      for (const slot of this.slots) {
+        slot.gainNode.gain.setTargetAtTime(0.0001, now, 0.18);
+      }
+      if (this.pedal) {
+        this.pedal.stop();
+      }
+    }
+    this.emitState();
+  }
+
+  toggle() {
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      this.start();
+    }
+  }
+
+  setVolume(v) {
+    this.masterVolume = Math.max(0, Math.min(1, v));
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setTargetAtTime(this.masterVolume, this.ctx.currentTime, 0.06);
+    }
+  }
+
+  setDrama(d) {
+    this.drama = Math.max(0, Math.min(1, d));
+    this.emitState();
+  }
+
+  setDensity(n) {
+    this.targetDensity = Math.max(1, Math.min(4, Math.round(n)));
+    if (this.isPlaying) {
+      this.reconcileDensity();
+    }
+    this.emitState();
+  }
+
+  setTempoMultiplier(m) {
+    this.tempoMultiplier = Math.max(0.55, Math.min(1.45, m));
+    this.emitState();
+  }
+
+  setDwellSeconds(sec) {
+    this.dwellSeconds = Math.max(6, Math.min(120, Number(sec) || 24));
+    // Re-roll remaining cycles for unlocked active slots so changes feel responsive
+    for (const slot of this.slots) {
+      if (!slot.fadingOut && !slot.locked) {
+        const nextTotal = this.sampleSlotCycles(slot.motif);
+        slot.cyclesTotal = Math.max(slot.cycleCount + 1, nextTotal);
+        slot.cyclesRemaining = Math.max(1, slot.cyclesTotal - slot.cycleCount);
+      }
+    }
+    this.emitState();
+  }
+
+  setDwellVariance(v) {
+    this.dwellVariance = Math.max(0, Math.min(1, Number(v) || 0));
+    this.emitState();
+  }
+
+  /**
+   * Samples how many cycles a motif should linger using a right-skewed
+   * log-normal distribution so occasional motifs settle in for a long,
+   * hypnotic stretch while others pass through more briefly.
+   */
+  sampleSlotCycles(motif) {
+    const secPerBeatGlobal = 60 / Math.max(40, this.currentBpm);
+    const motifTempoRatio = motif.bpm / 120;
+    const blendedRatio = 0.55 + 0.45 * Math.min(1.4, Math.max(0.65, motifTempoRatio));
+    const cycleSec = Math.max(2.0, motif.totalBeats * (secPerBeatGlobal / blendedRatio));
+
+    let factor = 1.0;
+    if (this.dwellVariance > 0.01) {
+      // Box-Muller normal sample -> right-skewed log-normal multiplier
+      const u1 = Math.max(1e-6, Math.random());
+      const u2 = Math.random();
+      const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      const sigma = this.dwellVariance * 0.92;
+      factor = Math.exp(z * sigma);
+      // Allow occasional very long lingers (up to 4.5x) when variance is high
+      factor = Math.max(0.32, Math.min(4.5, factor));
+    }
+
+    const targetSec = this.dwellSeconds * factor;
+    return Math.max(1, Math.min(24, Math.round(targetSec / cycleSec)));
+  }
+
+  sampleCrossfadeSec() {
+    const base = 1.8 + Math.min(4.2, this.dwellSeconds / 18);
+    const jitter = 1 + (Math.random() - 0.5) * 0.5 * this.dwellVariance;
+    return Math.max(1.2, Math.min(7.5, base * jitter));
+  }
+
+  setModulationMode(mode) {
+    this.modulationMode = mode;
+    this.emitState();
+  }
+
+  setPedalEnabled(on) {
+    this.pedalEnabled = !!on;
+    if (this.pedal) {
+      this.pedal.setEnabled(this.pedalEnabled, this.isPlaying);
+    }
+    this.emitState();
+  }
+
+  /**
+   * Summons a specific motif immediately into the orchestra.
+   */
+  async summonMotif(motifId) {
+    const motif = this.motifById.get(motifId);
+    if (!motif) return;
+
+    if (!this.isPlaying) {
+      this.ensureAudio();
+      if (this.ctx.state === 'suspended') {
+        await this.ctx.resume();
+      }
+      this.isPlaying = true;
+      this.lastTickTime = performance.now();
+      this.nextModulationAt = this.ctx.currentTime + 28 + Math.random() * 18;
+      if (this.pedal) {
+        this.pedal.start(this.targetPitch);
+        this.pedal.setEnabled(this.pedalEnabled, true);
+      }
+      this.schedulerTimer = window.setInterval(() => this.tick(), SCHEDULER_INTERVAL_MS);
+    }
+
+    // If motif is already active and not fading out, just boost/refresh its cycles
+    const existing = this.slots.find((s) => s.motif.id === motifId && !s.fadingOut);
+    if (existing) {
+      existing.cyclesRemaining = Math.max(existing.cyclesRemaining, 2);
+      this.emitState();
+      return;
+    }
+
+    const active = this.slots.filter((s) => !s.fadingOut);
+    let sourceMotifId = null;
+    if (active.length >= this.targetDensity) {
+      // Fade out the oldest unlocked slot
+      const victim = active.find((s) => !s.locked) || active[0];
+      if (victim) {
+        sourceMotifId = victim.motif.id;
+        this.fadeOutSlot(victim, 2.4);
+      }
+    } else if (active.length > 0) {
+      sourceMotifId = active[active.length - 1].motif.id;
+    }
+
+    this.spawnSlot(motif, { fadeInSec: 1.6 });
+    if (sourceMotifId) {
+      this.onTransition({ fromId: sourceMotifId, toId: motif.id });
+    }
+    this.emitState();
+  }
+
+  dismissSlot(slotId) {
+    const slot = this.slots.find((s) => s.id === slotId && !s.fadingOut);
+    if (!slot) return;
+    slot.locked = false;
+    this.fadeOutSlot(slot, 1.4);
+    this.emitState();
+  }
+
+  toggleLockSlot(slotId) {
+    const slot = this.slots.find((s) => s.id === slotId);
+    if (!slot) return;
+    slot.locked = !slot.locked;
+    this.emitState();
+  }
+
+  cycleSlotInstrument(slotId) {
+    const slot = this.slots.find((s) => s.id === slotId);
+    if (!slot) return;
+    const idx = INSTRUMENTS.indexOf(slot.instrument);
+    slot.instrument = INSTRUMENTS[(idx + 1) % INSTRUMENTS.length];
+    this.emitState();
+  }
+
+  triggerCrossfade() {
+    if (!this.isPlaying) {
+      this.start();
+      return;
+    }
+    const active = this.slots.filter((s) => !s.fadingOut);
+    const victim = active.find((s) => !s.locked) || active[0];
+    const next = this.pickNextMotif(victim ? victim.motif : null, false);
+    if (victim) {
+      this.fadeOutSlot(victim, 2.6);
+    }
+    this.spawnSlot(next, { fadeInSec: 2.4 });
+    if (victim) {
+      this.onTransition({ fromId: victim.motif.id, toId: next.id });
+    }
+    this.emitState();
+  }
+
+  modulateNow() {
+    if (!this.ctx) {
+      this.targetPitch = (this.targetPitch + 4) % 12;
+      this.emitState();
+      return;
+    }
+    const steps = this.modulationMode === 'fifths'
+      ? [7, 5]
+      : [3, 4, 8, 9, 7, 5]; // chromatic mediants + fifths
+    const delta = steps[Math.floor(Math.random() * steps.length)];
+    this.targetPitch = (this.targetPitch + delta) % 12;
+    this.nextModulationAt = this.ctx.currentTime + 26 + Math.random() * 20;
+
+    if (this.pedal) {
+      this.pedal.setPitchClass(this.targetPitch, this.ctx.currentTime);
+    }
+    // Gently update active unlocked slots' transposition on their next note
+    for (const slot of this.slots) {
+      slot.semitoneShift = this.computeTransposition(slot.motif, this.targetPitch);
+      slot.keyLabel = `${PITCH_NAMES[this.targetPitch]} ${slot.motif.key.includes('minor') ? 'minor' : 'major'}`;
+    }
+    this.emitState();
+  }
+
+  computeTransposition(motif, targetPitch) {
+    let shift = ((targetPitch - motif.transpose) % 12 + 12) % 12;
+    if (shift > 5) shift -= 12; // keep within [-6, +5]
+
+    // Keep median pitch in a comfortable orchestral sweet spot (MIDI 46..76)
+    const [minP, maxP] = motif.pitchRange;
+    const median = (minP + maxP) / 2 + shift;
+    if (median < 44) shift += 12;
+    if (median > 78) shift -= 12;
+    return shift;
+  }
+
+  pickNextMotif(referenceMotif, isOpener = false) {
+    const activeIds = new Set(this.slots.filter((s) => !s.fadingOut).map((s) => s.motif.id));
+
+    if (isOpener && this.drama < 0.6) {
+      const openings = ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'];
+      const pick = openings[Math.floor(Math.random() * openings.length)];
+      if (this.motifById.has(pick)) return this.motifById.get(pick);
+    }
+
+    const candidates = this.motives.filter((m) => !activeIds.has(m.id));
+    const pool = candidates.length > 0 ? candidates : this.motives;
+
+    let totalWeight = 0;
+    const weighted = pool.map((m) => {
+      // Mood proximity to drama dial
+      const moodDist = Math.abs(m.mood - this.drama);
+      let w = Math.exp(-moodDist * 3.2) + 0.12;
+
+      // Prefer compatible meter feel when layering
+      if (referenceMotif && m.meterGroup === referenceMotif.meterGroup) {
+        w *= 1.65;
+      }
+
+      // Recency penalty so the endless ring stays varied
+      const recentIdx = this.recentMotifIds.indexOf(m.id);
+      if (recentIdx !== -1) {
+        w *= 0.25 + (recentIdx / Math.max(1, this.recentMotifIds.length)) * 0.4;
+      }
+
+      totalWeight += w;
+      return { motif: m, weight: w };
+    });
+
+    let r = Math.random() * totalWeight;
+    for (const item of weighted) {
+      r -= item.weight;
+      if (r <= 0) return item.motif;
+    }
+    return weighted[weighted.length - 1].motif;
+  }
+
+  spawnSlot(motif, { delaySec = 0.08, fadeInSec = 2.4 } = {}) {
+    const now = this.ctx.currentTime;
+    const slotIndex = this.slots.length % PAN_POSITIONS.length;
+
+    const gainNode = this.ctx.createGain();
+    gainNode.gain.setValueAtTime(0.0001, now);
+
+    const panner = this.ctx.createStereoPanner();
+    panner.pan.setValueAtTime(PAN_POSITIONS[slotIndex] + (Math.random() * 0.14 - 0.07), now);
+
+    gainNode.connect(panner);
+    panner.connect(this.dryBus);
+    panner.connect(this.wetBus);
+
+    const targetGain = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
+    gainNode.gain.setValueAtTime(0.0001, now + delaySec);
+    gainNode.gain.linearRampToValueAtTime(targetGain, now + delaySec + fadeInSec);
+
+    // Sample how many cycles this motif lingers using Persistence & heavy-tailed Variation
+    const cycles = this.sampleSlotCycles(motif);
+
+    const slot = {
+      id: this.nextSlotId++,
+      motif,
+      instrument: motif.defaultInstrument || 'strings',
+      semitoneShift: this.computeTransposition(motif, this.targetPitch),
+      keyLabel: `${PITCH_NAMES[this.targetPitch]} ${motif.key.includes('minor') ? 'minor' : 'major'}`,
+      gainNode,
+      panner,
+      targetGain,
+      locked: false,
+      fadingOut: false,
+      fadeOutEndTime: null,
+      // Scheduling cursor in motif-local beats
+      currentBeat: 0,
+      lastScheduledBeat: -0.0001,
+      nextBeatTime: now + delaySec,
+      cyclesTotal: cycles,
+      cyclesRemaining: cycles,
+      cycleCount: 0,
+      progress: 0,
+    };
+
+    this.slots.push(slot);
+
+    // Track recency
+    this.recentMotifIds = [motif.id, ...this.recentMotifIds.filter((id) => id !== motif.id)].slice(0, 24);
+    return slot;
+  }
+
+  fadeOutSlot(slot, fadeSec = 2.6) {
+    if (slot.fadingOut) return;
+    slot.fadingOut = true;
+    const now = this.ctx.currentTime;
+    slot.gainNode.gain.cancelScheduledValues(now);
+    slot.gainNode.gain.setValueAtTime(Math.max(0.001, slot.gainNode.gain.value), now);
+    slot.gainNode.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+    slot.fadeOutEndTime = now + fadeSec + 0.15;
+  }
+
+  reconcileDensity() {
+    const active = this.slots.filter((s) => !s.fadingOut);
+    if (active.length < this.targetDensity) {
+      const ref = active[active.length - 1]?.motif || null;
+      const next = this.pickNextMotif(ref, false);
+      this.spawnSlot(next, { fadeInSec: 2.8 });
+    } else if (active.length > this.targetDensity) {
+      const excess = active.length - this.targetDensity;
+      const unlocked = active.filter((s) => !s.locked);
+      for (let i = 0; i < Math.min(excess, unlocked.length); i++) {
+        this.fadeOutSlot(unlocked[i], 2.2);
+      }
+    }
+    // Rebalance active slot target gains
+    const now = this.ctx.currentTime;
+    const newTarget = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
+    for (const s of this.slots) {
+      if (!s.fadingOut) {
+        s.targetGain = newTarget;
+        s.gainNode.gain.setTargetAtTime(newTarget, now, 0.8);
+      }
+    }
+  }
+
+  getDynamicMark() {
+    const d = this.dynamicLevel;
+    if (d < 0.42) return 'pp';
+    if (d < 0.56) return 'p';
+    if (d < 0.68) return 'mp';
+    if (d < 0.80) return 'mf';
+    if (d < 0.90) return 'f';
+    return 'ff';
+  }
+
+  tick() {
+    if (!this.isPlaying || !this.ctx) return;
+
+    const nowPerf = performance.now();
+    const dtSec = Math.min(0.25, (nowPerf - (this.lastTickTime || nowPerf)) / 1000);
+    this.lastTickTime = nowPerf;
+    this.elapsedSeconds += dtSec;
+
+    // Independent organic rubato & dynamic swells
+    this.driftPhaseTempo += dtSec * 0.085;
+    this.driftPhaseDyn += dtSec * 0.055;
+    const rubatoFactor = 1 + Math.sin(this.driftPhaseTempo) * 0.09 + Math.sin(this.driftPhaseTempo * 0.43) * 0.04;
+    this.currentBpm = Math.round(this.baseBpm * this.tempoMultiplier * rubatoFactor);
+
+    const dynBase = 0.52 + this.drama * 0.24;
+    this.dynamicLevel = Math.max(
+      0.34,
+      Math.min(0.98, dynBase + Math.sin(this.driftPhaseDyn) * 0.16 + Math.cos(this.driftPhaseDyn * 0.61) * 0.07)
+    );
+
+    const now = this.ctx.currentTime;
+    const horizon = now + LOOKAHEAD_SEC;
+
+    // Periodic Wagnerian key modulation
+    if (this.modulationMode !== 'locked' && now >= this.nextModulationAt) {
+      this.modulateNow();
+    }
+
+    // Remove finished faded-out slots
+    const beforeLen = this.slots.length;
+    this.slots = this.slots.filter((slot) => {
+      if (slot.fadingOut && slot.fadeOutEndTime && now >= slot.fadeOutEndTime) {
+        try {
+          slot.gainNode.disconnect();
+          slot.panner.disconnect();
+        } catch (_) {}
+        return false;
+      }
+      return true;
+    });
+
+    // Ensure density is maintained
+    const activeCount = this.slots.filter((s) => !s.fadingOut).length;
+    if (activeCount < this.targetDensity) {
+      this.reconcileDensity();
+    }
+
+    // Schedule upcoming events for every slot
+    const secPerBeatGlobal = 60 / Math.max(40, this.currentBpm);
+    let stateDirty = this.slots.length !== beforeLen;
+
+    for (const slot of this.slots) {
+      // Scale motif tempo gently toward global tempo so disparate motifs blend naturally
+      const motifTempoRatio = slot.motif.bpm / 120;
+      const blendedRatio = 0.55 + 0.45 * Math.min(1.4, Math.max(0.65, motifTempoRatio));
+      const secPerBeat = secPerBeatGlobal / blendedRatio;
+
+      while (slot.nextBeatTime < horizon) {
+        const stepBeats = 0.125; // 32nd-note scheduling resolution
+        const windowStart = slot.lastScheduledBeat;
+        const windowEnd = slot.currentBeat + stepBeats;
+
+        for (const part of slot.motif.parts) {
+          for (const ev of part.events) {
+            if (ev.beat > windowStart && ev.beat <= windowEnd) {
+              const offsetBeats = Math.max(0, ev.beat - slot.currentBeat);
+              const eventTime = slot.nextBeatTime + offsetBeats * secPerBeat;
+              const eventDur = ev.dur * secPerBeat * 0.96;
+              const transposed = ev.midi.map((m) => m + slot.semitoneShift);
+
+              playOrchestralNote(this.ctx, slot.gainNode, {
+                instrument: slot.instrument,
+                midiNotes: transposed,
+                startTime: eventTime,
+                duration: eventDur,
+                velocity: this.dynamicLevel,
+                brightness: 0.35 + this.drama * 0.55,
+              });
+
+              this.onNoteEvent({
+                motifId: slot.motif.id,
+                slotId: slot.id,
+                instrument: slot.instrument,
+                midi: transposed,
+                velocity: this.dynamicLevel,
+              });
+            }
+          }
+        }
+
+        slot.lastScheduledBeat = windowEnd;
+        slot.currentBeat = windowEnd;
+        slot.nextBeatTime += stepBeats * secPerBeat;
+        slot.progress = Math.min(1, slot.currentBeat / Math.max(1, slot.motif.totalBeats));
+
+        // End of motif cycle
+        if (slot.currentBeat >= slot.motif.totalBeats) {
+          slot.currentBeat = 0;
+          slot.lastScheduledBeat = -0.0001;
+          slot.cycleCount += 1;
+          stateDirty = true;
+
+          if (!slot.locked && !slot.fadingOut) {
+            slot.cyclesRemaining -= 1;
+            if (slot.cyclesRemaining <= 0) {
+              // Crossfade smoothly to a new motif
+              const nextMotif = this.pickNextMotif(slot.motif, false);
+              const xfade = this.sampleCrossfadeSec();
+              this.fadeOutSlot(slot, xfade);
+              this.spawnSlot(nextMotif, { fadeInSec: xfade * 0.9 });
+              this.onTransition({ fromId: slot.motif.id, toId: nextMotif.id });
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    if (stateDirty) {
+      this.emitState();
+    }
+  }
+
+  getSnapshot() {
+    return {
+      isPlaying: this.isPlaying,
+      elapsedSeconds: this.elapsedSeconds,
+      targetPitch: this.targetPitch,
+      keyName: `${PITCH_NAMES[this.targetPitch]} major`,
+      currentBpm: this.currentBpm,
+      dynamicMark: this.getDynamicMark(),
+      dynamicLevel: this.dynamicLevel,
+      drama: this.drama,
+      targetDensity: this.targetDensity,
+      dwellSeconds: this.dwellSeconds,
+      dwellVariance: this.dwellVariance,
+      modulationMode: this.modulationMode,
+      pedalEnabled: this.pedalEnabled,
+      slots: this.slots.map((s) => ({
+        id: s.id,
+        motifId: s.motif.id,
+        exNumber: s.motif.exNumber,
+        name: s.motif.name,
+        family: s.motif.family,
+        instrument: s.instrument,
+        keyLabel: s.keyLabel,
+        locked: s.locked,
+        fadingOut: s.fadingOut,
+        progress: s.progress,
+        cycleCount: s.cycleCount,
+        cyclesTotal: s.cyclesTotal,
+      })),
+    };
+  }
+
+  emitState() {
+    this.onStateChange(this.getSnapshot());
+  }
+}

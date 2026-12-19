@@ -1,0 +1,352 @@
+import { RingEngine } from './engine/ringEngine.js';
+import { INSTRUMENT_LABELS } from './engine/instruments.js';
+import { ConstellationView } from './ui/constellation.js';
+
+const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
+
+async function boot() {
+  const res = await fetch('./data/motives.json');
+  if (!res.ok) {
+    throw new Error(`Failed to load motives.json (${res.status})`);
+  }
+  const motives = await res.json();
+
+  // DOM references
+  const canvas = document.getElementById('constellation-canvas');
+  const centerOverlay = document.getElementById('center-overlay');
+  const heroPlayBtn = document.getElementById('hero-play-btn');
+  const playPauseBtn = document.getElementById('play-pause-btn');
+  const playPauseIcon = document.getElementById('play-pause-icon');
+  const playPauseText = document.getElementById('play-pause-text');
+  const crossfadeBtn = document.getElementById('next-transition-btn');
+  const modulateBtn = document.getElementById('modulate-btn');
+
+  const hudKey = document.getElementById('hud-key');
+  const hudBpm = document.getElementById('hud-bpm');
+  const hudDynamic = document.getElementById('hud-dynamic');
+  const elapsedEl = document.getElementById('elapsed-time');
+  const percentEl = document.getElementById('ring-percent');
+  const activeSlotsEl = document.getElementById('active-slots');
+
+  const dramaSlider = document.getElementById('drama-slider');
+  const dramaLabel = document.getElementById('drama-label');
+  const densitySlider = document.getElementById('density-slider');
+  const densityLabel = document.getElementById('density-label');
+  const tempoSlider = document.getElementById('tempo-slider');
+  const tempoLabel = document.getElementById('tempo-label');
+  const dwellSlider = document.getElementById('dwell-slider');
+  const dwellLabel = document.getElementById('dwell-label');
+  const varianceSlider = document.getElementById('variance-slider');
+  const varianceLabel = document.getElementById('variance-label');
+  const modulationSelect = document.getElementById('modulation-select');
+  const pedalToggle = document.getElementById('pedal-toggle');
+  const volumeSlider = document.getElementById('volume-slider');
+
+  const tooltip = document.getElementById('motif-tooltip');
+  const tooltipEx = document.getElementById('tooltip-ex');
+  const tooltipOpera = document.getElementById('tooltip-opera');
+  const tooltipName = document.getElementById('tooltip-name');
+  const tooltipDesc = document.getElementById('tooltip-desc');
+  const tooltipKey = document.getElementById('tooltip-key');
+  const tooltipMeter = document.getElementById('tooltip-meter');
+  const tooltipInst = document.getElementById('tooltip-inst');
+
+  const toggleCatalogBtn = document.getElementById('toggle-catalog-btn');
+  const catalogCountLabel = document.getElementById('catalog-count-label');
+  const drawerSubtitle = document.getElementById('drawer-subtitle');
+  const closeCatalogBtn = document.getElementById('close-catalog-btn');
+  const catalogDrawer = document.getElementById('catalog-drawer');
+  const catalogSearch = document.getElementById('catalog-search');
+  const catalogList = document.getElementById('catalog-list');
+
+  if (catalogCountLabel) {
+    catalogCountLabel.textContent = `${motives.length} Motifs`;
+  }
+  if (drawerSubtitle) {
+    drawerSubtitle.textContent = `${motives.length} motifs from Der Ring des Nibelungen — click any to summon`;
+  }
+
+  let constellation = null;
+  let lastSnapshot = null;
+
+  const engine = new RingEngine(motives, {
+    onStateChange(snapshot) {
+      lastSnapshot = snapshot;
+      renderState(snapshot);
+    },
+    onNoteEvent(ev) {
+      if (constellation) {
+        constellation.triggerNotePulse(ev.motifId, ev.velocity);
+      }
+    },
+    onTransition({ fromId, toId }) {
+      if (constellation) {
+        constellation.triggerTransition(fromId, toId);
+      }
+    },
+  });
+
+  const formatMotifCode = (m) =>
+    typeof m.exNumber === 'number' ? `Ex.${m.exNumber}` : String(m.exNumber);
+
+  constellation = new ConstellationView(canvas, motives, {
+    onSummon(motifId) {
+      engine.summonMotif(motifId);
+    },
+    onHover(motif, clientX, clientY) {
+      if (!motif) {
+        tooltip.hidden = true;
+        return;
+      }
+      tooltipEx.textContent = formatMotifCode(motif);
+      tooltipOpera.textContent = motif.opera;
+      tooltipName.textContent = motif.name;
+      tooltipDesc.textContent = motif.description;
+      tooltipKey.textContent = motif.key;
+      tooltipMeter.textContent = `${motif.timeSignature[0]}/${motif.timeSignature[1]}`;
+      tooltipInst.textContent = INSTRUMENT_LABELS[motif.defaultInstrument] || motif.defaultInstrument;
+
+      const stageRect = canvas.parentElement.getBoundingClientRect();
+      const relX = clientX - stageRect.left;
+      const relY = clientY - stageRect.top;
+      const tipW = 260;
+      const tipH = 155;
+      const left = relX + 18 + tipW > stageRect.width ? relX - tipW - 14 : relX + 18;
+      const top = relY + 14 + tipH > stageRect.height ? relY - tipH - 12 : relY + 14;
+      tooltip.style.left = `${Math.max(10, left)}px`;
+      tooltip.style.top = `${Math.max(10, top)}px`;
+      tooltip.hidden = false;
+    },
+  });
+
+  // Build catalog drawer rows with live search
+  function buildCatalog(query = '') {
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? motives.filter((m) =>
+          m.name.toLowerCase().includes(q) ||
+          m.opera.toLowerCase().includes(q) ||
+          m.family.toLowerCase().includes(q) ||
+          String(m.exNumber).toLowerCase().includes(q)
+        )
+      : motives;
+
+    catalogList.innerHTML = '';
+    const activeIds = new Set(
+      (lastSnapshot?.slots || []).filter((s) => !s.fadingOut).map((s) => s.motifId)
+    );
+
+    for (const m of filtered) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `catalog-row${activeIds.has(m.id) ? ' is-active' : ''}`;
+      btn.dataset.motifId = m.id;
+      btn.innerHTML = `
+        <div class="catalog-row-left">
+          <i class="dot dot-${m.family}"></i>
+          <div>
+            <div class="catalog-row-title">${m.name}</div>
+            <div class="catalog-row-meta">${m.opera} · ${m.key} · ${m.timeSignature[0]}/${m.timeSignature[1]}</div>
+          </div>
+        </div>
+        <span class="catalog-row-ex">${formatMotifCode(m)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        engine.summonMotif(m.id);
+      });
+      catalogList.appendChild(btn);
+    }
+  }
+  buildCatalog();
+
+  if (catalogSearch) {
+    catalogSearch.addEventListener('input', (e) => {
+      buildCatalog(e.target.value);
+    });
+  }
+
+  function formatElapsed(sec) {
+    const total = Math.floor(sec);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':');
+  }
+
+  function renderState(snapshot) {
+    if (constellation) {
+      constellation.updateFromEngine(snapshot);
+    }
+
+    centerOverlay.classList.toggle('is-hidden', snapshot.isPlaying);
+    playPauseIcon.textContent = snapshot.isPlaying ? '❚❚' : '▶';
+    playPauseText.textContent = snapshot.isPlaying ? 'Pause' : 'Play';
+
+    hudKey.textContent = snapshot.keyName;
+    hudBpm.textContent = `${snapshot.currentBpm} BPM`;
+    hudDynamic.textContent = snapshot.dynamicMark;
+
+    // Update active slots strip
+    if (snapshot.slots.length === 0) {
+      activeSlotsEl.innerHTML =
+        '<div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif above.</div>';
+    } else {
+      activeSlotsEl.innerHTML = '';
+      for (const slot of snapshot.slots) {
+        const pill = document.createElement('div');
+        pill.className = `slot-pill${slot.fadingOut ? ' is-fading' : ''}${slot.locked ? ' is-locked' : ''}`;
+        const cycleBadge = slot.locked
+          ? '∞'
+          : `${Math.min(slot.cycleCount + 1, slot.cyclesTotal || 1)}/${slot.cyclesTotal || 1}`;
+        pill.innerHTML = `
+          <i class="dot dot-${slot.family}"></i>
+          <div class="slot-info">
+            <div class="slot-title-row">
+              <span class="slot-ex">${formatMotifCode(slot)}</span>
+              <span class="slot-name">${slot.name}</span>
+            </div>
+            <div class="slot-meta-row">
+              <button type="button" class="slot-inst-btn" title="Click to switch orchestral section">${INSTRUMENT_LABELS[slot.instrument] || slot.instrument}</button>
+              <span>· ${slot.keyLabel}</span>
+              <span class="mono-readout" title="Current repetition of planned stay">· ${cycleBadge}</span>
+            </div>
+          </div>
+          <div class="slot-actions">
+            <button type="button" class="slot-action-btn lock-btn${slot.locked ? ' active' : ''}" title="${slot.locked ? 'Unlock motif' : 'Pin motif in mix'}">
+              ${slot.locked ? '★' : '☆'}
+            </button>
+            <button type="button" class="slot-action-btn dismiss-btn" title="Fade out this motif">✕</button>
+          </div>
+        `;
+        pill.querySelector('.slot-inst-btn').addEventListener('click', () => {
+          engine.cycleSlotInstrument(slot.id);
+        });
+        pill.querySelector('.lock-btn').addEventListener('click', () => {
+          engine.toggleLockSlot(slot.id);
+        });
+        pill.querySelector('.dismiss-btn').addEventListener('click', () => {
+          engine.dismissSlot(slot.id);
+        });
+        activeSlotsEl.appendChild(pill);
+      }
+    }
+
+    // Highlight active rows in catalog
+    const activeIds = new Set(snapshot.slots.filter((s) => !s.fadingOut).map((s) => s.motifId));
+    for (const row of catalogList.querySelectorAll('.catalog-row')) {
+      row.classList.toggle('is-active', activeIds.has(row.dataset.motifId));
+    }
+  }
+
+  // Smooth telemetry update (elapsed timer, live BPM/dynamic/progress)
+  window.setInterval(() => {
+    const snap = engine.getSnapshot();
+    if (constellation) {
+      constellation.updateFromEngine(snap);
+    }
+    hudBpm.textContent = `${snap.currentBpm} BPM`;
+    hudDynamic.textContent = snap.dynamicMark;
+    elapsedEl.textContent = formatElapsed(snap.elapsedSeconds);
+    const pct = (snap.elapsedSeconds / FULL_RING_SECONDS) * 100;
+    percentEl.textContent = `${pct.toFixed(3)}% of a Ring · ∞% remaining`;
+  }, 250);
+
+  // Transport controls
+  heroPlayBtn.addEventListener('click', () => engine.start());
+  playPauseBtn.addEventListener('click', () => engine.toggle());
+  crossfadeBtn.addEventListener('click', () => engine.triggerCrossfade());
+  modulateBtn.addEventListener('click', () => engine.modulateNow());
+
+  // Conducting sliders
+  dramaSlider.addEventListener('input', (e) => {
+    const val = Number(e.target.value) / 100;
+    engine.setDrama(val);
+    dramaLabel.textContent =
+      val < 0.25 ? 'Pastoral Rhine' :
+      val < 0.52 ? 'Balanced' :
+      val < 0.78 ? 'Heroic' : 'Götterdämmerung';
+  });
+
+  densitySlider.addEventListener('input', (e) => {
+    const n = Number(e.target.value);
+    densityLabel.textContent = String(n);
+    engine.setDensity(n);
+  });
+
+  tempoSlider.addEventListener('input', (e) => {
+    const mult = Number(e.target.value);
+    tempoLabel.textContent = `${mult.toFixed(2).replace(/0$/, '')}×`;
+    engine.setTempoMultiplier(mult);
+  });
+
+  dwellSlider.addEventListener('input', (e) => {
+    const sec = Number(e.target.value);
+    dwellLabel.textContent = `${sec}s`;
+    engine.setDwellSeconds(sec);
+  });
+
+  varianceSlider.addEventListener('input', (e) => {
+    const v = Number(e.target.value) / 100;
+    engine.setDwellVariance(v);
+    varianceLabel.textContent =
+      v < 0.15 ? 'Steady' :
+      v < 0.50 ? 'Gentle' :
+      v < 0.82 ? 'Organic' : 'Wild';
+  });
+
+  modulationSelect.addEventListener('change', (e) => {
+    engine.setModulationMode(e.target.value);
+  });
+
+  pedalToggle.addEventListener('change', (e) => {
+    engine.setPedalEnabled(e.target.checked);
+  });
+
+  volumeSlider.addEventListener('input', (e) => {
+    engine.setVolume(Number(e.target.value) / 100);
+  });
+
+  // Family legend filter
+  for (const btn of document.querySelectorAll('.legend-item')) {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.legend-item').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      constellation.setFilterFamily(btn.dataset.family);
+    });
+  }
+
+  // Catalog drawer toggle
+  function setDrawerOpen(open) {
+    catalogDrawer.classList.toggle('is-open', open);
+    catalogDrawer.setAttribute('aria-hidden', String(!open));
+    toggleCatalogBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  toggleCatalogBtn.addEventListener('click', () => {
+    const open = !catalogDrawer.classList.contains('is-open');
+    setDrawerOpen(open);
+  });
+  closeCatalogBtn.addEventListener('click', () => setDrawerOpen(false));
+
+  // Keyboard shortcuts (Space = Play/Pause, C = Crossfade, M = Modulate, Esc = Close drawer)
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      engine.toggle();
+    } else if (e.key === 'c' || e.key === 'C') {
+      engine.triggerCrossfade();
+    } else if (e.key === 'm' || e.key === 'M') {
+      engine.modulateNow();
+    } else if (e.key === 'Escape') {
+      setDrawerOpen(false);
+    }
+  });
+
+  // Initial render
+  renderState(engine.getSnapshot());
+}
+
+boot().catch((err) => {
+  console.error('Failed to boot The Endless Ring:', err);
+});

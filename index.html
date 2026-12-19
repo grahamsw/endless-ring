@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Endless Ring — Infinite Generative Wagner Leitmotif Engine</title>
+  <meta name="description" content="If you love the Ring Cycle but just wish it was longer — an endless generative Web Audio orchestra weaving 148 leitmotifs from Wagner's Der Ring des Nibelungen." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Ccircle cx='18' cy='18' r='13' stroke='%23c9a252' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='5' r='2.5' fill='%23e2be70'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.4" opacity="0.85" />
+            <circle cx="18" cy="18" r="10.2" stroke="currentColor" stroke-width="0.7" opacity="0.45" />
+            <circle cx="18" cy="4" r="1.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>The Endless Ring</h1>
+          <p class="tagline">If you love the Ring Cycle but just wish it was longer</p>
+        </div>
+      </div>
+
+      <div class="header-telemetry">
+        <div class="ring-timer" title="Elapsed listening time vs. a typical 15-hour Ring Cycle">
+          <span id="elapsed-time" class="mono-readout">00:00:00</span>
+          <span id="ring-percent" class="timer-sub">0.000% of a Ring · ∞% remaining</span>
+        </div>
+        <button id="toggle-catalog-btn" class="ghost-btn" type="button" aria-expanded="false" aria-controls="catalog-drawer">
+          <span id="catalog-count-label">148 Motifs</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage: Interactive Leitmotif Constellation -->
+    <main class="stage-container">
+      <section class="constellation-stage" aria-label="Interactive Leitmotif Constellation">
+        <canvas id="constellation-canvas"></canvas>
+
+        <!-- Center Play Callout (fades cleanly once playing, remains accessible via bottom bar) -->
+        <div id="center-overlay" class="center-overlay">
+          <button id="hero-play-btn" class="hero-play-btn" type="button">
+            <span class="hero-play-icon" aria-hidden="true">▶</span>
+            <span class="hero-play-label">Enter the Ring</span>
+          </button>
+          <p class="hero-hint">Click any motif on the ring to summon it into the orchestra</p>
+        </div>
+
+        <!-- Subtle Key & Dynamic Readout in Stage Corner -->
+        <div class="stage-hud-top-left" aria-live="polite">
+          <div class="hud-metric">
+            <span class="hud-label">Tonal Center</span>
+            <span id="hud-key" class="hud-value">E♭ major</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">Tempo</span>
+            <span id="hud-bpm" class="hud-value mono-readout">96 BPM</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">Dynamic</span>
+            <span id="hud-dynamic" class="hud-value italic-serif">mp</span>
+          </div>
+        </div>
+
+        <!-- Family Legend -->
+        <div class="family-legend" aria-label="Leitmotif Families">
+          <button class="legend-item active" data-family="all" type="button">All</button>
+          <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
+          <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
+          <button class="legend-item" data-family="gods" type="button"><i class="dot dot-gods"></i>Gold &amp; Gods</button>
+          <button class="legend-item" data-family="heroic" type="button"><i class="dot dot-heroic"></i>Heroic</button>
+          <button class="legend-item" data-family="doom" type="button"><i class="dot dot-doom"></i>Twilight &amp; Doom</button>
+        </div>
+
+        <!-- Hover Tooltip -->
+        <div id="motif-tooltip" class="motif-tooltip" role="tooltip" hidden>
+          <div class="tooltip-head">
+            <span id="tooltip-ex" class="tooltip-ex">Ex. 1</span>
+            <span id="tooltip-opera" class="tooltip-opera">Das Rheingold</span>
+          </div>
+          <div id="tooltip-name" class="tooltip-name">Hunding</div>
+          <p id="tooltip-desc" class="tooltip-desc"></p>
+          <div class="tooltip-meta">
+            <span id="tooltip-key">E♭ major</span>
+            <span>·</span>
+            <span id="tooltip-meter">4/4</span>
+            <span>·</span>
+            <span id="tooltip-inst">Brass</span>
+          </div>
+          <div class="tooltip-cta">Click to summon into mix</div>
+        </div>
+      </section>
+
+      <!-- Active Voices Strip -->
+      <section class="voices-strip" aria-label="Currently Playing Motifs">
+        <div id="active-slots" class="active-slots">
+          <div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif above.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Conducting Console -->
+    <footer class="conducting-bar">
+      <div class="transport-group">
+        <button id="play-pause-btn" class="primary-btn" type="button" aria-label="Play or Pause">
+          <span id="play-pause-icon" aria-hidden="true">▶</span>
+          <span id="play-pause-text">Play</span>
+        </button>
+        <button id="next-transition-btn" class="secondary-btn" type="button" title="Trigger a crossfade to a new motif now">
+          Crossfade
+        </button>
+        <button id="modulate-btn" class="secondary-btn" type="button" title="Modulate to a new Wagnerian key now">
+          Modulate
+        </button>
+      </div>
+
+      <div class="controls-group">
+        <label class="control-item" for="drama-slider">
+          <div class="control-header">
+            <span>Atmosphere</span>
+            <span id="drama-label" class="control-val">Balanced</span>
+          </div>
+          <input id="drama-slider" type="range" min="0" max="100" value="42" />
+          <div class="range-ticks"><span>Pastoral</span><span>Heroic</span><span>Twilight</span></div>
+        </label>
+
+        <label class="control-item" for="density-slider">
+          <div class="control-header">
+            <span>Voices</span>
+            <span id="density-label" class="control-val mono-readout">2</span>
+          </div>
+          <input id="density-slider" type="range" min="1" max="4" step="1" value="2" />
+        </label>
+
+        <label class="control-item" for="tempo-slider">
+          <div class="control-header">
+            <span>Tempo</span>
+            <span id="tempo-label" class="control-val mono-readout">1.0×</span>
+          </div>
+          <input id="tempo-slider" type="range" min="0.55" max="1.45" step="0.05" value="1.0" />
+        </label>
+
+        <label class="control-item" for="dwell-slider" title="Average time a motif stays before crossfading to another">
+          <div class="control-header">
+            <span>Persistence</span>
+            <span id="dwell-label" class="control-val mono-readout">24s</span>
+          </div>
+          <input id="dwell-slider" type="range" min="6" max="90" step="2" value="24" />
+          <div class="range-ticks"><span>Brief</span><span>Flowing</span><span>Hypnotic</span></div>
+        </label>
+
+        <label class="control-item" for="variance-slider" title="How much motif stay-times vary — higher values let occasional motifs linger much longer">
+          <div class="control-header">
+            <span>Variation</span>
+            <span id="variance-label" class="control-val">Organic</span>
+          </div>
+          <input id="variance-slider" type="range" min="0" max="100" step="5" value="72" />
+          <div class="range-ticks"><span>Steady</span><span>Organic</span><span>Wild</span></div>
+        </label>
+
+        <div class="control-item">
+          <div class="control-header">
+            <span>Key Drift</span>
+          </div>
+          <select id="modulation-select" class="select-input" aria-label="Key Drift Mode">
+            <option value="wagnerian" selected>Wagnerian (3rds)</option>
+            <option value="fifths">Circle of 5ths</option>
+            <option value="locked">Locked Key</option>
+          </select>
+        </div>
+
+        <label class="toggle-item" for="pedal-toggle" title="Sustained deep tonic pedal like the opening of Das Rheingold">
+          <input id="pedal-toggle" type="checkbox" checked />
+          <span>Rhine Pedal</span>
+        </label>
+
+        <label class="control-item volume-item" for="volume-slider">
+          <div class="control-header">
+            <span>Volume</span>
+          </div>
+          <input id="volume-slider" type="range" min="0" max="100" value="78" />
+        </label>
+      </div>
+    </footer>
+
+    <!-- Slide-over Motif Catalog Drawer -->
+    <aside id="catalog-drawer" class="catalog-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <h2>Leitmotif Index</h2>
+          <p id="drawer-subtitle" class="drawer-sub">148 motifs from Der Ring des Nibelungen — click any to summon</p>
+        </div>
+        <button id="close-catalog-btn" class="icon-btn" type="button" aria-label="Close index">✕</button>
+      </div>
+      <div class="drawer-search-wrap">
+        <input id="catalog-search" class="drawer-search" type="search" placeholder="Search Valhalla, Walküren, Curse, Horn…" aria-label="Search leitmotifs" />
+      </div>
+      <div id="catalog-list" class="catalog-list"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

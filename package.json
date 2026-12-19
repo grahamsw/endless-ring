@@ -1,0 +1,17 @@
+{
+  "name": "the-endless-ring",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Endless Ring — Generative Web Audio engine for Richard Wagner's Der Ring des Nibelungen leitmotifs",
+  "type": "module",
+  "scripts": {
+    "convert": "python3 scripts/convert_motives.py",
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
