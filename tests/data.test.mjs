@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { ABOUT_CONTENT, splitTextWithLinks } from '../src/ui/aboutContent.js';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const motives = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/motives.json'), 'utf8'));
 const transitions = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/transitions.json'), 'utf8'));
@@ -102,3 +104,24 @@ test('transitions.json has zero dangling motif references or self-loops', () => 
     }
   }
 });
+
+test('About & Contact content and index.html modal hooks are well-formed', () => {
+  assert.ok(ABOUT_CONTENT.title && ABOUT_CONTENT.title.length > 0, 'missing About title');
+  assert.ok(Array.isArray(ABOUT_CONTENT.intro) && ABOUT_CONTENT.intro.length >= 1, 'missing About intro');
+  assert.ok(Array.isArray(ABOUT_CONTENT.sections) && ABOUT_CONTENT.sections.length >= 1, 'missing About sections');
+  assert.equal(ABOUT_CONTENT.contactEmail, 'contact@endless-ring.com');
+
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const id of ['open-about-btn', 'about-modal', 'close-about-btn', 'about-email-link', 'copy-contact-btn']) {
+    assert.ok(html.includes(`id="${id}"`), `index.html missing #${id}`);
+  }
+
+  const spiderSection = ABOUT_CONTENT.sections.find((s) => s.body.includes('spiderhats.com'));
+  assert.ok(spiderSection, 'expected spiderhats.com section in ABOUT_CONTENT');
+  const parts = splitTextWithLinks(spiderSection.body);
+  const link = parts.find((p) => p.type === 'link');
+  assert.ok(link, 'expected spiderhats.com to be parsed as a link');
+  assert.equal(link.href, 'https://spiderhats.com');
+  assert.equal(link.label, 'spiderhats.com');
+});
+
