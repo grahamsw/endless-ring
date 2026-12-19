@@ -1,6 +1,7 @@
 import { RingEngine } from './engine/ringEngine.js';
 import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
+import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
 
 const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
 
@@ -463,7 +464,116 @@ async function boot() {
   });
   closeCatalogBtn.addEventListener('click', () => setDrawerOpen(false));
 
-  // Keyboard shortcuts (Space = Play/Pause, C = Crossfade, M = Modulate, Esc = Close drawer)
+  // About & Contact modal (content editable in src/ui/aboutContent.js)
+  const openAboutBtn = document.getElementById('open-about-btn');
+  const closeAboutBtn = document.getElementById('close-about-btn');
+  const aboutModal = document.getElementById('about-modal');
+  const aboutTitle = document.getElementById('about-title');
+  const aboutSubtitle = document.getElementById('about-subtitle');
+  const aboutBody = document.getElementById('about-body');
+  const aboutContactHeading = document.getElementById('about-contact-heading');
+  const aboutContactPrompt = document.getElementById('about-contact-prompt');
+  const aboutEmailLink = document.getElementById('about-email-link');
+  const copyContactBtn = document.getElementById('copy-contact-btn');
+  const aboutRepoLink = document.getElementById('about-repo-link');
+
+  if (aboutModal && aboutBody) {
+    if (aboutTitle) aboutTitle.textContent = ABOUT_CONTENT.title;
+    if (aboutSubtitle) aboutSubtitle.textContent = ABOUT_CONTENT.subtitle;
+    if (aboutContactHeading) aboutContactHeading.textContent = ABOUT_CONTENT.contactHeading;
+    if (aboutContactPrompt) aboutContactPrompt.textContent = ABOUT_CONTENT.contactPrompt;
+    if (aboutEmailLink) {
+      aboutEmailLink.textContent = ABOUT_CONTENT.contactEmail;
+      aboutEmailLink.href = `mailto:${ABOUT_CONTENT.contactEmail}`;
+    }
+    if (aboutRepoLink) {
+      aboutRepoLink.href = ABOUT_CONTENT.repoUrl;
+      aboutRepoLink.textContent = ABOUT_CONTENT.repoLabel;
+    }
+
+    const appendRichParagraph = (text) => {
+      const p = document.createElement('p');
+      for (const part of splitTextWithLinks(text)) {
+        if (part.type === 'link') {
+          const a = document.createElement('a');
+          a.className = 'about-inline-link';
+          a.href = part.href;
+          a.textContent = part.label;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          p.appendChild(a);
+        } else {
+          p.appendChild(document.createTextNode(part.value));
+        }
+      }
+      aboutBody.appendChild(p);
+    };
+
+    aboutBody.innerHTML = '';
+    for (const para of ABOUT_CONTENT.intro) {
+      appendRichParagraph(para);
+    }
+    for (const sec of ABOUT_CONTENT.sections) {
+      const h = document.createElement('h3');
+      h.textContent = sec.heading;
+      aboutBody.appendChild(h);
+      appendRichParagraph(sec.body);
+    }
+  }
+
+  function setAboutOpen(open) {
+    if (!aboutModal) return;
+    aboutModal.hidden = !open;
+    aboutModal.classList.toggle('is-open', open);
+    if (open && closeAboutBtn) {
+      closeAboutBtn.focus();
+    }
+  }
+
+  if (openAboutBtn) {
+    openAboutBtn.addEventListener('click', () => setAboutOpen(true));
+  }
+  if (closeAboutBtn) {
+    closeAboutBtn.addEventListener('click', () => setAboutOpen(false));
+  }
+  if (aboutModal) {
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) setAboutOpen(false);
+    });
+  }
+
+  if (copyContactBtn) {
+    let copyResetTimer = null;
+    copyContactBtn.addEventListener('click', async () => {
+      const email = ABOUT_CONTENT.contactEmail;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = email;
+          tmp.setAttribute('readonly', '');
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
+        copyContactBtn.textContent = 'Copied ✓';
+        copyContactBtn.classList.add('is-copied');
+        if (copyResetTimer) window.clearTimeout(copyResetTimer);
+        copyResetTimer = window.setTimeout(() => {
+          copyContactBtn.textContent = 'Copy address';
+          copyContactBtn.classList.remove('is-copied');
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
+  // Keyboard shortcuts (Space = Play/Pause, C = Pivot/Crossfade, M = Modulate, Esc = Close overlays)
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
     if (e.code === 'Space') {
@@ -475,6 +585,7 @@ async function boot() {
       engine.modulateNow();
     } else if (e.key === 'Escape') {
       setDrawerOpen(false);
+      setAboutOpen(false);
     }
   });
 

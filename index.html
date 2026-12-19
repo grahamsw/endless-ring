@@ -37,6 +37,9 @@
         <button id="toggle-catalog-btn" class="ghost-btn" type="button" aria-expanded="false" aria-controls="catalog-drawer">
           <span id="catalog-count-label">148 Motifs</span>
         </button>
+        <button id="open-about-btn" class="ghost-btn" type="button" aria-haspopup="dialog" aria-controls="about-modal">
+          About
+        </button>
       </div>
     </header>
 
@@ -263,6 +266,29 @@
       </div>
       <div id="catalog-list" class="catalog-list"></div>
     </aside>
+
+    <!-- About & Contact Modal -->
+    <div id="about-modal" class="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+      <div class="about-dialog">
+        <div class="about-header">
+          <div>
+            <h2 id="about-title">About The Endless Ring</h2>
+            <p id="about-subtitle" class="about-subtitle"></p>
+          </div>
+          <button id="close-about-btn" class="icon-btn" type="button" aria-label="Close about panel">✕</button>
+        </div>
+        <div id="about-body" class="about-body"></div>
+        <div class="about-contact">
+          <h3 id="about-contact-heading">Say Hello</h3>
+          <p id="about-contact-prompt" class="about-contact-prompt"></p>
+          <div class="about-contact-row">
+            <a id="about-email-link" class="about-email-chip" href="mailto:contact@endless-ring.com">contact@endless-ring.com</a>
+            <button id="copy-contact-btn" class="about-copy-btn" type="button">Copy address</button>
+          </div>
+          <a id="about-repo-link" class="about-repo-link" href="https://github.com/grahamsw/endless-ring" target="_blank" rel="noopener noreferrer">View source &amp; issues on GitHub</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="/src/main.js"></script>
