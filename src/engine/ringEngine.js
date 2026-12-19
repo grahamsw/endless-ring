@@ -434,13 +434,14 @@ export class RingEngine {
 
     if (isOpener) {
       const operaOpeners = {
-        rheingold: ['ex-5', 'ex-6', 'ex-7', 'ex-22'],
+        rheingold: ['ex-6', 'ex-7', 'ex-22', 'ex-17'],
         walkure: ['pjb-d74', 'pjb-d35', 'pjb-d36', 'ex-1'],
         siegfried: ['pjb-d9', 'pjb-d50', 'pjb-d48', 'ex-16'],
         gotterdammerung: ['pjb-d24', 'ex-8', 'ex-10', 'pjb-d84'],
       };
+      const poolIds = new Set(operaPool.map((m) => m.id));
       const preferred = operaOpeners[this.journeyMode] || (this.drama < 0.6 ? ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'] : []);
-      const validOpeners = preferred.filter((id) => this.motifById.has(id));
+      const validOpeners = preferred.filter((id) => poolIds.has(id));
       if (validOpeners.length > 0) {
         return this.motifById.get(validOpeners[Math.floor(Math.random() * validOpeners.length)]);
       }
