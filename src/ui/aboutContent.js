@@ -11,7 +11,7 @@ export const ABOUT_CONTENT = {
   sections: [
     {
       heading: 'How It Works',
-      body: 'Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.',
+      body: 'Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments, Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.',
     },
     {
       heading: 'Playing the Constellation',
