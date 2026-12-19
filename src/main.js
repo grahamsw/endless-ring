@@ -43,6 +43,7 @@ async function boot() {
   const varianceSlider = document.getElementById('variance-slider');
   const varianceLabel = document.getElementById('variance-label');
   const journeySelect = document.getElementById('journey-select');
+  const transitionSelect = document.getElementById('transition-select');
   const modulationSelect = document.getElementById('modulation-select');
   const pedalToggle = document.getElementById('pedal-toggle');
   const volumeSlider = document.getElementById('volume-slider');
@@ -305,6 +306,12 @@ async function boot() {
   if (journeySelect) {
     journeySelect.addEventListener('change', (e) => {
       engine.setJourneyMode(e.target.value);
+    });
+  }
+
+  if (transitionSelect) {
+    transitionSelect.addEventListener('change', (e) => {
+      engine.setTransitionStyle(e.target.value);
     });
   }
 

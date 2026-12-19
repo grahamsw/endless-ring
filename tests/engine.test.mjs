@@ -5,7 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RingEngine } from '../src/engine/ringEngine.js';
-import { INSTRUMENTS, playOrchestralNote } from '../src/engine/instruments.js';
+import { INSTRUMENTS, playOrchestralNote, playBridgeSwell } from '../src/engine/instruments.js';
+import {
+  getFinalPitches,
+  getOpeningPitches,
+  computePivotKey,
+  buildBridgeChord,
+} from '../src/engine/transitions.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const motives = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/motives.json'), 'utf8'));
@@ -256,3 +262,106 @@ test('slot lifecycle prevents voice drop-outs and prunes expired faded-out slots
   engine.pause();
   assert.equal(engine.isPlaying, false);
 });
+
+test('computePivotKey respects locked/fifths/wagnerian modes and finds valid pivot keys', () => {
+  const rhine = motives.find((m) => m.id === 'ex-7');
+  const valhalla = motives.find((m) => m.id === 'pjb-d63');
+  const sword = motives.find((m) => m.id === 'ex-21');
+
+  assert.ok(getFinalPitches(rhine, 0).length > 0, 'rhine should have final pitches');
+  assert.ok(getOpeningPitches(valhalla).length > 0, 'valhalla should have opening pitches');
+
+  // Locked mode never modulates
+  const locked = computePivotKey({
+    outgoingMotif: rhine,
+    outgoingShift: 0,
+    nextMotif: valhalla,
+    currentTargetPitch: 3,
+    modulationMode: 'locked',
+    preferModulate: true,
+  });
+  assert.equal(locked.targetPitch, 3);
+  assert.equal(locked.isPivotModulation, false);
+
+  // Fifths mode only steps by 0, 5, or 7 semitones
+  for (let startPitch = 0; startPitch < 12; startPitch++) {
+    const res = computePivotKey({
+      outgoingMotif: rhine,
+      outgoingShift: 0,
+      nextMotif: sword,
+      currentTargetPitch: startPitch,
+      modulationMode: 'fifths',
+      preferModulate: true,
+    });
+    const step = ((res.targetPitch - startPitch) % 12 + 12) % 12;
+    assert.ok([0, 5, 7].includes(step), `fifths mode produced illegal step ${step}`);
+  }
+
+  // Wagnerian mode produces valid pitch classes [0..11]
+  const wag = computePivotKey({
+    outgoingMotif: rhine,
+    outgoingShift: 0,
+    nextMotif: valhalla,
+    currentTargetPitch: 3,
+    modulationMode: 'wagnerian',
+    preferModulate: true,
+  });
+  assert.ok(Number.isInteger(wag.targetPitch) && wag.targetPitch >= 0 && wag.targetPitch < 12);
+});
+
+test('buildBridgeChord and playBridgeSwell satisfy strict Web Audio safety invariants', () => {
+  const ctx = createStrictMockAudioContext();
+  const dest = ctx.createGain();
+
+  for (const drama of [0.1, 0.5, 0.9]) {
+    const chord = buildBridgeChord(3, 7, drama);
+    assert.ok(chord.length >= 3 && chord.length <= 5, `unexpected bridge chord size ${chord.length}`);
+    for (const midi of chord) {
+      assert.ok(midi >= 36 && midi <= 72, `bridge midi ${midi} out of warm orchestral range`);
+    }
+    playBridgeSwell(ctx, dest, {
+      midiNotes: chord,
+      startTime: ctx.currentTime + 0.05,
+      duration: 2.0,
+      velocity: 0.6,
+    });
+  }
+
+  assert.ok(ctx._scheduledOscs.length >= 18, 'expected bridge swell oscillators to be scheduled');
+});
+
+test('dovetail transitions stop scheduling on retired slots and maintain active voices', async () => {
+  const mockCtx = createStrictMockAudioContext();
+  attachMockEnv(mockCtx);
+
+  const transitionsSeen = [];
+  const engine = new RingEngine(
+    motives,
+    {
+      onTransition(info) {
+        transitionsSeen.push(info);
+      },
+    },
+    transitions
+  );
+
+  engine.setTransitionStyle('dovetail');
+  engine.setDensity(2);
+  engine.setDwellSeconds(6);
+  engine.setDwellVariance(0.1);
+
+  await engine.start();
+  // Trigger manual dovetail + run 25s of playback
+  engine.triggerCrossfade();
+  assert.ok(engine.slots.some((s) => s.stopScheduling), 'outgoing slot should have stopScheduling=true');
+
+  for (let i = 0; i < 250; i++) {
+    mockCtx.advance(0.1);
+    engine.tick();
+    assert.ok(engine.slots.filter((s) => !s.fadingOut).length >= 1, 'no voice drop-out during dovetail');
+  }
+
+  assert.ok(transitionsSeen.length >= 2, `expected >= 2 dovetail transitions, got ${transitionsSeen.length}`);
+  engine.pause();
+});
+
