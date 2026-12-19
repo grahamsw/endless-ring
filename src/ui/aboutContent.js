@@ -6,13 +6,12 @@ export const ABOUT_CONTENT = {
   title: 'About The Endless Ring',
   subtitle: 'If you love the Ring Cycle but just wish it was longer',
   intro: [
-    'A full staging of Richard Wagner’s Der Ring des Nibelungen takes roughly fifteen hours. The Endless Ring weaves 148 of its leitmotifs into an infinite, generative Web Audio performance that transposes, layers, pivots, and breathes forever in your browser—with zero downloaded audio samples.',
-    'What began as a SuperCollider experiment built from hand-transcribed motifs has grown into a live interactive orchestra: part Bayreuth pit, part Wendy Carlos analog Moog, and part Markovian musical dream.',
+    'A full staging of Richard Wagner’s Der Ring des Nibelungen takes roughly fifteen hours. This does much better than that.',
   ],
   sections: [
     {
       heading: 'How It Works',
-      body: 'Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between Bayreuth Pit, Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.',
+      body: 'Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.',
     },
     {
       heading: 'Playing the Constellation',
@@ -28,7 +27,7 @@ export const ABOUT_CONTENT = {
     },
   ],
   contactHeading: 'Say Hello',
-  contactPrompt: 'Found a favorite combination, spotted a stray note, or just want to say hi?',
+  contactPrompt: 'Found a favorite combination, found a problem, or just want to say hi?',
   contactEmail: 'contact@endless-ring.com',
   repoUrl: 'https://github.com/grahamsw/endless-ring',
   repoLabel: 'View source & issues on GitHub',
