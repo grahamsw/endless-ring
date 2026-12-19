@@ -1,7 +1,7 @@
 import { RingEngine } from './engine/ringEngine.js';
 import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
-import { ABOUT_CONTENT } from './ui/aboutContent.js';
+import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
 
 const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
 
@@ -491,19 +491,33 @@ async function boot() {
       aboutRepoLink.textContent = ABOUT_CONTENT.repoLabel;
     }
 
+    const appendRichParagraph = (text) => {
+      const p = document.createElement('p');
+      for (const part of splitTextWithLinks(text)) {
+        if (part.type === 'link') {
+          const a = document.createElement('a');
+          a.className = 'about-inline-link';
+          a.href = part.href;
+          a.textContent = part.label;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          p.appendChild(a);
+        } else {
+          p.appendChild(document.createTextNode(part.value));
+        }
+      }
+      aboutBody.appendChild(p);
+    };
+
     aboutBody.innerHTML = '';
     for (const para of ABOUT_CONTENT.intro) {
-      const p = document.createElement('p');
-      p.textContent = para;
-      aboutBody.appendChild(p);
+      appendRichParagraph(para);
     }
     for (const sec of ABOUT_CONTENT.sections) {
       const h = document.createElement('h3');
       h.textContent = sec.heading;
-      const p = document.createElement('p');
-      p.textContent = sec.body;
       aboutBody.appendChild(h);
-      aboutBody.appendChild(p);
+      appendRichParagraph(sec.body);
     }
   }
 

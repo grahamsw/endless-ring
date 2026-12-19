@@ -982,6 +982,17 @@ input[type='range']::-webkit-slider-thumb:hover {
   letter-spacing: 0.02em;
 }
 
+.about-inline-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 140ms ease;
+}
+
+.about-inline-link:hover {
+  color: var(--ink-primary);
+}
+
 .about-contact {
   margin-top: 1.1rem;
   padding-top: 1rem;
