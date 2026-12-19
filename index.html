@@ -70,14 +70,21 @@
           </div>
         </div>
 
-        <!-- Family Legend -->
-        <div class="family-legend" aria-label="Leitmotif Families">
-          <button class="legend-item active" data-family="all" type="button">All</button>
-          <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
-          <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
-          <button class="legend-item" data-family="gods" type="button"><i class="dot dot-gods"></i>Gold &amp; Gods</button>
-          <button class="legend-item" data-family="heroic" type="button"><i class="dot dot-heroic"></i>Heroic</button>
-          <button class="legend-item" data-family="doom" type="button"><i class="dot dot-doom"></i>Twilight &amp; Doom</button>
+        <!-- Family Legend & Focus Steering -->
+        <div class="family-panel" aria-label="Leitmotif Families and Focus">
+          <div class="family-legend">
+            <button class="legend-item active" data-family="all" type="button">All</button>
+            <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
+            <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
+            <button class="legend-item" data-family="gods" type="button"><i class="dot dot-gods"></i>Gold &amp; Gods</button>
+            <button class="legend-item" data-family="heroic" type="button"><i class="dot dot-heroic"></i>Heroic</button>
+            <button class="legend-item" data-family="doom" type="button"><i class="dot dot-doom"></i>Twilight &amp; Doom</button>
+          </div>
+          <label class="focus-control" for="focus-slider" title="How tightly the orchestra steers toward selected families or custom motifs">
+            <span class="focus-label">Focus</span>
+            <input id="focus-slider" type="range" min="0" max="100" step="5" value="75" />
+            <span id="focus-value" class="focus-value">Focused</span>
+          </label>
         </div>
 
         <!-- Hover Tooltip -->
@@ -95,7 +102,7 @@
             <span>·</span>
             <span id="tooltip-inst">Brass</span>
           </div>
-          <div class="tooltip-cta">Click to summon into mix</div>
+          <div class="tooltip-cta">Click to summon · Shift+Click to Focus</div>
         </div>
       </section>
 
@@ -226,6 +233,10 @@
       </div>
       <div class="drawer-search-wrap">
         <input id="catalog-search" class="drawer-search" type="search" placeholder="Search Valhalla, Walküren, Curse, Horn…" aria-label="Search leitmotifs" />
+      </div>
+      <div id="catalog-pool-bar" class="catalog-pool-bar" hidden>
+        <span id="catalog-pool-count">0 motifs in Focus pool</span>
+        <button id="clear-pool-btn" class="clear-pool-btn" type="button">Clear</button>
       </div>
       <div id="catalog-list" class="catalog-list"></div>
     </aside>

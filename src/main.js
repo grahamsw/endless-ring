@@ -63,13 +63,21 @@ async function boot() {
   const closeCatalogBtn = document.getElementById('close-catalog-btn');
   const catalogDrawer = document.getElementById('catalog-drawer');
   const catalogSearch = document.getElementById('catalog-search');
+  const catalogPoolBar = document.getElementById('catalog-pool-bar');
+  const catalogPoolCount = document.getElementById('catalog-pool-count');
+  const clearPoolBtn = document.getElementById('clear-pool-btn');
   const catalogList = document.getElementById('catalog-list');
+  const focusSlider = document.getElementById('focus-slider');
+  const focusValue = document.getElementById('focus-value');
+
+  const selectedFamilies = new Set();
+  const selectedMotifIds = new Set();
 
   if (catalogCountLabel) {
     catalogCountLabel.textContent = `${motives.length} Motifs`;
   }
   if (drawerSubtitle) {
-    drawerSubtitle.textContent = `${motives.length} motifs from Der Ring des Nibelungen — click any to summon`;
+    drawerSubtitle.textContent = `${motives.length} motifs from Der Ring des Nibelungen — click to summon, + to Focus`;
   }
 
   let constellation = null;
@@ -95,9 +103,48 @@ async function boot() {
   const formatMotifCode = (m) =>
     typeof m.exNumber === 'number' ? `Ex.${m.exNumber}` : String(m.exNumber);
 
+  function syncSelection() {
+    engine.setSelectedFamilies(selectedFamilies);
+    engine.setSelectedMotifIds(selectedMotifIds);
+    if (constellation) {
+      constellation.setSelection({
+        families: selectedFamilies,
+        motifIds: selectedMotifIds,
+      });
+    }
+    // Update legend active states
+    const allBtn = document.querySelector('.legend-item[data-family="all"]');
+    const anySelected = selectedFamilies.size > 0 || selectedMotifIds.size > 0;
+    if (allBtn) allBtn.classList.toggle('active', !anySelected);
+    for (const btn of document.querySelectorAll('.legend-item:not([data-family="all"])')) {
+      btn.classList.toggle('active', selectedFamilies.has(btn.dataset.family));
+    }
+    // Update catalog pool bar
+    if (catalogPoolBar && catalogPoolCount) {
+      catalogPoolBar.hidden = selectedMotifIds.size === 0;
+      catalogPoolCount.textContent =
+        selectedMotifIds.size === 1
+          ? '1 motif in Focus pool'
+          : `${selectedMotifIds.size} motifs in Focus pool`;
+    }
+    buildCatalog(catalogSearch ? catalogSearch.value : '');
+  }
+
+  function toggleMotifInPool(motifId) {
+    if (selectedMotifIds.has(motifId)) {
+      selectedMotifIds.delete(motifId);
+    } else {
+      selectedMotifIds.add(motifId);
+    }
+    syncSelection();
+  }
+
   constellation = new ConstellationView(canvas, motives, {
     onSummon(motifId) {
       engine.summonMotif(motifId);
+    },
+    onToggleSelect(motifId) {
+      toggleMotifInPool(motifId);
     },
     getNextMotifs(motifId) {
       return engine.getTopNextMotifs(motifId, 5);
@@ -128,7 +175,7 @@ async function boot() {
     },
   });
 
-  // Build catalog drawer rows with live search
+  // Build catalog drawer rows with live search & Focus pool toggles
   function buildCatalog(query = '') {
     const q = query.trim().toLowerCase();
     const filtered = q
@@ -146,24 +193,31 @@ async function boot() {
     );
 
     for (const m of filtered) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `catalog-row${activeIds.has(m.id) ? ' is-active' : ''}`;
-      btn.dataset.motifId = m.id;
-      btn.innerHTML = `
-        <div class="catalog-row-left">
+      const row = document.createElement('div');
+      row.className = `catalog-row${activeIds.has(m.id) ? ' is-active' : ''}`;
+      row.dataset.motifId = m.id;
+      const inPool = selectedMotifIds.has(m.id);
+      row.innerHTML = `
+        <button type="button" class="catalog-row-left" style="text-align:left;flex:1;">
           <i class="dot dot-${m.family}"></i>
           <div>
             <div class="catalog-row-title">${m.name}</div>
             <div class="catalog-row-meta">${m.opera} · ${m.key} · ${m.timeSignature[0]}/${m.timeSignature[1]}</div>
           </div>
+        </button>
+        <div class="catalog-row-right">
+          <span class="catalog-row-ex">${formatMotifCode(m)}</span>
+          <button type="button" class="catalog-select-btn${inPool ? ' is-selected' : ''}" title="${inPool ? 'Remove from Focus pool' : 'Add to Focus pool'}">${inPool ? '✓' : '+'}</button>
         </div>
-        <span class="catalog-row-ex">${formatMotifCode(m)}</span>
       `;
-      btn.addEventListener('click', () => {
+      row.querySelector('.catalog-row-left').addEventListener('click', () => {
         engine.summonMotif(m.id);
       });
-      catalogList.appendChild(btn);
+      row.querySelector('.catalog-select-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMotifInPool(m.id);
+      });
+      catalogList.appendChild(row);
     }
   }
   buildCatalog();
@@ -171,6 +225,13 @@ async function boot() {
   if (catalogSearch) {
     catalogSearch.addEventListener('input', (e) => {
       buildCatalog(e.target.value);
+    });
+  }
+
+  if (clearPoolBtn) {
+    clearPoolBtn.addEventListener('click', () => {
+      selectedMotifIds.clear();
+      syncSelection();
     });
   }
 
@@ -335,12 +396,30 @@ async function boot() {
     engine.setVolume(Number(e.target.value) / 100);
   });
 
-  // Family legend filter
+  // Multi-family legend toggles & Focus tightness slider
   for (const btn of document.querySelectorAll('.legend-item')) {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.legend-item').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      constellation.setFilterFamily(btn.dataset.family);
+      const fam = btn.dataset.family;
+      if (fam === 'all') {
+        selectedFamilies.clear();
+        selectedMotifIds.clear();
+      } else if (selectedFamilies.has(fam)) {
+        selectedFamilies.delete(fam);
+      } else {
+        selectedFamilies.add(fam);
+      }
+      syncSelection();
+    });
+  }
+
+  if (focusSlider && focusValue) {
+    focusSlider.addEventListener('input', (e) => {
+      const v = Number(e.target.value) / 100;
+      engine.setSteeringStrength(v);
+      focusValue.textContent =
+        v <= 0.01 ? 'Visual' :
+        v < 0.55 ? 'Gentle' :
+        v < 0.98 ? 'Focused' : 'Strict';
     });
   }
 

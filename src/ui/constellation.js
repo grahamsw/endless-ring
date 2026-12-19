@@ -17,12 +17,13 @@ const FAMILY_COLORS = {
 };
 
 export class ConstellationView {
-  constructor(canvas, motives, { onSummon, onHover, getNextMotifs }) {
+  constructor(canvas, motives, { onSummon, onHover, getNextMotifs, onToggleSelect }) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.onSummon = onSummon || (() => {});
     this.onHover = onHover || (() => {});
     this.getNextMotifs = getNextMotifs || (() => []);
+    this.onToggleSelect = onToggleSelect || (() => {});
 
     this.motives = motives;
     this.innerMotives = motives
@@ -44,7 +45,8 @@ export class ConstellationView {
     this.activeKeyName = 'E♭ major';
     this.isPlaying = false;
     this.dynamicLevel = 0.6;
-    this.filterFamily = 'all';
+    this.selectedFamilies = new Set();
+    this.selectedMotifIds = new Set();
 
     // Transient visual effects
     this.pulses = [];
@@ -91,7 +93,11 @@ export class ConstellationView {
       const y = e.clientY - rect.top;
       const hit = this.hitTest(x, y);
       if (hit) {
-        this.onSummon(hit.motif.id);
+        if (e.shiftKey) {
+          this.onToggleSelect(hit.motif.id);
+        } else {
+          this.onSummon(hit.motif.id);
+        }
       }
     });
   }
@@ -158,8 +164,20 @@ export class ConstellationView {
     return best;
   }
 
-  setFilterFamily(family) {
-    this.filterFamily = family;
+  setSelection({ families = [], motifIds = [] } = {}) {
+    this.selectedFamilies = new Set(families);
+    this.selectedMotifIds = new Set(motifIds);
+  }
+
+  hasSelection() {
+    return this.selectedFamilies.size > 0 || this.selectedMotifIds.size > 0;
+  }
+
+  isNodeSelected(motif) {
+    if (!this.hasSelection()) return true;
+    if (this.selectedMotifIds.has(motif.id)) return true;
+    if (this.selectedFamilies.has(motif.family)) return true;
+    return false;
   }
 
   updateFromEngine(snapshot) {
@@ -353,14 +371,22 @@ export class ConstellationView {
         continue;
       }
 
-      const isDimmed = this.filterFamily !== 'all' && node.motif.family !== this.filterFamily;
-      const baseR = node.ring === 'inner' ? 4.4 : 2.9;
+      const isDimmed = this.hasSelection() && !this.isNodeSelected(node.motif);
+      const isPinnedPool = this.selectedMotifIds.has(node.motif.id);
+      const baseR = isPinnedPool ? (node.ring === 'inner' ? 5.2 : 4.0) : (node.ring === 'inner' ? 4.4 : 2.9);
 
       ctx.save();
       ctx.beginPath();
       ctx.arc(node.x, node.y, baseR, 0, Math.PI * 2);
-      ctx.fillStyle = isDimmed ? 'rgba(112, 104, 91, 0.22)' : hexToRgba(node.color, node.ring === 'inner' ? 0.88 : 0.72);
+      ctx.fillStyle = isDimmed ? 'rgba(112, 104, 91, 0.20)' : hexToRgba(node.color, node.ring === 'inner' ? 0.90 : 0.76);
       ctx.fill();
+      if (isPinnedPool) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, baseR + 2.4, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(226, 190, 112, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 

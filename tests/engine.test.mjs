@@ -365,3 +365,46 @@ test('dovetail transitions stop scheduling on retired slots and maintain active 
   engine.pause();
 });
 
+test('strict (100%) multi-family steering never picks outside selected families', () => {
+  const engine = new RingEngine(motives, {}, transitions);
+  engine.setSelectedFamilies(['nature', 'forest']);
+  engine.setSteeringStrength(1.0);
+
+  let prev = null;
+  for (let i = 0; i < 60; i++) {
+    const picked = engine.pickNextMotif(prev, i === 0, i % 2 === 0 ? 'transition' : 'layer');
+    assert.ok(
+      picked.family === 'nature' || picked.family === 'forest',
+      `strict steering picked ${picked.id} (${picked.family}) outside [nature, forest]`
+    );
+    prev = picked;
+  }
+});
+
+test('strict (100%) custom motif pool stays within selected motifs with zero drop-outs', async () => {
+  const mockCtx = createStrictMockAudioContext();
+  attachMockEnv(mockCtx);
+
+  const customIds = ['ex-7', 'pjb-d63', 'ex-21'];
+  const allowed = new Set(customIds);
+  const engine = new RingEngine(motives, {}, transitions);
+  engine.setSelectedMotifIds(customIds);
+  engine.setSteeringStrength(1.0);
+  engine.setDensity(2);
+  engine.setDwellSeconds(6);
+  engine.setDwellVariance(0);
+
+  await engine.start();
+  for (let i = 0; i < 180; i++) {
+    mockCtx.advance(0.1);
+    engine.tick();
+    const active = engine.slots.filter((s) => !s.fadingOut);
+    assert.ok(active.length >= 1, 'no drop-out with small custom Focus pool');
+    for (const s of active) {
+      assert.ok(allowed.has(s.motif.id), `custom pool played unexpected motif ${s.motif.id}`);
+    }
+  }
+  engine.pause();
+});
+
+
