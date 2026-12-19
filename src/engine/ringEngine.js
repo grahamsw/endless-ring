@@ -57,6 +57,11 @@ export class RingEngine {
     // Generative parameters (user-controllable)
     this.journeyMode = transitions ? 'markov' : 'free'; // 'markov' | 'rheingold' | 'walkure' | 'siegfried' | 'gotterdammerung' | 'free'
     this.transitionStyle = 'dovetail'; // 'dovetail' (pivot + phrase breath + bridge) | 'crossfade'
+    this.soundPalette = 'bayreuth';    // 'bayreuth' | 'moog' | 'organ'
+    this.qualityMode = 'auto';         // 'auto' | 'full' | 'eco'
+    this.effectiveQuality = 'full';
+    this.autoDowngraded = false;
+    this.stallTimestamps = [];
     this.selectedFamilies = new Set(); // empty = all families
     this.selectedMotifIds = new Set(); // empty = no individual motif subset
     this.steeringStrength = 0.75;      // 0 = visual only, 0.5 = gentle bias, 1.0 = strict lock
@@ -353,6 +358,56 @@ export class RingEngine {
     this.emitState();
   }
 
+  setSoundPalette(palette) {
+    this.soundPalette = ['bayreuth', 'moog', 'organ'].includes(palette) ? palette : 'bayreuth';
+    this.emitState();
+  }
+
+  setQualityMode(mode) {
+    this.qualityMode = ['auto', 'full', 'eco'].includes(mode) ? mode : 'auto';
+    this.stallTimestamps = [];
+    if (this.qualityMode === 'eco') {
+      this.effectiveQuality = 'eco';
+      this.autoDowngraded = false;
+    } else if (this.qualityMode === 'full') {
+      this.effectiveQuality = 'full';
+      this.autoDowngraded = false;
+    } else {
+      // Auto starts in full and steps down automatically if stalls occur
+      this.effectiveQuality = 'full';
+      this.autoDowngraded = false;
+    }
+    this.syncQualityAudioSettings();
+    this.emitState();
+  }
+
+  syncQualityAudioSettings() {
+    if (this.wetBus && this.ctx) {
+      const targetWet = this.effectiveQuality === 'eco' ? 0.34 : 0.52;
+      this.wetBus.gain.setTargetAtTime(targetWet, this.ctx.currentTime, 0.3);
+    }
+  }
+
+  /**
+   * Monitors main-thread / scheduler jitter in Auto mode.
+   * If >= 3 stalls (> 105ms between 40ms ticks) happen within 12 seconds,
+   * automatically steps down to Eco quality to prevent audio drop-outs on mobile.
+   */
+  recordTickTiming(dtMs, nowMs = performance.now()) {
+    if (this.qualityMode !== 'auto' || this.effectiveQuality === 'eco') return;
+    if (dtMs > SCHEDULER_INTERVAL_MS + 65) {
+      this.stallTimestamps.push(nowMs);
+      const cutoff = nowMs - 12000;
+      this.stallTimestamps = this.stallTimestamps.filter((t) => t >= cutoff);
+      if (this.stallTimestamps.length >= 3) {
+        this.effectiveQuality = 'eco';
+        this.autoDowngraded = true;
+        this.syncQualityAudioSettings();
+        this.emitState();
+      }
+    }
+  }
+
   /**
    * Transitions cleanly from an outgoing slot to `nextMotif`.
    * - In 'dovetail' mode: stops scheduling new notes on the outgoing slot so its
@@ -417,6 +472,7 @@ export class RingEngine {
       const bridgeNotes = buildBridgeChord(pivot.pivotPitchClass, this.targetPitch, this.drama);
       playBridgeSwell(this.ctx, this.wetBus, {
         midiNotes: bridgeNotes,
+        quality: this.effectiveQuality,
         startTime: now + 0.05,
         duration: breathSec * 1.45,
         velocity: this.dynamicLevel * 0.72,
@@ -757,9 +813,13 @@ export class RingEngine {
     if (!this.isPlaying || !this.ctx) return;
 
     const nowPerf = performance.now();
-    const dtSec = Math.min(0.25, (nowPerf - (this.lastTickTime || nowPerf)) / 1000);
+    const rawDtMs = this.lastTickTime ? nowPerf - this.lastTickTime : SCHEDULER_INTERVAL_MS;
+    const dtSec = Math.min(0.25, rawDtMs / 1000);
     this.lastTickTime = nowPerf;
     this.elapsedSeconds += dtSec;
+
+    // Monitor for main-thread / audio-scheduling stalls in Auto quality mode
+    this.recordTickTiming(rawDtMs, nowPerf);
 
     // Independent organic rubato & dynamic swells
     this.driftPhaseTempo += dtSec * 0.085;
@@ -827,6 +887,8 @@ export class RingEngine {
 
               playOrchestralNote(this.ctx, slot.gainNode, {
                 instrument: slot.instrument,
+                palette: this.soundPalette,
+                quality: this.effectiveQuality,
                 midiNotes: transposed,
                 startTime: eventTime,
                 duration: eventDur,
@@ -885,6 +947,10 @@ export class RingEngine {
       dynamicLevel: this.dynamicLevel,
       journeyMode: this.journeyMode,
       transitionStyle: this.transitionStyle,
+      soundPalette: this.soundPalette,
+      qualityMode: this.qualityMode,
+      effectiveQuality: this.effectiveQuality,
+      autoDowngraded: this.autoDowngraded,
       selectedFamilies: [...this.selectedFamilies],
       selectedMotifIds: [...this.selectedMotifIds],
       steeringStrength: this.steeringStrength,

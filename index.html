@@ -199,6 +199,29 @@
 
         <div class="control-item">
           <div class="control-header">
+            <span>Palette</span>
+          </div>
+          <select id="palette-select" class="select-input" aria-label="Sound Palette">
+            <option value="bayreuth" selected>Bayreuth Pit</option>
+            <option value="moog">Switched-On Wagner</option>
+            <option value="organ">Cathedral Organ</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <div class="control-header">
+            <span>Quality</span>
+            <span id="quality-badge" class="control-val">Auto</span>
+          </div>
+          <select id="quality-select" class="select-input" aria-label="Audio Quality">
+            <option value="auto" selected>Auto</option>
+            <option value="full">Full (Desktop)</option>
+            <option value="eco">Eco (Mobile)</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <div class="control-header">
             <span>Key Drift</span>
           </div>
           <select id="modulation-select" class="select-input" aria-label="Key Drift Mode">

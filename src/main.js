@@ -1,5 +1,5 @@
 import { RingEngine } from './engine/ringEngine.js';
-import { INSTRUMENT_LABELS } from './engine/instruments.js';
+import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
 
 const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
@@ -44,6 +44,9 @@ async function boot() {
   const varianceLabel = document.getElementById('variance-label');
   const journeySelect = document.getElementById('journey-select');
   const transitionSelect = document.getElementById('transition-select');
+  const paletteSelect = document.getElementById('palette-select');
+  const qualitySelect = document.getElementById('quality-select');
+  const qualityBadge = document.getElementById('quality-badge');
   const modulationSelect = document.getElementById('modulation-select');
   const pedalToggle = document.getElementById('pedal-toggle');
   const volumeSlider = document.getElementById('volume-slider');
@@ -160,7 +163,10 @@ async function boot() {
       tooltipDesc.textContent = motif.description;
       tooltipKey.textContent = motif.key;
       tooltipMeter.textContent = `${motif.timeSignature[0]}/${motif.timeSignature[1]}`;
-      tooltipInst.textContent = INSTRUMENT_LABELS[motif.defaultInstrument] || motif.defaultInstrument;
+      tooltipInst.textContent = getInstrumentLabel(
+        motif.defaultInstrument,
+        lastSnapshot?.soundPalette || 'bayreuth'
+      );
 
       const stageRect = canvas.parentElement.getBoundingClientRect();
       const relX = clientX - stageRect.left;
@@ -260,6 +266,14 @@ async function boot() {
         : 'Trigger a Wagnerian pivot transition to a new motif now';
     }
 
+    if (qualityBadge) {
+      if (snapshot.qualityMode === 'auto') {
+        qualityBadge.textContent = snapshot.autoDowngraded ? 'Auto (Eco)' : 'Auto';
+      } else {
+        qualityBadge.textContent = snapshot.effectiveQuality === 'eco' ? 'Eco' : 'Full';
+      }
+    }
+
     hudKey.textContent = snapshot.keyName;
     hudBpm.textContent = `${snapshot.currentBpm} BPM`;
     hudDynamic.textContent = snapshot.dynamicMark;
@@ -276,6 +290,7 @@ async function boot() {
         const cycleBadge = slot.locked
           ? '∞'
           : `${Math.min(slot.cycleCount + 1, slot.cyclesTotal || 1)}/${slot.cyclesTotal || 1}`;
+        const instLabel = getInstrumentLabel(slot.instrument, snapshot.soundPalette);
         pill.innerHTML = `
           <i class="dot dot-${slot.family}"></i>
           <div class="slot-info">
@@ -284,7 +299,7 @@ async function boot() {
               <span class="slot-name">${slot.name}</span>
             </div>
             <div class="slot-meta-row">
-              <button type="button" class="slot-inst-btn" title="Click to switch orchestral section">${INSTRUMENT_LABELS[slot.instrument] || slot.instrument}</button>
+              <button type="button" class="slot-inst-btn" title="Click to switch section">${instLabel}</button>
               <span>· ${slot.keyLabel}</span>
               <span class="mono-readout" title="Current repetition of planned stay">· ${cycleBadge}</span>
             </div>
@@ -381,6 +396,18 @@ async function boot() {
   if (transitionSelect) {
     transitionSelect.addEventListener('change', (e) => {
       engine.setTransitionStyle(e.target.value);
+    });
+  }
+
+  if (paletteSelect) {
+    paletteSelect.addEventListener('change', (e) => {
+      engine.setSoundPalette(e.target.value);
+    });
+  }
+
+  if (qualitySelect) {
+    qualitySelect.addEventListener('change', (e) => {
+      engine.setQualityMode(e.target.value);
     });
   }
 
