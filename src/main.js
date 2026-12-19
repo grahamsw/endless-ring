@@ -5,11 +5,15 @@ import { ConstellationView } from './ui/constellation.js';
 const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
 
 async function boot() {
-  const res = await fetch('./data/motives.json');
-  if (!res.ok) {
-    throw new Error(`Failed to load motives.json (${res.status})`);
+  const [motivesRes, transitionsRes] = await Promise.all([
+    fetch('./data/motives.json'),
+    fetch('./data/transitions.json').catch(() => null),
+  ]);
+  if (!motivesRes.ok) {
+    throw new Error(`Failed to load motives.json (${motivesRes.status})`);
   }
-  const motives = await res.json();
+  const motives = await motivesRes.json();
+  const transitions = transitionsRes && transitionsRes.ok ? await transitionsRes.json() : null;
 
   // DOM references
   const canvas = document.getElementById('constellation-canvas');
@@ -38,6 +42,7 @@ async function boot() {
   const dwellLabel = document.getElementById('dwell-label');
   const varianceSlider = document.getElementById('variance-slider');
   const varianceLabel = document.getElementById('variance-label');
+  const journeySelect = document.getElementById('journey-select');
   const modulationSelect = document.getElementById('modulation-select');
   const pedalToggle = document.getElementById('pedal-toggle');
   const volumeSlider = document.getElementById('volume-slider');
@@ -84,7 +89,7 @@ async function boot() {
         constellation.triggerTransition(fromId, toId);
       }
     },
-  });
+  }, transitions);
 
   const formatMotifCode = (m) =>
     typeof m.exNumber === 'number' ? `Ex.${m.exNumber}` : String(m.exNumber);
@@ -92,6 +97,9 @@ async function boot() {
   constellation = new ConstellationView(canvas, motives, {
     onSummon(motifId) {
       engine.summonMotif(motifId);
+    },
+    getNextMotifs(motifId) {
+      return engine.getTopNextMotifs(motifId, 5);
     },
     onHover(motif, clientX, clientY) {
       if (!motif) {
@@ -293,6 +301,12 @@ async function boot() {
       v < 0.50 ? 'Gentle' :
       v < 0.82 ? 'Organic' : 'Wild';
   });
+
+  if (journeySelect) {
+    journeySelect.addEventListener('change', (e) => {
+      engine.setJourneyMode(e.target.value);
+    });
+  }
 
   modulationSelect.addEventListener('change', (e) => {
     engine.setModulationMode(e.target.value);
