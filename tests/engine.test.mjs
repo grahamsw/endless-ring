@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { RingEngine } from '../src/engine/ringEngine.js';
-import { INSTRUMENTS, playOrchestralNote, playBridgeSwell } from '../src/engine/instruments.js';
+import { INSTRUMENTS, PALETTES, playOrchestralNote, playBridgeSwell } from '../src/engine/instruments.js';
 import {
   getFinalPitches,
   getOpeningPitches,
@@ -87,6 +87,9 @@ function createStrictMockAudioContext() {
     },
     createBiquadFilter() {
       return makeNode({ type: 'lowpass', frequency: makeParam(350), Q: makeParam(1) });
+    },
+    createWaveShaper() {
+      return makeNode({ curve: null, oversample: 'none' });
     },
     createDynamicsCompressor() {
       return makeNode({
@@ -406,5 +409,70 @@ test('strict (100%) custom motif pool stays within selected motifs with zero dro
   }
   engine.pause();
 });
+
+test('all sound palettes (bayreuth, moog, organ) schedule valid Web Audio nodes and Eco reduces oscillator load', () => {
+  for (const palette of PALETTES) {
+    const fullCtx = createStrictMockAudioContext();
+    const ecoCtx = createStrictMockAudioContext();
+    const fullDest = fullCtx.createGain();
+    const ecoDest = ecoCtx.createGain();
+
+    for (const instrument of INSTRUMENTS) {
+      const opts = {
+        instrument,
+        palette,
+        midiNotes: [43, 50, 55, 59, 62, 67],
+        startTime: 0.6,
+        duration: 0.8,
+        velocity: 0.72,
+        brightness: 0.65,
+      };
+      playOrchestralNote(fullCtx, fullDest, { ...opts, quality: 'full' });
+      playOrchestralNote(ecoCtx, ecoDest, { ...opts, quality: 'eco' });
+    }
+
+    assert.ok(fullCtx._scheduledOscs.length > 0, `${palette}: expected oscillators in full quality`);
+    assert.ok(ecoCtx._scheduledOscs.length > 0, `${palette}: expected oscillators in eco quality`);
+    assert.ok(
+      ecoCtx._scheduledOscs.length < fullCtx._scheduledOscs.length,
+      `${palette}: eco (${ecoCtx._scheduledOscs.length}) should schedule fewer oscillators than full (${fullCtx._scheduledOscs.length})`
+    );
+    for (const o of [...fullCtx._scheduledOscs, ...ecoCtx._scheduledOscs]) {
+      assert.ok(o.startedAt !== null && o.stoppedAt !== null, `${palette}: oscillator missing start/stop`);
+    }
+  }
+});
+
+test('Auto quality monitors scheduler stalls and automatically steps down to Eco on overload', () => {
+  const engine = new RingEngine(motives, {}, transitions);
+  assert.equal(engine.qualityMode, 'auto');
+  assert.equal(engine.effectiveQuality, 'full');
+  assert.equal(engine.autoDowngraded, false);
+
+  // Normal ~40ms ticks never trigger downgrade
+  for (let i = 1; i <= 10; i++) {
+    engine.recordTickTiming(42, i * 42);
+  }
+  assert.equal(engine.effectiveQuality, 'full');
+  assert.equal(engine.autoDowngraded, false);
+
+  // 3 stalls (> 105ms) within 12s trigger Auto -> Eco downgrade
+  engine.recordTickTiming(140, 2000);
+  engine.recordTickTiming(130, 4000);
+  assert.equal(engine.effectiveQuality, 'full', 'two stalls alone should not downgrade yet');
+  engine.recordTickTiming(150, 6000);
+  assert.equal(engine.effectiveQuality, 'eco');
+  assert.equal(engine.autoDowngraded, true);
+
+  // Manually switching to full or re-arming auto resets autoDowngraded
+  engine.setQualityMode('full');
+  assert.equal(engine.effectiveQuality, 'full');
+  assert.equal(engine.autoDowngraded, false);
+
+  engine.setQualityMode('auto');
+  assert.equal(engine.effectiveQuality, 'full');
+  assert.equal(engine.autoDowngraded, false);
+});
+
 
 
