@@ -191,6 +191,14 @@ async function boot() {
     playPauseIcon.textContent = snapshot.isPlaying ? '❚❚' : '▶';
     playPauseText.textContent = snapshot.isPlaying ? 'Pause' : 'Play';
 
+    if (crossfadeBtn) {
+      const isCrossfade = snapshot.transitionStyle === 'crossfade';
+      crossfadeBtn.textContent = isCrossfade ? 'Crossfade' : 'Pivot';
+      crossfadeBtn.title = isCrossfade
+        ? 'Trigger a crossfade to a new motif now'
+        : 'Trigger a Wagnerian pivot transition to a new motif now';
+    }
+
     hudKey.textContent = snapshot.keyName;
     hudBpm.textContent = `${snapshot.currentBpm} BPM`;
     hudDynamic.textContent = snapshot.dynamicMark;
