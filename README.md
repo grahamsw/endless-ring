@@ -20,6 +20,7 @@ A full staging of the Ring Cycle takes roughly 15 hours. The Endless Ring weaves
   - Procedural stereo **Bayreuth-inspired concert hall convolution reverb**
   - Optional breathing **Rhine Pedal** (a deep tonic/fifth contrabass drone inspired by the opening of *Das Rheingold*)
 - **Generative Wagnerian Engine** (`src/engine/ringEngine.js`):
+  - **Wagnerian Markov Chain & Scene Co-Occurrence** (`public/data/transitions.json`): trained on all 37 scenes (673 motif steps, 557 unique directed transitions) across the four operas—choose **Full Ring Markov**, an individual opera (*Das Rheingold*, *Die Walküre*, *Siegfried*, *Götterdämmerung*), or **Free Atmosphere** mode; simultaneous counter-voices bias toward motifs that share a scene in Wagner’s score
   - Lookahead Web Audio clock running **1–4 overlapping motif voices** simultaneously
   - Automatic harmonic transposition into a shared tonal center with **Wagnerian chromatic-mediant key drift** (major/minor thirds), Circle of Fifths, or Locked Key modes
   - Independent organic **rubato** (tempo breathing) and **dynamic swells** (*pp* → *ff*)

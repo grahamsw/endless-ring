@@ -17,11 +17,12 @@ const FAMILY_COLORS = {
 };
 
 export class ConstellationView {
-  constructor(canvas, motives, { onSummon, onHover }) {
+  constructor(canvas, motives, { onSummon, onHover, getNextMotifs }) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.onSummon = onSummon || (() => {});
     this.onHover = onHover || (() => {});
+    this.getNextMotifs = getNextMotifs || (() => []);
 
     this.motives = motives;
     this.innerMotives = motives
@@ -291,6 +292,36 @@ export class ConstellationView {
       tr.alpha -= 0.0045;
       if (tr.alpha <= 0.01) {
         this.threads.splice(i, 1);
+      }
+    }
+
+    // 3b. Gossamer Markov preview threads for hovered motif
+    if (this.hoveredId) {
+      const src = this.nodeById.get(this.hoveredId);
+      const nexts = this.getNextMotifs(this.hoveredId);
+      if (src && nexts.length > 0) {
+        const maxW = nexts[0].weight || 1;
+        for (const item of nexts) {
+          const dst = this.nodeById.get(item.id);
+          if (!dst || dst.motif.id === src.motif.id) continue;
+          const strength = 0.22 + 0.36 * (item.weight / maxW);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(src.x, src.y);
+          ctx.quadraticCurveTo(this.cx, this.cy, dst.x, dst.y);
+          ctx.strokeStyle = `rgba(226, 190, 112, ${strength})`;
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash([2, 4]);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(dst.x, dst.y, 5.5, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(226, 190, 112, ${strength + 0.15})`;
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash([]);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
     }
 

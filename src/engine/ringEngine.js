@@ -28,9 +28,10 @@ const SCHEDULER_INTERVAL_MS = 40;
 const LOOKAHEAD_SEC = 0.16;
 
 export class RingEngine {
-  constructor(motives, callbacks = {}) {
+  constructor(motives, callbacks = {}, transitions = null) {
     this.motives = motives;
     this.motifById = new Map(motives.map((m) => [m.id, m]));
+    this.transitions = transitions;
     this.onStateChange = callbacks.onStateChange || (() => {});
     this.onNoteEvent = callbacks.onNoteEvent || (() => {});
     this.onTransition = callbacks.onTransition || (() => {});
@@ -49,6 +50,7 @@ export class RingEngine {
     this.lastTickTime = null;
 
     // Generative parameters (user-controllable)
+    this.journeyMode = transitions ? 'markov' : 'free'; // 'markov' | 'rheingold' | 'walkure' | 'siegfried' | 'gotterdammerung' | 'free'
     this.drama = 0.42;           // 0 = Pastoral Rhine, 0.5 = Heroic, 1 = Twilight/Doom
     this.targetDensity = 2;      // 1..4 simultaneous motif slots
     this.tempoMultiplier = 1.0;  // 0.55..1.45
@@ -126,7 +128,7 @@ export class RingEngine {
       const opener = this.pickNextMotif(null, true);
       this.spawnSlot(opener, { fadeInSec: 2.2 });
       if (this.targetDensity >= 2) {
-        const second = this.pickNextMotif(opener, false);
+        const second = this.pickNextMotif(opener, false, 'layer');
         this.spawnSlot(second, {
           delaySec: 2.8,
           fadeInSec: 3.4,
@@ -391,39 +393,119 @@ export class RingEngine {
     return shift;
   }
 
-  pickNextMotif(referenceMotif, isOpener = false) {
-    const activeIds = new Set(this.slots.filter((s) => !s.fadingOut).map((s) => s.motif.id));
+  setJourneyMode(mode) {
+    this.journeyMode = mode;
+    this.emitState();
+  }
 
-    if (isOpener && this.drama < 0.6) {
-      const openings = ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'];
-      const pick = openings[Math.floor(Math.random() * openings.length)];
-      if (this.motifById.has(pick)) return this.motifById.get(pick);
+  getActiveTransitionMap() {
+    if (!this.transitions || this.journeyMode === 'free') return null;
+    if (this.journeyMode === 'markov') return this.transitions.full || null;
+    return this.transitions.operas?.[this.journeyMode]?.transitions || this.transitions.full || null;
+  }
+
+  getActivePool() {
+    if (this.transitions && this.transitions.operas?.[this.journeyMode]) {
+      const ids = new Set(this.transitions.operas[this.journeyMode].motifs || []);
+      const subset = this.motives.filter((m) => ids.has(m.id));
+      if (subset.length > 0) return subset;
+    }
+    return this.motives;
+  }
+
+  /**
+   * Returns the top probable Wagnerian successor motifs for a given motif ID,
+   * used by the Constellation to render faint preview threads.
+   */
+  getTopNextMotifs(motifId, limit = 5) {
+    const map = this.getActiveTransitionMap();
+    if (!map || !map[motifId]) return [];
+    return Object.entries(map[motifId])
+      .filter(([id]) => this.motifById.has(id))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([id, weight]) => ({ id, weight }));
+  }
+
+  pickNextMotif(referenceMotif, isOpener = false, role = 'transition') {
+    const activeSlots = this.slots.filter((s) => !s.fadingOut);
+    const activeIds = new Set(activeSlots.map((s) => s.motif.id));
+    const operaPool = this.getActivePool();
+
+    if (isOpener) {
+      const operaOpeners = {
+        rheingold: ['ex-5', 'ex-6', 'ex-7', 'ex-22'],
+        walkure: ['pjb-d74', 'pjb-d35', 'pjb-d36', 'ex-1'],
+        siegfried: ['pjb-d9', 'pjb-d50', 'pjb-d48', 'ex-16'],
+        gotterdammerung: ['pjb-d24', 'ex-8', 'ex-10', 'pjb-d84'],
+      };
+      const preferred = operaOpeners[this.journeyMode] || (this.drama < 0.6 ? ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'] : []);
+      const validOpeners = preferred.filter((id) => this.motifById.has(id));
+      if (validOpeners.length > 0) {
+        return this.motifById.get(validOpeners[Math.floor(Math.random() * validOpeners.length)]);
+      }
     }
 
-    const candidates = this.motives.filter((m) => !activeIds.has(m.id));
-    const pool = candidates.length > 0 ? candidates : this.motives;
+    const candidates = operaPool.filter((m) => !activeIds.has(m.id));
+    const pool = candidates.length > 0 ? candidates : operaPool;
 
+    // 1. Wagnerian Markov transition when handing off from a finishing motif
+    const transMap = this.getActiveTransitionMap();
+    if (role === 'transition' && transMap && referenceMotif && transMap[referenceMotif.id]) {
+      const edges = transMap[referenceMotif.id];
+      const markovCandidates = pool.filter((m) => edges[m.id] > 0);
+      // 88% follow Wagner's actual transitions; 12% allow exploratory leap
+      if (markovCandidates.length > 0 && Math.random() < 0.88) {
+        return this.sampleWeighted(markovCandidates, (m) => {
+          const edgeW = edges[m.id] || 1;
+          const moodDist = Math.abs(m.mood - this.drama);
+          // Blend Markov transition frequency with subtle Atmosphere bias
+          let w = Math.pow(edgeW, 0.85) * (0.45 + 0.55 * Math.exp(-moodDist * 2.2));
+          if (m.meterGroup === referenceMotif.meterGroup) w *= 1.25;
+          w *= this.recencyFactor(m.id);
+          return w;
+        });
+      }
+    }
+
+    // 2. Scene co-occurrence bias when layering simultaneous voices or exploring
+    const coMap = this.journeyMode !== 'free' ? this.transitions?.cooccurrence : null;
+    return this.sampleWeighted(pool, (m) => {
+      const moodDist = Math.abs(m.mood - this.drama);
+      let w = Math.exp(-moodDist * 3.0) + 0.14;
+
+      if (referenceMotif && m.meterGroup === referenceMotif.meterGroup) {
+        w *= 1.55;
+      }
+
+      if (coMap && activeSlots.length > 0) {
+        let coScore = 0;
+        for (const s of activeSlots) {
+          coScore += coMap[s.motif.id]?.[m.id] || 0;
+        }
+        if (coScore > 0) {
+          w *= 1 + Math.min(4.5, coScore * 0.9);
+        }
+      }
+
+      w *= this.recencyFactor(m.id);
+      return w;
+    });
+  }
+
+  recencyFactor(motifId) {
+    const recentIdx = this.recentMotifIds.indexOf(motifId);
+    if (recentIdx === -1) return 1.0;
+    return 0.22 + (recentIdx / Math.max(1, this.recentMotifIds.length)) * 0.45;
+  }
+
+  sampleWeighted(pool, weightFn) {
     let totalWeight = 0;
     const weighted = pool.map((m) => {
-      // Mood proximity to drama dial
-      const moodDist = Math.abs(m.mood - this.drama);
-      let w = Math.exp(-moodDist * 3.2) + 0.12;
-
-      // Prefer compatible meter feel when layering
-      if (referenceMotif && m.meterGroup === referenceMotif.meterGroup) {
-        w *= 1.65;
-      }
-
-      // Recency penalty so the endless ring stays varied
-      const recentIdx = this.recentMotifIds.indexOf(m.id);
-      if (recentIdx !== -1) {
-        w *= 0.25 + (recentIdx / Math.max(1, this.recentMotifIds.length)) * 0.4;
-      }
-
-      totalWeight += w;
-      return { motif: m, weight: w };
+      const weight = Math.max(0.0001, weightFn(m));
+      totalWeight += weight;
+      return { motif: m, weight };
     });
-
     let r = Math.random() * totalWeight;
     for (const item of weighted) {
       r -= item.weight;
@@ -496,7 +578,7 @@ export class RingEngine {
     const active = this.slots.filter((s) => !s.fadingOut);
     if (active.length < this.targetDensity) {
       const ref = active[active.length - 1]?.motif || null;
-      const next = this.pickNextMotif(ref, false);
+      const next = this.pickNextMotif(ref, false, 'layer');
       this.spawnSlot(next, { fadeInSec: 2.8 });
     } else if (active.length > this.targetDensity) {
       const excess = active.length - this.targetDensity;
@@ -658,6 +740,7 @@ export class RingEngine {
       currentBpm: this.currentBpm,
       dynamicMark: this.getDynamicMark(),
       dynamicLevel: this.dynamicLevel,
+      journeyMode: this.journeyMode,
       drama: this.drama,
       targetDensity: this.targetDensity,
       dwellSeconds: this.dwellSeconds,
