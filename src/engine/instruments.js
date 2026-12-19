@@ -359,3 +359,56 @@ function triggerHarp(ctx, dest, freq, start, dur, amp, brightness) {
   osc2.stop(stopAt);
   osc3.stop(stopAt);
 }
+
+/**
+ * Plays a soft, hair-pin orchestral bridge chord (muted low strings + warm horn pad)
+ * spanning the musical breath between an outgoing motif and an incoming motif.
+ */
+export function playBridgeSwell(ctx, destination, {
+  midiNotes = [48, 55, 60],
+  startTime,
+  duration = 2.2,
+  velocity = 0.5,
+}) {
+  if (!midiNotes || midiNotes.length === 0) return;
+  const safeDur = Math.max(0.6, Math.min(duration, 5.0));
+  const chordScale = 1 / Math.sqrt(midiNotes.length);
+  const peakAmp = Math.min(0.22, velocity * chordScale * 0.22);
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(340, startTime);
+  filter.frequency.exponentialRampToValueAtTime(980, startTime + safeDur * 0.45);
+  filter.frequency.exponentialRampToValueAtTime(380, startTime + safeDur);
+  filter.Q.value = 0.7;
+
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0.0001, startTime);
+  env.gain.linearRampToValueAtTime(peakAmp, startTime + safeDur * 0.42);
+  env.gain.exponentialRampToValueAtTime(0.0001, startTime + safeDur + 0.4);
+
+  filter.connect(env).connect(destination);
+
+  const stopAt = startTime + safeDur + 0.46;
+  for (const midi of midiNotes) {
+    const freq = midiToFreq(midi);
+    const oscA = ctx.createOscillator();
+    const oscB = ctx.createOscillator();
+    oscA.type = 'triangle';
+    oscB.type = 'sawtooth';
+    oscA.frequency.setValueAtTime(freq, startTime);
+    oscB.frequency.setValueAtTime(freq, startTime);
+    oscB.detune.setValueAtTime(4.5, startTime);
+
+    const gB = ctx.createGain();
+    gB.gain.value = 0.35;
+
+    oscA.connect(filter);
+    oscB.connect(gB).connect(filter);
+    oscA.start(startTime);
+    oscB.start(startTime);
+    oscA.stop(stopAt);
+    oscB.stop(stopAt);
+  }
+}
+

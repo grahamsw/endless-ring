@@ -14,7 +14,12 @@ import {
   createHallReverb,
   createRhinePedal,
   playOrchestralNote,
+  playBridgeSwell,
 } from './instruments.js';
+import {
+  computePivotKey,
+  buildBridgeChord,
+} from './transitions.js';
 
 export const PITCH_NAMES = [
   'C', 'D♭', 'D', 'E♭', 'E', 'F',
@@ -51,6 +56,7 @@ export class RingEngine {
 
     // Generative parameters (user-controllable)
     this.journeyMode = transitions ? 'markov' : 'free'; // 'markov' | 'rheingold' | 'walkure' | 'siegfried' | 'gotterdammerung' | 'free'
+    this.transitionStyle = 'dovetail'; // 'dovetail' (pivot + phrase breath + bridge) | 'crossfade'
     this.drama = 0.42;           // 0 = Pastoral Rhine, 0.5 = Heroic, 1 = Twilight/Doom
     this.targetDensity = 2;      // 1..4 simultaneous motif slots
     this.tempoMultiplier = 1.0;  // 0.55..1.45
@@ -339,6 +345,94 @@ export class RingEngine {
     this.emitState();
   }
 
+  setTransitionStyle(style) {
+    this.transitionStyle = style === 'crossfade' ? 'crossfade' : 'dovetail';
+    this.emitState();
+  }
+
+  /**
+   * Transitions cleanly from an outgoing slot to `nextMotif`.
+   * - In 'dovetail' mode: stops scheduling new notes on the outgoing slot so its
+   *   final harmony rings into the hall reverb, computes a common-tone / pivot-note
+   *   key alignment, optionally plays an orchestral bridge swell across contrasting
+   *   families/keys, and brings `nextMotif` in cleanly after a musical breath.
+   * - In 'crossfade' mode: classic ambient volume overlap.
+   */
+  handoffSlot(outgoingSlot, nextMotif, { isManual = false } = {}) {
+    if (!nextMotif) return;
+    const now = this.ctx.currentTime;
+
+    if (this.transitionStyle === 'crossfade' || !outgoingSlot) {
+      const xfade = isManual ? 2.4 : this.sampleCrossfadeSec();
+      if (outgoingSlot) {
+        this.fadeOutSlot(outgoingSlot, xfade);
+      }
+      this.spawnSlot(nextMotif, { fadeInSec: xfade * 0.9 });
+      if (outgoingSlot) {
+        this.onTransition({ fromId: outgoingSlot.motif.id, toId: nextMotif.id, style: 'crossfade' });
+      }
+      return;
+    }
+
+    // 1. Phrase-end dovetailing: stop scheduling new notes on outgoing slot, let final chord ring
+    outgoingSlot.stopScheduling = true;
+    this.fadeOutSlot(outgoingSlot, isManual ? 1.8 : 2.2);
+
+    // 2. Common-tone / pivot-note modulation
+    const dueToModulate = now >= this.nextModulationAt - 12;
+    const pivot = computePivotKey({
+      outgoingMotif: outgoingSlot.motif,
+      outgoingShift: outgoingSlot.semitoneShift,
+      nextMotif,
+      currentTargetPitch: this.targetPitch,
+      modulationMode: this.modulationMode,
+      preferModulate: dueToModulate || Math.random() < 0.35,
+    });
+
+    if (pivot.isPivotModulation && this.modulationMode !== 'locked') {
+      this.targetPitch = pivot.targetPitch;
+      this.nextModulationAt = now + 28 + Math.random() * 20;
+      if (this.pedal) {
+        this.pedal.setPitchClass(this.targetPitch, now);
+      }
+      for (const s of this.slots) {
+        if (!s.fadingOut && !s.stopScheduling) {
+          s.semitoneShift = this.computeTransposition(s.motif, this.targetPitch);
+          s.keyLabel = `${PITCH_NAMES[this.targetPitch]} ${s.motif.key.includes('minor') ? 'minor' : 'major'}`;
+        }
+      }
+    }
+
+    // 3. Musical breath & optional orchestral bridge swell on contrasting transitions
+    const secPerBeat = 60 / Math.max(40, this.currentBpm);
+    const isContrasting = outgoingSlot.motif.family !== nextMotif.family || pivot.isPivotModulation;
+    const useBridge = !isManual && isContrasting && Math.random() < 0.45;
+    const breathBeats = useBridge ? 1.75 : isManual ? 0.5 : 0.75;
+    const breathSec = Math.max(0.25, Math.min(2.2, breathBeats * secPerBeat));
+
+    if (useBridge && this.wetBus) {
+      const bridgeNotes = buildBridgeChord(pivot.pivotPitchClass, this.targetPitch, this.drama);
+      playBridgeSwell(this.ctx, this.wetBus, {
+        midiNotes: bridgeNotes,
+        startTime: now + 0.05,
+        duration: breathSec * 1.45,
+        velocity: this.dynamicLevel * 0.72,
+      });
+    }
+
+    this.spawnSlot(nextMotif, {
+      delaySec: breathSec,
+      fadeInSec: Math.min(1.4, Math.max(0.65, breathSec * 0.9)),
+    });
+
+    this.onTransition({
+      fromId: outgoingSlot.motif.id,
+      toId: nextMotif.id,
+      style: useBridge ? 'bridge' : 'dovetail',
+      pivot,
+    });
+  }
+
   triggerCrossfade() {
     if (!this.isPlaying) {
       this.start();
@@ -347,13 +441,7 @@ export class RingEngine {
     const active = this.slots.filter((s) => !s.fadingOut);
     const victim = active.find((s) => !s.locked) || active[0];
     const next = this.pickNextMotif(victim ? victim.motif : null, false);
-    if (victim) {
-      this.fadeOutSlot(victim, 2.6);
-    }
-    this.spawnSlot(next, { fadeInSec: 2.4 });
-    if (victim) {
-      this.onTransition({ fromId: victim.motif.id, toId: next.id });
-    }
+    this.handoffSlot(victim, next, { isManual: true });
     this.emitState();
   }
 
@@ -661,6 +749,8 @@ export class RingEngine {
     let stateDirty = this.slots.length !== beforeLen;
 
     for (const slot of this.slots) {
+      if (slot.stopScheduling) continue;
+
       // Scale motif tempo gently toward global tempo so disparate motifs blend naturally
       const motifTempoRatio = slot.motif.bpm / 120;
       const blendedRatio = 0.55 + 0.45 * Math.min(1.4, Math.max(0.65, motifTempoRatio));
@@ -714,12 +804,8 @@ export class RingEngine {
           if (!slot.locked && !slot.fadingOut) {
             slot.cyclesRemaining -= 1;
             if (slot.cyclesRemaining <= 0) {
-              // Crossfade smoothly to a new motif
               const nextMotif = this.pickNextMotif(slot.motif, false);
-              const xfade = this.sampleCrossfadeSec();
-              this.fadeOutSlot(slot, xfade);
-              this.spawnSlot(nextMotif, { fadeInSec: xfade * 0.9 });
-              this.onTransition({ fromId: slot.motif.id, toId: nextMotif.id });
+              this.handoffSlot(slot, nextMotif, { isManual: false });
               break;
             }
           }
@@ -742,6 +828,7 @@ export class RingEngine {
       dynamicMark: this.getDynamicMark(),
       dynamicLevel: this.dynamicLevel,
       journeyMode: this.journeyMode,
+      transitionStyle: this.transitionStyle,
       drama: this.drama,
       targetDensity: this.targetDensity,
       dwellSeconds: this.dwellSeconds,
