@@ -22,6 +22,10 @@ export const ABOUT_CONTENT = {
       heading: 'Credits & Sources',
       body: 'Music by Richard Wagner (1848–1874, public domain). Core motif numbering and taxonomy adapted from Deryck Cooke’s An Introduction to Der Ring des Nibelungen, combined with public muscript transcriptions from Peter Billam’s Ring leitmotif archive.',
     },
+    {
+      heading: 'Part of the Spiderhats Universe of Unnecessary Content',
+      body: 'If you like this sort of thing take a look at https://spiderhats.com, and please get in touch',
+    },
   ],
   contactHeading: 'Say Hello',
   contactPrompt: 'Found a favorite combination, spotted a stray note, or just want to say hi?',
