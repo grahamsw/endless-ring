@@ -57,6 +57,9 @@ export class RingEngine {
     // Generative parameters (user-controllable)
     this.journeyMode = transitions ? 'markov' : 'free'; // 'markov' | 'rheingold' | 'walkure' | 'siegfried' | 'gotterdammerung' | 'free'
     this.transitionStyle = 'dovetail'; // 'dovetail' (pivot + phrase breath + bridge) | 'crossfade'
+    this.selectedFamilies = new Set(); // empty = all families
+    this.selectedMotifIds = new Set(); // empty = no individual motif subset
+    this.steeringStrength = 0.75;      // 0 = visual only, 0.5 = gentle bias, 1.0 = strict lock
     this.drama = 0.42;           // 0 = Pastoral Rhine, 0.5 = Heroic, 1 = Twilight/Doom
     this.targetDensity = 2;      // 1..4 simultaneous motif slots
     this.tempoMultiplier = 1.0;  // 0.55..1.45
@@ -515,10 +518,60 @@ export class RingEngine {
       .map(([id, weight]) => ({ id, weight }));
   }
 
+  setSelectedFamilies(families) {
+    this.selectedFamilies = new Set(families || []);
+    this.emitState();
+  }
+
+  setSelectedMotifIds(ids) {
+    this.selectedMotifIds = new Set(ids || []);
+    this.emitState();
+  }
+
+  setSteeringStrength(strength) {
+    this.steeringStrength = Math.max(0, Math.min(1, Number(strength) || 0));
+    this.emitState();
+  }
+
+  hasActiveSelection() {
+    return this.selectedFamilies.size > 0 || this.selectedMotifIds.size > 0;
+  }
+
+  isMotifSelected(motif) {
+    if (!this.hasActiveSelection()) return true;
+    if (this.selectedMotifIds.size > 0 && this.selectedMotifIds.has(motif.id)) return true;
+    if (this.selectedFamilies.size > 0 && this.selectedFamilies.has(motif.family)) return true;
+    return false;
+  }
+
+  steeringWeight(motif) {
+    if (!this.hasActiveSelection() || this.steeringStrength <= 0.001) return 1.0;
+    const match = this.isMotifSelected(motif);
+    if (this.steeringStrength >= 0.99) {
+      return match ? 1.0 : 0.0;
+    }
+    return match
+      ? 1 + this.steeringStrength * 9
+      : Math.max(0.02, Math.pow(1 - this.steeringStrength, 2.2));
+  }
+
   pickNextMotif(referenceMotif, isOpener = false, role = 'transition') {
     const activeSlots = this.slots.filter((s) => !s.fadingOut);
     const activeIds = new Set(activeSlots.map((s) => s.motif.id));
-    const operaPool = this.getActivePool();
+    let operaPool = this.getActivePool();
+
+    // If steering is strict (100%) and a selection is active, restrict the pool strictly
+    const isStrict = this.hasActiveSelection() && this.steeringStrength >= 0.99;
+    if (isStrict) {
+      const strictInOpera = operaPool.filter((m) => this.isMotifSelected(m));
+      if (strictInOpera.length > 0) {
+        operaPool = strictInOpera;
+      } else {
+        // Fallback to global matching motifs if opera subset has zero overlap
+        const strictGlobal = this.motives.filter((m) => this.isMotifSelected(m));
+        if (strictGlobal.length > 0) operaPool = strictGlobal;
+      }
+    }
 
     if (isOpener) {
       const operaOpeners = {
@@ -529,7 +582,9 @@ export class RingEngine {
       };
       const poolIds = new Set(operaPool.map((m) => m.id));
       const preferred = operaOpeners[this.journeyMode] || (this.drama < 0.6 ? ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'] : []);
-      const validOpeners = preferred.filter((id) => poolIds.has(id));
+      const validOpeners = preferred.filter(
+        (id) => poolIds.has(id) && (!this.hasActiveSelection() || this.steeringStrength < 0.5 || this.isMotifSelected(this.motifById.get(id)))
+      );
       if (validOpeners.length > 0) {
         return this.motifById.get(validOpeners[Math.floor(Math.random() * validOpeners.length)]);
       }
@@ -548,9 +603,9 @@ export class RingEngine {
         return this.sampleWeighted(markovCandidates, (m) => {
           const edgeW = edges[m.id] || 1;
           const moodDist = Math.abs(m.mood - this.drama);
-          // Blend Markov transition frequency with subtle Atmosphere bias
           let w = Math.pow(edgeW, 0.85) * (0.45 + 0.55 * Math.exp(-moodDist * 2.2));
           if (m.meterGroup === referenceMotif.meterGroup) w *= 1.25;
+          w *= this.steeringWeight(m);
           w *= this.recencyFactor(m.id);
           return w;
         });
@@ -577,6 +632,7 @@ export class RingEngine {
         }
       }
 
+      w *= this.steeringWeight(m);
       w *= this.recencyFactor(m.id);
       return w;
     });
@@ -829,6 +885,9 @@ export class RingEngine {
       dynamicLevel: this.dynamicLevel,
       journeyMode: this.journeyMode,
       transitionStyle: this.transitionStyle,
+      selectedFamilies: [...this.selectedFamilies],
+      selectedMotifIds: [...this.selectedMotifIds],
+      steeringStrength: this.steeringStrength,
       drama: this.drama,
       targetDensity: this.targetDensity,
       dwellSeconds: this.dwellSeconds,
