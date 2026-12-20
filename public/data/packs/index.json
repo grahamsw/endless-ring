@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ring",
+    "name": "Wagner · The Ring Cycle (148)",
+    "path": "./data/packs/ring/pack.json"
+  },
+  {
+    "id": "bach",
+    "name": "Bach · Counterpoint & Chorales (20)",
+    "path": "./data/packs/bach/pack.json"
+  },
+  {
+    "id": "mahler",
+    "name": "Mahler · Symphonies 1–9 & Lied (20)",
+    "path": "./data/packs/mahler/pack.json"
+  },
+  {
+    "id": "stravinsky",
+    "name": "Stravinsky · Ballets & Psalms (20)",
+    "path": "./data/packs/stravinsky/pack.json"
+  }
+]

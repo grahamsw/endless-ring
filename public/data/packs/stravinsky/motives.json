@@ -1,0 +1,2390 @@
+[
+  {
+    "id": "strav-rite-bassoon",
+    "exNumber": "Rite I",
+    "name": "Opening Bassoon Cry",
+    "opera": "The Rite of Spring",
+    "family": "rite",
+    "mood": 0.35,
+    "defaultInstrument": "woodwinds",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      64,
+      72
+    ],
+    "description": "The haunting high-register Lithuanian folk melody opening The Rite of Spring.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-rite-augurs",
+    "exNumber": "Rite II",
+    "name": "Augurs of Spring Polychord",
+    "opera": "The Rite of Spring",
+    "family": "rite",
+    "mood": 0.92,
+    "defaultInstrument": "strings",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 118,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      40,
+      70
+    ],
+    "description": "The seismic bitonal chord (E♭7 over F♭ major) pounding with irregular accents.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              40,
+              47,
+              52,
+              56,
+              61,
+              63,
+              67,
+              70
+            ],
+            "dur": 0.5
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-rite-rounds",
+    "exNumber": "Rite IV",
+    "name": "Spring Rounds (Khorovod)",
+    "opera": "The Rite of Spring",
+    "family": "rite",
+    "mood": 0.42,
+    "defaultInstrument": "woodwinds",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      44,
+      68
+    ],
+    "description": "Archaic parallel-chord folk chant swaying beneath high trills.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              56
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              49,
+              56
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-rite-mystic",
+    "exNumber": "Rite IX",
+    "name": "Mystic Circles of the Young Girls",
+    "opera": "The Rite of Spring",
+    "family": "rite",
+    "mood": 0.3,
+    "defaultInstrument": "strings",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 62,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      69
+    ],
+    "description": "Nocturnal, hypnotic string choir moving in parallel dissonant triads.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              59,
+              62,
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              61,
+              64,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              62,
+              66,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              59,
+              62,
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              57,
+              61,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              59,
+              62,
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              47
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-rite-sacrifice",
+    "exNumber": "Rite XIV",
+    "name": "Sacrificial Dance",
+    "opera": "The Rite of Spring",
+    "family": "rite",
+    "mood": 0.96,
+    "defaultInstrument": "brass",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 126,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      38,
+      72
+    ],
+    "description": "Razor-sharp jagged brass stabs from the ecstatic final dance.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62,
+              65,
+              68,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              62,
+              65,
+              68,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              63,
+              67,
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              62,
+              65,
+              68,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              62,
+              65,
+              68,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              60,
+              64,
+              67,
+              70
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              38
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-firebird-intro",
+    "exNumber": "Fire I",
+    "name": "Kashchei's Enchanted Garden",
+    "opera": "The Firebird",
+    "family": "firebird",
+    "mood": 0.66,
+    "defaultInstrument": "strings",
+    "key": "Ab minor",
+    "transpose": 8,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      41,
+      71
+    ],
+    "description": "Sinister creeping tritone ostinato in the low cellos and basses.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              44
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              41
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              44
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              44
+            ],
+            "dur": 0.25
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              56,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65,
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-firebird-infernal",
+    "exNumber": "Fire II",
+    "name": "Infernal Dance of King Kashchei",
+    "opera": "The Firebird",
+    "family": "firebird",
+    "mood": 0.9,
+    "defaultInstrument": "brass",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 128,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      39,
+      75
+    ],
+    "description": "Explosive syncopated brass-and-woodwind frenzy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57,
+              63,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              39
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              40
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-firebird-berceuse",
+    "exNumber": "Fire III",
+    "name": "Firebird Berceuse (Lullaby)",
+    "opera": "The Firebird",
+    "family": "firebird",
+    "mood": 0.18,
+    "defaultInstrument": "woodwinds",
+    "key": "Eb minor",
+    "transpose": 3,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      51,
+      71
+    ],
+    "description": "Hypnotic chromatic lullaby swaying in the solo bassoon over muted harp.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              58
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              51,
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              51,
+              56
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-firebird-finale",
+    "exNumber": "Fire IV",
+    "name": "Firebird Finale Hymn",
+    "opera": "The Firebird",
+    "family": "firebird",
+    "mood": 0.46,
+    "defaultInstrument": "brass",
+    "key": "B major",
+    "transpose": 11,
+    "bpm": 66,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      42,
+      75
+    ],
+    "description": "The radiant, glowing Russian folk hymn rising from a single solo horn to golden splendor.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              75
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              47,
+              54,
+              59
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-petrushka-chord",
+    "exNumber": "Pet I",
+    "name": "The Petrushka Polychord",
+    "opera": "Petrushka",
+    "family": "petrushka",
+    "mood": 0.74,
+    "defaultInstrument": "brass",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 112,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Stravinsky's famous tritone clash: bright C major colliding directly with F♯ major.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60,
+              64,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              66,
+              70,
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              60,
+              64,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              66,
+              70,
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              60,
+              64,
+              66,
+              67,
+              70,
+              73
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              42
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48,
+              54
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-petrushka-fair",
+    "exNumber": "Pet II",
+    "name": "Shrovetide Fair Ostinato",
+    "opera": "Petrushka",
+    "family": "petrushka",
+    "mood": 0.52,
+    "defaultInstrument": "woodwinds",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 122,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      50,
+      81
+    ],
+    "description": "Bustling, shimmering crowd ostinato of flutes and accordions at the winter fair.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-petrushka-russian",
+    "exNumber": "Pet III",
+    "name": "Russian Dance",
+    "opera": "Petrushka",
+    "family": "petrushka",
+    "mood": 0.62,
+    "defaultInstrument": "harp",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 126,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      43,
+      77
+    ],
+    "description": "Pounding parallel-triad piano dance that brings the puppets to life.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67,
+              72,
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69,
+              74,
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67,
+              72,
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              64,
+              69,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              62,
+              67,
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              64,
+              69,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67,
+              72,
+              76
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-soldat-march",
+    "exNumber": "Soldat I",
+    "name": "The Soldier's March",
+    "opera": "L'Histoire du Soldat",
+    "family": "chamber",
+    "mood": 0.58,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 114,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "Wry, off-kilter walking bass beneath jagged violin-and-cornet march phrases.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-soldat-royal",
+    "exNumber": "Soldat II",
+    "name": "Royal March (Trombone & Cornet)",
+    "opera": "L'Histoire du Soldat",
+    "family": "chamber",
+    "mood": 0.68,
+    "defaultInstrument": "brass",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 118,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      39,
+      74
+    ],
+    "description": "Biting, swaggering pasodoble fanfare for cornet and trombone.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              39
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              46
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-soldat-chorale",
+    "exNumber": "Soldat III",
+    "name": "Great Chorale",
+    "opera": "L'Histoire du Soldat",
+    "family": "chamber",
+    "mood": 0.4,
+    "defaultInstrument": "brass",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      52,
+      72
+    ],
+    "description": "Refracted, modernist Bach-style chorale with bittersweet cross-relations.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57,
+              64,
+              72
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55,
+              62,
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              53,
+              60,
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52,
+              59,
+              68
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-psalms-chord",
+    "exNumber": "Psalms I",
+    "name": "The Psalms Chord (Exaudi)",
+    "opera": "Symphony of Psalms",
+    "family": "psalms",
+    "mood": 0.54,
+    "defaultInstrument": "brass",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 88,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.5,
+    "pitchRange": [
+      40,
+      79
+    ],
+    "description": "The iconic, radiant E-minor voicing opening Symphony of Psalms, answered by racing octatonic winds.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40,
+              47,
+              52,
+              67,
+              71,
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              73
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40,
+              47,
+              52,
+              67,
+              71,
+              79
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-psalms-ostinato",
+    "exNumber": "Psalms I",
+    "name": "Exaudi Orationem Meam",
+    "opera": "Symphony of Psalms",
+    "family": "psalms",
+    "mood": 0.48,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 92,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      52,
+      67
+    ],
+    "description": "Incantatory, chanting two-note oscillation over interlocking octatonic arpeggios.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-psalms-fugue",
+    "exNumber": "Psalms II",
+    "name": "Double Fugue Subject (Oboe)",
+    "opera": "Symphony of Psalms",
+    "family": "psalms",
+    "mood": 0.44,
+    "defaultInstrument": "woodwinds",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      75
+    ],
+    "description": "Luminous, angular C-minor oboe fugue subject—Stravinsky's homage to Bach.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-psalms-alleluia",
+    "exNumber": "Psalms III",
+    "name": "Allelujah Cadence",
+    "opera": "Symphony of Psalms",
+    "family": "psalms",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      69
+    ],
+    "description": "Pure, serene white-note Allelujah opening the third movement in hushed reverence.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48,
+              55,
+              60,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              53,
+              60,
+              65,
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50,
+              57,
+              62,
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48,
+              55,
+              60,
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  },
+  {
+    "id": "strav-psalms-laudate",
+    "exNumber": "Psalms III",
+    "name": "Laudate Dominum (Cathedral Ostinato)",
+    "opera": "Symphony of Psalms",
+    "family": "psalms",
+    "mood": 0.14,
+    "defaultInstrument": "harp",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 54,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      36,
+      76
+    ],
+    "description": "The transcendent, bell-like four-note rocking ostinato closing Symphony of Psalms in timeless peace.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60,
+              67,
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              62,
+              67,
+              74
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              63,
+              67,
+              72
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              60,
+              67,
+              76
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              36
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              36
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              39
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              36
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "stravinsky"
+  }
+]

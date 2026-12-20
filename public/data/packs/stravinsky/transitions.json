@@ -1,0 +1,601 @@
+{
+  "stats": {
+    "scenes": 12,
+    "steps": 207,
+    "uniqueTransitions": 207,
+    "connectedMotifs": 20
+  },
+  "full": {
+    "strav-rite-bassoon": {
+      "strav-rite-augurs": 8.2,
+      "strav-rite-rounds": 4.3,
+      "strav-rite-mystic": 4.3,
+      "strav-rite-sacrifice": 3.4,
+      "strav-firebird-berceuse": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9,
+      "strav-psalms-alleluia": 0.9,
+      "strav-psalms-laudate": 0.9
+    },
+    "strav-rite-augurs": {
+      "strav-rite-rounds": 7.4,
+      "strav-rite-bassoon": 3.4,
+      "strav-rite-mystic": 3.4,
+      "strav-rite-sacrifice": 4.3,
+      "strav-firebird-infernal": 0.9,
+      "strav-petrushka-chord": 0.9
+    },
+    "strav-rite-rounds": {
+      "strav-rite-mystic": 8.3,
+      "strav-rite-bassoon": 4.3,
+      "strav-rite-augurs": 3.4,
+      "strav-rite-sacrifice": 3.4,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9,
+      "strav-psalms-alleluia": 0.9
+    },
+    "strav-rite-mystic": {
+      "strav-rite-sacrifice": 7.9,
+      "strav-rite-bassoon": 4.3,
+      "strav-rite-augurs": 3.4,
+      "strav-rite-rounds": 4.3,
+      "strav-firebird-berceuse": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9,
+      "strav-psalms-alleluia": 0.9,
+      "strav-psalms-laudate": 0.9
+    },
+    "strav-rite-sacrifice": {
+      "strav-rite-bassoon": 3.4,
+      "strav-rite-augurs": 4.3,
+      "strav-rite-rounds": 3.4,
+      "strav-rite-mystic": 3.4,
+      "strav-firebird-infernal": 0.9,
+      "strav-petrushka-chord": 0.9
+    },
+    "strav-firebird-intro": {
+      "strav-firebird-infernal": 7.6,
+      "strav-firebird-berceuse": 3.4,
+      "strav-firebird-finale": 4.3,
+      "strav-petrushka-chord": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9
+    },
+    "strav-firebird-infernal": {
+      "strav-firebird-berceuse": 7.9,
+      "strav-rite-augurs": 0.9,
+      "strav-rite-sacrifice": 0.9,
+      "strav-firebird-intro": 3.4,
+      "strav-firebird-finale": 3.4,
+      "strav-petrushka-chord": 0.9,
+      "strav-soldat-royal": 0.9
+    },
+    "strav-firebird-berceuse": {
+      "strav-firebird-finale": 8.4,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-intro": 3.4,
+      "strav-firebird-infernal": 3.4,
+      "strav-psalms-alleluia": 0.9,
+      "strav-psalms-laudate": 0.9
+    },
+    "strav-firebird-finale": {
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-intro": 4.3,
+      "strav-firebird-infernal": 3.4,
+      "strav-firebird-berceuse": 3.4,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9
+    },
+    "strav-petrushka-chord": {
+      "strav-petrushka-russian": 8.8,
+      "strav-rite-augurs": 0.9,
+      "strav-rite-sacrifice": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-infernal": 0.9,
+      "strav-petrushka-fair": 4.3,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-psalms-chord": 0.9
+    },
+    "strav-petrushka-fair": {
+      "strav-petrushka-chord": 8.8,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-russian": 4.3,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9
+    },
+    "strav-petrushka-russian": {
+      "strav-rite-rounds": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-chord": 4.3,
+      "strav-petrushka-fair": 4.3,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9
+    },
+    "strav-soldat-march": {
+      "strav-soldat-royal": 8.5,
+      "strav-rite-rounds": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-chord": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-chorale": 4.3,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9
+    },
+    "strav-soldat-royal": {
+      "strav-soldat-chorale": 7.4,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-infernal": 0.9,
+      "strav-petrushka-chord": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 4.3,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9
+    },
+    "strav-soldat-chorale": {
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 4.3,
+      "strav-soldat-royal": 3.4,
+      "strav-psalms-chord": 0.9,
+      "strav-psalms-ostinato": 0.9,
+      "strav-psalms-fugue": 0.9,
+      "strav-psalms-alleluia": 0.9
+    },
+    "strav-psalms-chord": {
+      "strav-psalms-ostinato": 9.3,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-chord": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-fugue": 4.3,
+      "strav-psalms-alleluia": 3.4,
+      "strav-psalms-laudate": 3.4
+    },
+    "strav-psalms-ostinato": {
+      "strav-psalms-fugue": 9.1,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-intro": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-royal": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 4.3,
+      "strav-psalms-alleluia": 3.4,
+      "strav-psalms-laudate": 3.4
+    },
+    "strav-psalms-fugue": {
+      "strav-psalms-alleluia": 9.1,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-finale": 0.9,
+      "strav-petrushka-fair": 0.9,
+      "strav-petrushka-russian": 0.9,
+      "strav-soldat-march": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 4.3,
+      "strav-psalms-ostinato": 4.3,
+      "strav-psalms-laudate": 3.4
+    },
+    "strav-psalms-alleluia": {
+      "strav-psalms-laudate": 9.3,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-rounds": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-berceuse": 0.9,
+      "strav-soldat-chorale": 0.9,
+      "strav-psalms-chord": 3.4,
+      "strav-psalms-ostinato": 3.4,
+      "strav-psalms-fugue": 4.3
+    },
+    "strav-psalms-laudate": {
+      "strav-firebird-finale": 3.6,
+      "strav-rite-bassoon": 0.9,
+      "strav-rite-mystic": 0.9,
+      "strav-firebird-berceuse": 0.9,
+      "strav-psalms-chord": 3.4,
+      "strav-psalms-ostinato": 3.4,
+      "strav-psalms-fugue": 3.4,
+      "strav-psalms-alleluia": 4.3
+    }
+  },
+  "cooccurrence": {
+    "strav-rite-bassoon": {
+      "strav-rite-augurs": 8.12,
+      "strav-rite-rounds": 6.02,
+      "strav-rite-mystic": 6.02,
+      "strav-rite-sacrifice": 4.76
+    },
+    "strav-rite-augurs": {
+      "strav-rite-bassoon": 8.12,
+      "strav-rite-rounds": 7.56,
+      "strav-rite-mystic": 4.76,
+      "strav-rite-sacrifice": 6.02
+    },
+    "strav-rite-rounds": {
+      "strav-rite-augurs": 7.56,
+      "strav-rite-mystic": 8.82,
+      "strav-rite-bassoon": 6.02,
+      "strav-rite-sacrifice": 4.76
+    },
+    "strav-rite-mystic": {
+      "strav-rite-rounds": 8.82,
+      "strav-rite-sacrifice": 7.91,
+      "strav-rite-bassoon": 6.02,
+      "strav-rite-augurs": 4.76
+    },
+    "strav-rite-sacrifice": {
+      "strav-rite-mystic": 7.91,
+      "strav-rite-bassoon": 4.76,
+      "strav-rite-augurs": 6.02,
+      "strav-rite-rounds": 4.76
+    },
+    "strav-firebird-intro": {
+      "strav-firebird-infernal": 7.7,
+      "strav-firebird-berceuse": 4.76,
+      "strav-firebird-finale": 6.02
+    },
+    "strav-firebird-infernal": {
+      "strav-firebird-intro": 7.7,
+      "strav-firebird-berceuse": 7.91,
+      "strav-firebird-finale": 4.76
+    },
+    "strav-firebird-berceuse": {
+      "strav-firebird-infernal": 7.91,
+      "strav-firebird-finale": 8.26,
+      "strav-firebird-intro": 4.76
+    },
+    "strav-firebird-finale": {
+      "strav-firebird-berceuse": 8.26,
+      "strav-psalms-laudate": 2.52,
+      "strav-firebird-intro": 6.02,
+      "strav-firebird-infernal": 4.76
+    },
+    "strav-petrushka-chord": {
+      "strav-petrushka-fair": 9.17,
+      "strav-petrushka-russian": 9.17
+    },
+    "strav-petrushka-fair": {
+      "strav-petrushka-chord": 9.17,
+      "strav-petrushka-russian": 6.02
+    },
+    "strav-petrushka-russian": {
+      "strav-petrushka-chord": 9.17,
+      "strav-petrushka-fair": 6.02
+    },
+    "strav-soldat-march": {
+      "strav-soldat-royal": 8.96,
+      "strav-soldat-chorale": 6.02
+    },
+    "strav-soldat-royal": {
+      "strav-soldat-march": 8.96,
+      "strav-soldat-chorale": 7.56
+    },
+    "strav-soldat-chorale": {
+      "strav-soldat-royal": 7.56,
+      "strav-soldat-march": 6.02
+    },
+    "strav-psalms-chord": {
+      "strav-psalms-ostinato": 9.52,
+      "strav-psalms-fugue": 6.02,
+      "strav-psalms-alleluia": 4.76,
+      "strav-psalms-laudate": 4.76
+    },
+    "strav-psalms-ostinato": {
+      "strav-psalms-chord": 9.52,
+      "strav-psalms-fugue": 9.38,
+      "strav-psalms-alleluia": 4.76,
+      "strav-psalms-laudate": 4.76
+    },
+    "strav-psalms-fugue": {
+      "strav-psalms-ostinato": 9.38,
+      "strav-psalms-alleluia": 9.38,
+      "strav-psalms-chord": 6.02,
+      "strav-psalms-laudate": 4.76
+    },
+    "strav-psalms-alleluia": {
+      "strav-psalms-fugue": 9.38,
+      "strav-psalms-laudate": 9.52,
+      "strav-psalms-chord": 4.76,
+      "strav-psalms-ostinato": 4.76
+    },
+    "strav-psalms-laudate": {
+      "strav-psalms-alleluia": 9.52,
+      "strav-firebird-finale": 2.52,
+      "strav-psalms-chord": 4.76,
+      "strav-psalms-ostinato": 4.76,
+      "strav-psalms-fugue": 4.76
+    }
+  },
+  "operas": {
+    "ballets": {
+      "scenes": 4,
+      "motifs": [
+        "strav-rite-bassoon",
+        "strav-rite-augurs",
+        "strav-rite-rounds",
+        "strav-rite-mystic",
+        "strav-rite-sacrifice",
+        "strav-firebird-intro",
+        "strav-firebird-infernal",
+        "strav-firebird-berceuse",
+        "strav-firebird-finale",
+        "strav-petrushka-chord",
+        "strav-petrushka-fair",
+        "strav-petrushka-russian"
+      ],
+      "transitions": {
+        "strav-rite-bassoon": {
+          "strav-rite-augurs": 8.2,
+          "strav-rite-rounds": 4.3,
+          "strav-rite-mystic": 4.3,
+          "strav-rite-sacrifice": 3.4,
+          "strav-firebird-berceuse": 0.9,
+          "strav-firebird-finale": 0.9,
+          "strav-petrushka-fair": 0.9
+        },
+        "strav-rite-augurs": {
+          "strav-rite-rounds": 7.4,
+          "strav-rite-bassoon": 3.4,
+          "strav-rite-mystic": 3.4,
+          "strav-rite-sacrifice": 4.3,
+          "strav-firebird-infernal": 0.9,
+          "strav-petrushka-chord": 0.9
+        },
+        "strav-rite-rounds": {
+          "strav-rite-mystic": 8.3,
+          "strav-rite-bassoon": 4.3,
+          "strav-rite-augurs": 3.4,
+          "strav-rite-sacrifice": 3.4,
+          "strav-firebird-finale": 0.9,
+          "strav-petrushka-fair": 0.9,
+          "strav-petrushka-russian": 0.9
+        },
+        "strav-rite-mystic": {
+          "strav-rite-sacrifice": 7.9,
+          "strav-rite-bassoon": 4.3,
+          "strav-rite-augurs": 3.4,
+          "strav-rite-rounds": 4.3,
+          "strav-firebird-berceuse": 0.9,
+          "strav-firebird-finale": 0.9
+        },
+        "strav-rite-sacrifice": {
+          "strav-rite-bassoon": 3.4,
+          "strav-rite-augurs": 4.3,
+          "strav-rite-rounds": 3.4,
+          "strav-rite-mystic": 3.4,
+          "strav-firebird-infernal": 0.9,
+          "strav-petrushka-chord": 0.9
+        },
+        "strav-firebird-intro": {
+          "strav-firebird-infernal": 7.6,
+          "strav-firebird-berceuse": 3.4,
+          "strav-firebird-finale": 4.3,
+          "strav-petrushka-chord": 0.9,
+          "strav-petrushka-fair": 0.9,
+          "strav-petrushka-russian": 0.9
+        },
+        "strav-firebird-infernal": {
+          "strav-firebird-berceuse": 7.9,
+          "strav-rite-augurs": 0.9,
+          "strav-rite-sacrifice": 0.9,
+          "strav-firebird-intro": 3.4,
+          "strav-firebird-finale": 3.4,
+          "strav-petrushka-chord": 0.9
+        },
+        "strav-firebird-berceuse": {
+          "strav-firebird-finale": 8.4,
+          "strav-rite-bassoon": 0.9,
+          "strav-rite-mystic": 0.9,
+          "strav-firebird-intro": 3.4,
+          "strav-firebird-infernal": 3.4
+        },
+        "strav-firebird-finale": {
+          "strav-rite-bassoon": 0.9,
+          "strav-rite-rounds": 0.9,
+          "strav-rite-mystic": 0.9,
+          "strav-firebird-intro": 4.3,
+          "strav-firebird-infernal": 3.4,
+          "strav-firebird-berceuse": 3.4,
+          "strav-petrushka-fair": 0.9,
+          "strav-petrushka-russian": 0.9
+        },
+        "strav-petrushka-chord": {
+          "strav-petrushka-russian": 8.8,
+          "strav-rite-augurs": 0.9,
+          "strav-rite-sacrifice": 0.9,
+          "strav-firebird-intro": 0.9,
+          "strav-firebird-infernal": 0.9,
+          "strav-petrushka-fair": 4.3
+        },
+        "strav-petrushka-fair": {
+          "strav-petrushka-chord": 8.8,
+          "strav-rite-bassoon": 0.9,
+          "strav-rite-rounds": 0.9,
+          "strav-firebird-intro": 0.9,
+          "strav-firebird-finale": 0.9,
+          "strav-petrushka-russian": 4.3
+        },
+        "strav-petrushka-russian": {
+          "strav-rite-rounds": 0.9,
+          "strav-firebird-intro": 0.9,
+          "strav-firebird-finale": 0.9,
+          "strav-petrushka-chord": 4.3,
+          "strav-petrushka-fair": 4.3
+        }
+      }
+    },
+    "psalms": {
+      "scenes": 1,
+      "motifs": [
+        "strav-psalms-chord",
+        "strav-psalms-ostinato",
+        "strav-psalms-fugue",
+        "strav-psalms-alleluia",
+        "strav-psalms-laudate"
+      ],
+      "transitions": {
+        "strav-psalms-chord": {
+          "strav-psalms-ostinato": 9.3,
+          "strav-psalms-fugue": 4.3,
+          "strav-psalms-alleluia": 3.4,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-ostinato": {
+          "strav-psalms-fugue": 9.1,
+          "strav-psalms-chord": 4.3,
+          "strav-psalms-alleluia": 3.4,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-fugue": {
+          "strav-psalms-alleluia": 9.1,
+          "strav-psalms-chord": 4.3,
+          "strav-psalms-ostinato": 4.3,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-alleluia": {
+          "strav-psalms-laudate": 9.3,
+          "strav-psalms-chord": 3.4,
+          "strav-psalms-ostinato": 3.4,
+          "strav-psalms-fugue": 4.3
+        },
+        "strav-psalms-laudate": {
+          "strav-psalms-chord": 3.4,
+          "strav-psalms-ostinato": 3.4,
+          "strav-psalms-fugue": 3.4,
+          "strav-psalms-alleluia": 4.3
+        }
+      }
+    },
+    "neoclassical": {
+      "scenes": 2,
+      "motifs": [
+        "strav-soldat-march",
+        "strav-soldat-royal",
+        "strav-soldat-chorale",
+        "strav-psalms-chord",
+        "strav-psalms-ostinato",
+        "strav-psalms-fugue",
+        "strav-psalms-alleluia",
+        "strav-psalms-laudate"
+      ],
+      "transitions": {
+        "strav-soldat-march": {
+          "strav-soldat-royal": 8.5,
+          "strav-soldat-chorale": 4.3,
+          "strav-psalms-chord": 0.9,
+          "strav-psalms-ostinato": 0.9,
+          "strav-psalms-fugue": 0.9
+        },
+        "strav-soldat-royal": {
+          "strav-soldat-chorale": 7.4,
+          "strav-soldat-march": 4.3,
+          "strav-psalms-chord": 0.9,
+          "strav-psalms-ostinato": 0.9
+        },
+        "strav-soldat-chorale": {
+          "strav-soldat-march": 4.3,
+          "strav-soldat-royal": 3.4,
+          "strav-psalms-chord": 0.9,
+          "strav-psalms-ostinato": 0.9,
+          "strav-psalms-fugue": 0.9,
+          "strav-psalms-alleluia": 0.9
+        },
+        "strav-psalms-chord": {
+          "strav-psalms-ostinato": 9.3,
+          "strav-soldat-march": 0.9,
+          "strav-soldat-royal": 0.9,
+          "strav-soldat-chorale": 0.9,
+          "strav-psalms-fugue": 4.3,
+          "strav-psalms-alleluia": 3.4,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-ostinato": {
+          "strav-psalms-fugue": 9.1,
+          "strav-soldat-march": 0.9,
+          "strav-soldat-royal": 0.9,
+          "strav-soldat-chorale": 0.9,
+          "strav-psalms-chord": 4.3,
+          "strav-psalms-alleluia": 3.4,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-fugue": {
+          "strav-psalms-alleluia": 9.1,
+          "strav-soldat-march": 0.9,
+          "strav-soldat-chorale": 0.9,
+          "strav-psalms-chord": 4.3,
+          "strav-psalms-ostinato": 4.3,
+          "strav-psalms-laudate": 3.4
+        },
+        "strav-psalms-alleluia": {
+          "strav-psalms-laudate": 9.3,
+          "strav-soldat-chorale": 0.9,
+          "strav-psalms-chord": 3.4,
+          "strav-psalms-ostinato": 3.4,
+          "strav-psalms-fugue": 4.3
+        },
+        "strav-psalms-laudate": {
+          "strav-psalms-chord": 3.4,
+          "strav-psalms-ostinato": 3.4,
+          "strav-psalms-fugue": 3.4,
+          "strav-psalms-alleluia": 4.3
+        }
+      }
+    }
+  }
+}

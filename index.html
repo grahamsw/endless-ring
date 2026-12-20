@@ -24,16 +24,19 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>The Endless Ring</h1>
-          <p class="tagline">If you love the Ring Cycle but just wish it was longer</p>
+          <h1 id="brand-title">The Endless Ring</h1>
+          <p id="brand-tagline" class="tagline">If you love the Ring Cycle but just wish it was longer</p>
         </div>
       </div>
 
       <div class="header-telemetry">
-        <div class="ring-timer" title="Elapsed listening time vs. a typical 15-hour Ring Cycle">
+        <div class="ring-timer" title="Elapsed listening time vs. a full cycle benchmark">
           <span id="elapsed-time" class="mono-readout">00:00:00</span>
           <span id="ring-percent" class="timer-sub">0.000% of a Ring · ∞% remaining</span>
         </div>
+        <select id="pack-select" class="pack-select" aria-label="Composer Pack" title="Switch composer motif pack">
+          <option value="ring" selected>Wagner · The Ring Cycle (148)</option>
+        </select>
         <button id="toggle-catalog-btn" class="ghost-btn" type="button" aria-expanded="false" aria-controls="catalog-drawer">
           <span id="catalog-count-label">148 Motifs</span>
         </button>
@@ -75,7 +78,7 @@
 
         <!-- Family Legend & Focus Steering -->
         <div class="family-panel" aria-label="Leitmotif Families and Focus">
-          <div class="family-legend">
+          <div id="family-legend" class="family-legend">
             <button class="legend-item active" data-family="all" type="button">All</button>
             <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
             <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
@@ -231,12 +234,13 @@
             <option value="wagnerian" selected>Wagnerian (3rds)</option>
             <option value="fifths">Circle of 5ths</option>
             <option value="locked">Locked Key</option>
+            <option value="native">Polytonal (Native)</option>
           </select>
         </div>
 
-        <label class="toggle-item" for="pedal-toggle" title="Sustained deep tonic pedal like the opening of Das Rheingold">
+        <label class="toggle-item" for="pedal-toggle" title="Sustained deep tonic pedal drone">
           <input id="pedal-toggle" type="checkbox" checked />
-          <span>Rhine Pedal</span>
+          <span id="pedal-label">Rhine Pedal</span>
         </label>
 
         <label class="control-item volume-item" for="volume-slider">

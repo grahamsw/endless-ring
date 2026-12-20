@@ -1,0 +1,2918 @@
+[
+  {
+    "id": "bach-wtc1-c",
+    "exNumber": "BWV 846",
+    "name": "WTC I Prelude in C",
+    "opera": "Well-Tempered Clavier",
+    "family": "preludes",
+    "mood": 0.18,
+    "defaultInstrument": "harp",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 76,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      48,
+      77
+    ],
+    "description": "The serene arpeggiated C-major prelude opening Book I of the Well-Tempered Clavier.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.25,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              77
+            ],
+            "dur": 0.25
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48,
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48,
+              50
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-wtc1-cm-fugue",
+    "exNumber": "BWV 847",
+    "name": "C Minor Fugue Subject",
+    "opera": "Well-Tempered Clavier",
+    "family": "fugues",
+    "mood": 0.62,
+    "defaultInstrument": "woodwinds",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 92,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      41,
+      74
+    ],
+    "description": "Crisp, athletic 3-voice fugue subject in C minor from WTC Book I.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.5,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              41
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-inv1",
+    "exNumber": "BWV 772",
+    "name": "Two-Part Invention No. 1",
+    "opera": "Inventions & Sinfonias",
+    "family": "fugues",
+    "mood": 0.35,
+    "defaultInstrument": "woodwinds",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 96,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      48,
+      72
+    ],
+    "description": "The archetypal rising 16th-note contrapuntal cell that blossoms into a full invention.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.25,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 2.25,
+            "midi": [
+              48
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              53
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.25,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              48
+            ],
+            "dur": 0.25
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-inv4",
+    "exNumber": "BWV 775",
+    "name": "Invention No. 4 in D Minor",
+    "opera": "Inventions & Sinfonias",
+    "family": "fugues",
+    "mood": 0.58,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 108,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      45,
+      70
+    ],
+    "description": "Propulsive running D-minor scale leaping down to the leading tone.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-goldberg-aria",
+    "exNumber": "BWV 988",
+    "name": "Goldberg Ground Bass",
+    "opera": "Goldberg Variations",
+    "family": "preludes",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 64,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      38,
+      71
+    ],
+    "description": "The noble descending bassline that anchors all thirty Goldberg Variations.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              62
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              42
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              38
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-toccata-dm",
+    "exNumber": "BWV 565",
+    "name": "Toccata in D Minor",
+    "opera": "Organ Works",
+    "family": "organ",
+    "mood": 0.88,
+    "defaultInstrument": "brass",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 76,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      49,
+      81
+    ],
+    "description": "The thunderous descending mordent and diminished-seventh cascade.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              81
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              77
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              49,
+              52,
+              55,
+              58
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              50,
+              53,
+              57
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-little-fugue",
+    "exNumber": "BWV 578",
+    "name": "Little Fugue in G Minor",
+    "opera": "Organ Works",
+    "family": "organ",
+    "mood": 0.64,
+    "defaultInstrument": "brass",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 86,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "One of Bach's most joyful organ fugue subjects, leaping through the G-minor triad.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-passacaglia",
+    "exNumber": "BWV 582",
+    "name": "Passacaglia Theme in C Minor",
+    "opera": "Organ Works",
+    "family": "organ",
+    "mood": 0.76,
+    "defaultInstrument": "brass",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 66,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      43,
+      63
+    ],
+    "description": "Monumental 8-bar pedal ostinato in C minor—architecture carved in sound.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              51
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              47
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 3.0,
+            "midi": [
+              60,
+              63
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              55,
+              59,
+              62
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-cello1",
+    "exNumber": "BWV 1007",
+    "name": "Cello Suite No. 1 Prelude",
+    "opera": "Solo Strings",
+    "family": "solo",
+    "mood": 0.25,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 84,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      60
+    ],
+    "description": "Rolling open-string arpeggios in G major from the First Cello Suite.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              57
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              50
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.25,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.25,
+            "midi": [
+              54
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.75,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.25,
+            "midi": [
+              54
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.75,
+            "midi": [
+              54
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.25,
+            "midi": [
+              55
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 6.75,
+            "midi": [
+              57
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 7.25,
+            "midi": [
+              55
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 7.75,
+            "midi": [
+              55
+            ],
+            "dur": 0.25
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-chaconne",
+    "exNumber": "BWV 1004",
+    "name": "Partita No. 2 Chaconne",
+    "opera": "Solo Strings",
+    "family": "solo",
+    "mood": 0.82,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 62,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      49,
+      67
+    ],
+    "description": "The solemn sarabande chord progression of the D-minor Chaconne.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50,
+              58,
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              49,
+              57,
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              49,
+              55,
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-brandenburg3",
+    "exNumber": "BWV 1048",
+    "name": "Brandenburg Concerto No. 3",
+    "opera": "Brandenburg Concertos",
+    "family": "concertos",
+    "mood": 0.48,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 104,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 5.5,
+    "pitchRange": [
+      50,
+      74
+    ],
+    "description": "Vigorous, driving 3-note motto opening the Third Brandenburg Concerto.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-brandenburg2",
+    "exNumber": "BWV 1047",
+    "name": "Brandenburg No. 2 Fanfare",
+    "opera": "Brandenburg Concertos",
+    "family": "concertos",
+    "mood": 0.52,
+    "defaultInstrument": "brass",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 108,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      46,
+      81
+    ],
+    "description": "Bright clarino trumpet & oboe fanfare in F major.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-air-g",
+    "exNumber": "BWV 1068",
+    "name": "Air on the G String",
+    "opera": "Orchestral Suites",
+    "family": "concertos",
+    "mood": 0.14,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      79
+    ],
+    "description": "Suspended, floating violin melody over a steadily descending walking bass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              49
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              37
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              47
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              35
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-badinerie",
+    "exNumber": "BWV 1067",
+    "name": "Badinerie",
+    "opera": "Orchestral Suites",
+    "family": "concertos",
+    "mood": 0.42,
+    "defaultInstrument": "woodwinds",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 120,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      47,
+      86
+    ],
+    "description": "Quicksilver flute banter leaping down the B-minor arpeggio.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              83
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              86
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              83
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              83
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              78
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              54
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-jesu",
+    "exNumber": "BWV 147",
+    "name": "Jesu, Joy of Man's Desiring",
+    "opera": "Cantatas & Chorales",
+    "family": "chorales",
+    "mood": 0.16,
+    "defaultInstrument": "woodwinds",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 78,
+    "timeSignature": [
+      9,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      48,
+      79
+    ],
+    "description": "Flowing triplet ribbons weaving around a luminous Lutheran chorale.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              55
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              50
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-wachet-auf",
+    "exNumber": "BWV 140",
+    "name": "Wachet auf (Sleepers Awake)",
+    "opera": "Cantatas & Chorales",
+    "family": "chorales",
+    "mood": 0.38,
+    "defaultInstrument": "strings",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 86,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      44,
+      72
+    ],
+    "description": "Striding dotted baroque string melody heralding the midnight watchmen.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              44
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              51
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-passion-chorale",
+    "exNumber": "BWV 244",
+    "name": "O Haupt voll Blut und Wunden",
+    "opera": "St. Matthew Passion",
+    "family": "chorales",
+    "mood": 0.72,
+    "defaultInstrument": "brass",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      69
+    ],
+    "description": "The devastating Passion Chorale in four-part chorale harmony.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57,
+              62,
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              57,
+              64,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50,
+              65,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              55,
+              62,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48,
+              64,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              53,
+              60,
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              57,
+              61,
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-art-of-fugue",
+    "exNumber": "BWV 1080",
+    "name": "Art of Fugue (Contrapunctus I)",
+    "opera": "The Art of Fugue",
+    "family": "fugues",
+    "mood": 0.68,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 72,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 16.0,
+    "pitchRange": [
+      45,
+      69
+    ],
+    "description": "The austere, timeless D-minor subject from which all of The Art of Fugue grows.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              61
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 13.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 14.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 15.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              45
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              50
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-cipher",
+    "exNumber": "BWV 1080",
+    "name": "The B–A–C–H Cipher",
+    "opera": "The Art of Fugue",
+    "family": "fugues",
+    "mood": 0.78,
+    "defaultInstrument": "woodwinds",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 68,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 16.0,
+    "pitchRange": [
+      45,
+      72
+    ],
+    "description": "Bach's own musical signature: B♭ – A – C – B♮, weaving chromatic destiny.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 14.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              53
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 14.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  },
+  {
+    "id": "bach-musical-offering",
+    "exNumber": "BWV 1079",
+    "name": "The Royal Theme (Ricercar)",
+    "opera": "A Musical Offering",
+    "family": "organ",
+    "mood": 0.74,
+    "defaultInstrument": "woodwinds",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 74,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 16.0,
+    "pitchRange": [
+      41,
+      68
+    ],
+    "description": "Frederick the Great's dark, chromatic theme—leaping to A♭ and descending by semitones.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              68
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 13.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 14.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 15.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              43
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              48
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "bach"
+  }
+]
