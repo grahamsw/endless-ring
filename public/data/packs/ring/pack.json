@@ -1,0 +1,105 @@
+{
+  "id": "ring",
+  "title": "The Endless Ring",
+  "tagline": "If you love the Ring Cycle but just wish it was longer",
+  "composer": "Richard Wagner",
+  "benchmarkHours": 15,
+  "benchmarkLabel": "of a Ring",
+  "pedalLabel": "Rhine Pedal",
+  "initialPitch": 3,
+  "motivesUrl": "./data/motives.json",
+  "transitionsUrl": "./data/transitions.json",
+  "defaults": {
+    "palette": "bayreuth",
+    "pedalEnabled": true,
+    "modulationMode": "wagnerian",
+    "transitionStyle": "dovetail",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "nature",
+      "label": "Nature & Rhine",
+      "color": "#5b8c8e"
+    },
+    {
+      "id": "forest",
+      "label": "Forest & Bird",
+      "color": "#789c68"
+    },
+    {
+      "id": "gods",
+      "label": "Gold & Gods",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "heroic",
+      "label": "Heroic",
+      "color": "#c86d44"
+    },
+    {
+      "id": "doom",
+      "label": "Twilight & Doom",
+      "color": "#a84239"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Ring Markov"
+    },
+    {
+      "id": "rheingold",
+      "label": "Das Rheingold"
+    },
+    {
+      "id": "walkure",
+      "label": "Die Walküre"
+    },
+    {
+      "id": "siegfried",
+      "label": "Siegfried"
+    },
+    {
+      "id": "gotterdammerung",
+      "label": "Götterdämmerung"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "ex-5",
+      "ex-6",
+      "ex-7",
+      "ex-14",
+      "ex-17"
+    ],
+    "rheingold": [
+      "ex-6",
+      "ex-7",
+      "ex-22",
+      "ex-17"
+    ],
+    "walkure": [
+      "pjb-d74",
+      "pjb-d35",
+      "pjb-d36",
+      "ex-1"
+    ],
+    "siegfried": [
+      "pjb-d9",
+      "pjb-d50",
+      "pjb-d48",
+      "ex-16"
+    ],
+    "gotterdammerung": [
+      "pjb-d24",
+      "ex-8",
+      "ex-10",
+      "pjb-d84"
+    ]
+  }
+}

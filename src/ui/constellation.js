@@ -6,9 +6,9 @@
  * Labels appear cleanly for active & hovered motifs to keep the stage serene and legible.
  */
 
-const FAMILY_ORDER = ['nature', 'forest', 'gods', 'heroic', 'doom'];
+const DEFAULT_FAMILY_ORDER = ['nature', 'forest', 'gods', 'heroic', 'doom'];
 
-const FAMILY_COLORS = {
+const DEFAULT_FAMILY_COLORS = {
   nature: '#5b8c8e',
   forest: '#789c68',
   gods: '#d4a84f',
@@ -17,7 +17,7 @@ const FAMILY_COLORS = {
 };
 
 export class ConstellationView {
-  constructor(canvas, motives, { onSummon, onHover, getNextMotifs, onToggleSelect }) {
+  constructor(canvas, motives, { onSummon, onHover, getNextMotifs, onToggleSelect, families } = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.onSummon = onSummon || (() => {});
@@ -25,19 +25,11 @@ export class ConstellationView {
     this.getNextMotifs = getNextMotifs || (() => []);
     this.onToggleSelect = onToggleSelect || (() => {});
 
-    this.motives = motives;
-    this.innerMotives = motives
-      .filter((m) => m.source === 'cooke')
-      .sort(sortByFamily);
-    this.outerMotives = motives
-      .filter((m) => m.source !== 'cooke')
-      .sort(sortByFamily);
-
-    // Fallback if all motifs are from a single source
-    if (this.innerMotives.length === 0) {
-      this.innerMotives = [...motives].sort(sortByFamily);
-      this.outerMotives = [];
-    }
+    this.familyOrder = [...DEFAULT_FAMILY_ORDER];
+    this.familyColors = { ...DEFAULT_FAMILY_COLORS };
+    this.motives = [];
+    this.innerMotives = [];
+    this.outerMotives = [];
 
     this.nodes = [];
     this.nodeById = new Map();
@@ -60,9 +52,41 @@ export class ConstellationView {
     this.outerRadius = 210;
     this.innerRadius = 148;
 
+    this.setMotives(motives, families, { skipResize: true });
+
     this.bindEvents();
     this.resize();
     this.rafId = requestAnimationFrame((t) => this.render(t));
+  }
+
+  setMotives(motives, families = null, { skipResize = false } = {}) {
+    if (Array.isArray(families) && families.length > 0) {
+      this.familyOrder = families.map((f) => f.id);
+      this.familyColors = Object.fromEntries(families.map((f) => [f.id, f.color || '#c9a252']));
+    } else {
+      this.familyOrder = [...DEFAULT_FAMILY_ORDER];
+      this.familyColors = { ...DEFAULT_FAMILY_COLORS };
+    }
+
+    const cmp = (a, b) => sortByFamily(a, b, this.familyOrder);
+    this.motives = motives || [];
+    this.innerMotives = this.motives.filter((m) => m.source === 'cooke').sort(cmp);
+    this.outerMotives = this.motives.filter((m) => m.source !== 'cooke').sort(cmp);
+
+    if (this.innerMotives.length === 0) {
+      this.innerMotives = [...this.motives].sort(cmp);
+      this.outerMotives = [];
+    }
+
+    this.pulses = [];
+    this.threads = [];
+    this.hoveredId = null;
+    this.selectedFamilies.clear();
+    this.selectedMotifIds.clear();
+
+    if (!skipResize) {
+      this.resize();
+    }
   }
 
   bindEvents() {
@@ -138,7 +162,7 @@ export class ConstellationView {
           ring: ringName,
           x,
           y,
-          color: FAMILY_COLORS[motif.family] || '#c9a252',
+          color: this.familyColors[motif.family] || '#c9a252',
         };
         this.nodes.push(node);
         this.nodeById.set(motif.id, node);
@@ -467,10 +491,12 @@ export class ConstellationView {
   }
 }
 
-function sortByFamily(a, b) {
-  const fa = FAMILY_ORDER.indexOf(a.family);
-  const fb = FAMILY_ORDER.indexOf(b.family);
-  if (fa !== fb) return fa - fb;
+function sortByFamily(a, b, familyOrder = DEFAULT_FAMILY_ORDER) {
+  const fa = familyOrder.indexOf(a.family);
+  const fb = familyOrder.indexOf(b.family);
+  const oa = fa === -1 ? 999 : fa;
+  const ob = fb === -1 ? 999 : fb;
+  if (oa !== ob) return oa - ob;
   return String(a.exNumber).localeCompare(String(b.exNumber), undefined, { numeric: true });
 }
 

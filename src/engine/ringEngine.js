@@ -87,6 +87,7 @@ export class RingEngine {
     // Active motif slots & recent history
     this.slots = [];
     this.recentMotifIds = [];
+    this.packOpeners = null;
   }
 
   ensureAudio() {
@@ -267,8 +268,75 @@ export class RingEngine {
     return Math.max(1.2, Math.min(7.5, base * jitter));
   }
 
+  getSlotKeyLabel(motif) {
+    if (this.modulationMode === 'native') {
+      return motif.key;
+    }
+    return `${PITCH_NAMES[this.targetPitch]} ${motif.key.includes('minor') ? 'minor' : 'major'}`;
+  }
+
+  /**
+   * Hot-swaps the active motif & transition pack without tearing down the Web Audio graph.
+   */
+  loadPack(motives, transitions = null, packConfig = {}) {
+    if (this.ctx) {
+      for (const slot of this.slots) {
+        slot.locked = false;
+        slot.stopScheduling = true;
+        this.fadeOutSlot(slot, 1.4);
+      }
+    } else {
+      this.slots = [];
+    }
+
+    this.motives = motives;
+    this.motifById = new Map(motives.map((m) => [m.id, m]));
+    this.transitions = transitions;
+    this.packOpeners = packConfig.openers || null;
+    this.recentMotifIds = [];
+    this.selectedFamilies.clear();
+    this.selectedMotifIds.clear();
+
+    if (Number.isInteger(packConfig.initialPitch)) {
+      this.targetPitch = ((packConfig.initialPitch % 12) + 12) % 12;
+    }
+
+    const defaults = packConfig.defaults || {};
+    if (defaults.palette) this.soundPalette = defaults.palette;
+    if (typeof defaults.pedalEnabled === 'boolean') this.pedalEnabled = defaults.pedalEnabled;
+    if (defaults.modulationMode) this.modulationMode = defaults.modulationMode;
+    if (defaults.transitionStyle) this.transitionStyle = defaults.transitionStyle;
+    if (defaults.journeyMode) {
+      this.journeyMode = defaults.journeyMode;
+    } else {
+      this.journeyMode = transitions ? 'markov' : 'free';
+    }
+
+    if (this.pedal && this.ctx) {
+      this.pedal.setPitchClass(this.targetPitch, this.ctx.currentTime);
+      this.pedal.setEnabled(this.pedalEnabled, this.isPlaying);
+    }
+
+    if (this.isPlaying && this.ctx && this.motives.length > 0) {
+      const opener = this.pickNextMotif(null, true);
+      this.spawnSlot(opener, { fadeInSec: 1.6 });
+      if (this.targetDensity >= 2) {
+        const second = this.pickNextMotif(opener, false, 'layer');
+        this.spawnSlot(second, { delaySec: 2.0, fadeInSec: 2.4 });
+      }
+    }
+
+    this.emitState();
+  }
+
   setModulationMode(mode) {
     this.modulationMode = mode;
+    for (const slot of this.slots) {
+      if (!slot.fadingOut && !slot.stopScheduling) {
+        slot.semitoneShift = this.computeTransposition(slot.motif, this.targetPitch);
+        slot.keyLabel = this.getSlotKeyLabel(slot.motif);
+      }
+    }
     this.emitState();
   }
 
@@ -447,7 +515,7 @@ export class RingEngine {
       preferModulate: dueToModulate || Math.random() < 0.35,
     });
 
-    if (pivot.isPivotModulation && this.modulationMode !== 'locked') {
+    if (pivot.isPivotModulation && this.modulationMode !== 'locked' && this.modulationMode !== 'native') {
       this.targetPitch = pivot.targetPitch;
       this.nextModulationAt = now + 28 + Math.random() * 20;
       if (this.pedal) {
@@ -456,7 +524,7 @@ export class RingEngine {
       for (const s of this.slots) {
         if (!s.fadingOut && !s.stopScheduling) {
           s.semitoneShift = this.computeTransposition(s.motif, this.targetPitch);
-          s.keyLabel = `${PITCH_NAMES[this.targetPitch]} ${s.motif.key.includes('minor') ? 'minor' : 'major'}`;
+          s.keyLabel = this.getSlotKeyLabel(s.motif);
         }
       }
     }
@@ -505,6 +573,10 @@ export class RingEngine {
   }
 
   modulateNow() {
+    if (this.modulationMode === 'native') {
+      // In Polytonal/Native mode each motif keeps its original written pitch
+      return;
+    }
     if (!this.ctx) {
       this.targetPitch = (this.targetPitch + 4) % 12;
       this.emitState();
@@ -523,12 +595,15 @@ export class RingEngine {
     // Gently update active unlocked slots' transposition on their next note
     for (const slot of this.slots) {
       slot.semitoneShift = this.computeTransposition(slot.motif, this.targetPitch);
-      slot.keyLabel = `${PITCH_NAMES[this.targetPitch]} ${slot.motif.key.includes('minor') ? 'minor' : 'major'}`;
+      slot.keyLabel = this.getSlotKeyLabel(slot.motif);
     }
     this.emitState();
   }
 
   computeTransposition(motif, targetPitch) {
+    if (this.modulationMode === 'native') {
+      return 0;
+    }
     let shift = ((targetPitch - motif.transpose) % 12 + 12) % 12;
     if (shift > 5) shift -= 12; // keep within [-6, +5]
 
@@ -630,14 +705,16 @@ export class RingEngine {
     }
 
     if (isOpener) {
-      const operaOpeners = {
+      const defaultRingOpeners = {
         rheingold: ['ex-6', 'ex-7', 'ex-22', 'ex-17'],
         walkure: ['pjb-d74', 'pjb-d35', 'pjb-d36', 'ex-1'],
         siegfried: ['pjb-d9', 'pjb-d50', 'pjb-d48', 'ex-16'],
         gotterdammerung: ['pjb-d24', 'ex-8', 'ex-10', 'pjb-d84'],
+        default: ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'],
       };
+      const openersMap = this.packOpeners || defaultRingOpeners;
       const poolIds = new Set(operaPool.map((m) => m.id));
-      const preferred = operaOpeners[this.journeyMode] || (this.drama < 0.6 ? ['ex-5', 'ex-6', 'ex-7', 'ex-14', 'ex-17'] : []);
+      const preferred = openersMap[this.journeyMode] || (this.drama < 0.6 ? (openersMap.default || []) : []);
       const validOpeners = preferred.filter(
         (id) => poolIds.has(id) && (!this.hasActiveSelection() || this.steeringStrength < 0.5 || this.isMotifSelected(this.motifById.get(id)))
       );
@@ -741,7 +818,7 @@ export class RingEngine {
       motif,
       instrument: motif.defaultInstrument || 'strings',
       semitoneShift: this.computeTransposition(motif, this.targetPitch),
-      keyLabel: `${PITCH_NAMES[this.targetPitch]} ${motif.key.includes('minor') ? 'minor' : 'major'}`,
+      keyLabel: this.getSlotKeyLabel(motif),
       gainNode,
       panner,
       targetGain,
@@ -837,7 +914,7 @@ export class RingEngine {
     const horizon = now + LOOKAHEAD_SEC;
 
     // Periodic Wagnerian key modulation
-    if (this.modulationMode !== 'locked' && now >= this.nextModulationAt) {
+    if (this.modulationMode !== 'locked' && this.modulationMode !== 'native' && now >= this.nextModulationAt) {
       this.modulateNow();
     }
 
@@ -941,7 +1018,7 @@ export class RingEngine {
       isPlaying: this.isPlaying,
       elapsedSeconds: this.elapsedSeconds,
       targetPitch: this.targetPitch,
-      keyName: `${PITCH_NAMES[this.targetPitch]} major`,
+      keyName: this.modulationMode === 'native' ? 'Polytonal' : `${PITCH_NAMES[this.targetPitch]} major`,
       currentBpm: this.currentBpm,
       dynamicMark: this.getDynamicMark(),
       dynamicLevel: this.dynamicLevel,

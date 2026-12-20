@@ -1,0 +1,96 @@
+{
+  "id": "bach",
+  "title": "Endless Bach",
+  "tagline": "If you love Baroque counterpoint but just wish the fugue never ended",
+  "composer": "J. S. Bach",
+  "benchmarkHours": 180,
+  "benchmarkLabel": "of Bach's complete works",
+  "pedalLabel": "Organ Pedal",
+  "initialPitch": 0,
+  "motivesUrl": "./data/packs/bach/motives.json",
+  "transitionsUrl": "./data/packs/bach/transitions.json",
+  "defaults": {
+    "palette": "organ",
+    "pedalEnabled": true,
+    "modulationMode": "fifths",
+    "transitionStyle": "dovetail",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "preludes",
+      "label": "Preludes & Arias",
+      "color": "#5b8c8e"
+    },
+    {
+      "id": "fugues",
+      "label": "Fugues & Inventions",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "organ",
+      "label": "Organ & Ricercars",
+      "color": "#c86d44"
+    },
+    {
+      "id": "solo",
+      "label": "Solo Strings",
+      "color": "#789c68"
+    },
+    {
+      "id": "concertos",
+      "label": "Brandenburg & Suites",
+      "color": "#9b7cb8"
+    },
+    {
+      "id": "chorales",
+      "label": "Sacred Chorales",
+      "color": "#a84239"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Bach Markov"
+    },
+    {
+      "id": "counterpoint",
+      "label": "Fugues & Organ"
+    },
+    {
+      "id": "instrumental",
+      "label": "Concertos & Solo"
+    },
+    {
+      "id": "sacred",
+      "label": "Sacred & Chorales"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "bach-wtc1-c",
+      "bach-cello1",
+      "bach-goldberg-aria",
+      "bach-art-of-fugue"
+    ],
+    "counterpoint": [
+      "bach-art-of-fugue",
+      "bach-wtc1-cm-fugue",
+      "bach-passacaglia"
+    ],
+    "instrumental": [
+      "bach-cello1",
+      "bach-brandenburg3",
+      "bach-air-g"
+    ],
+    "sacred": [
+      "bach-jesu",
+      "bach-wachet-auf",
+      "bach-passion-chorale"
+    ]
+  }
+}

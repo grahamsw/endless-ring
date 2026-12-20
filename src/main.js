@@ -3,20 +3,78 @@ import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
 import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
 
-const FULL_RING_SECONDS = 15 * 3600; // 15-hour Ring Cycle benchmark
+const DEFAULT_PACK_META = {
+  id: 'ring',
+  title: 'The Endless Ring',
+  tagline: 'If you love the Ring Cycle but just wish it was longer',
+  composer: 'Richard Wagner',
+  benchmarkHours: 15,
+  benchmarkLabel: 'of a Ring',
+  pedalLabel: 'Rhine Pedal',
+  initialPitch: 3,
+  motivesUrl: './data/motives.json',
+  transitionsUrl: './data/transitions.json',
+  families: [
+    { id: 'nature', label: 'Nature & Rhine', color: '#5b8c8e' },
+    { id: 'forest', label: 'Forest & Bird', color: '#789c68' },
+    { id: 'gods', label: 'Gold & Gods', color: '#d4a84f' },
+    { id: 'heroic', label: 'Heroic', color: '#c86d44' },
+    { id: 'doom', label: 'Twilight & Doom', color: '#a84239' },
+  ],
+  journeys: [
+    { id: 'markov', label: 'Full Ring Markov' },
+    { id: 'rheingold', label: 'Das Rheingold' },
+    { id: 'walkure', label: 'Die Walküre' },
+    { id: 'siegfried', label: 'Siegfried' },
+    { id: 'gotterdammerung', label: 'Götterdämmerung' },
+    { id: 'free', label: 'Free Atmosphere' },
+  ],
+};
+
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to load ${url} (${res.status})`);
+  }
+  return res.json();
+}
 
 async function boot() {
-  const [motivesRes, transitionsRes] = await Promise.all([
-    fetch('./data/motives.json'),
-    fetch('./data/transitions.json').catch(() => null),
+  const packIndex = await fetchJson('./data/packs/index.json').catch(() => [
+    { id: 'ring', name: 'Wagner · The Ring Cycle (148)', path: './data/packs/ring/pack.json' },
   ]);
-  if (!motivesRes.ok) {
-    throw new Error(`Failed to load motives.json (${motivesRes.status})`);
+
+  const packCache = new Map();
+  async function loadPackPayload(packId) {
+    if (packCache.has(packId)) return packCache.get(packId);
+    const entry = packIndex.find((p) => p.id === packId) || packIndex[0];
+    let manifest = DEFAULT_PACK_META;
+    if (entry && entry.path) {
+      manifest = await fetchJson(entry.path).catch(() => DEFAULT_PACK_META);
+    }
+    const [packMotives, packTransitions] = await Promise.all([
+      fetchJson(manifest.motivesUrl || './data/motives.json'),
+      manifest.transitionsUrl ? fetchJson(manifest.transitionsUrl).catch(() => null) : Promise.resolve(null),
+    ]);
+    const payload = { manifest, motives: packMotives, transitions: packTransitions };
+    packCache.set(manifest.id || packId, payload);
+    return payload;
   }
-  const motives = await motivesRes.json();
-  const transitions = transitionsRes && transitionsRes.ok ? await transitionsRes.json() : null;
+
+  const initialPayload = await loadPackPayload(packIndex[0]?.id || 'ring');
+  let activePack = initialPayload.manifest;
+  let motives = initialPayload.motives;
+  let familyColorMap = new Map((activePack.families || []).map((f) => [f.id, f.color]));
+
+  const getFamilyColor = (familyId) => familyColorMap.get(familyId) || '#c9a252';
 
   // DOM references
+  const brandTitle = document.getElementById('brand-title');
+  const brandTagline = document.getElementById('brand-tagline');
+  const packSelect = document.getElementById('pack-select');
+  const familyLegendEl = document.getElementById('family-legend');
+  const pedalLabelEl = document.getElementById('pedal-label');
+
   const canvas = document.getElementById('constellation-canvas');
   const centerOverlay = document.getElementById('center-overlay');
   const heroPlayBtn = document.getElementById('hero-play-btn');
@@ -77,11 +135,15 @@ async function boot() {
   const selectedFamilies = new Set();
   const selectedMotifIds = new Set();
 
-  if (catalogCountLabel) {
-    catalogCountLabel.textContent = `${motives.length} Motifs`;
-  }
-  if (drawerSubtitle) {
-    drawerSubtitle.textContent = `${motives.length} motifs from Der Ring des Nibelungen — click to summon, + to Focus`;
+  if (packSelect && packIndex.length > 0) {
+    packSelect.innerHTML = '';
+    for (const entry of packIndex) {
+      const opt = document.createElement('option');
+      opt.value = entry.id;
+      opt.textContent = entry.name;
+      if (entry.id === activePack.id) opt.selected = true;
+      packSelect.appendChild(opt);
+    }
   }
 
   let constellation = null;
@@ -102,7 +164,8 @@ async function boot() {
         constellation.triggerTransition(fromId, toId);
       }
     },
-  }, transitions);
+  }, initialPayload.transitions);
+  engine.packOpeners = activePack.openers || null;
 
   const formatMotifCode = (m) =>
     typeof m.exNumber === 'number' ? `Ex.${m.exNumber}` : String(m.exNumber);
@@ -144,6 +207,7 @@ async function boot() {
   }
 
   constellation = new ConstellationView(canvas, motives, {
+    families: activePack.families,
     onSummon(motifId) {
       engine.summonMotif(motifId);
     },
@@ -206,7 +270,7 @@ async function boot() {
       const inPool = selectedMotifIds.has(m.id);
       row.innerHTML = `
         <button type="button" class="catalog-row-left" style="text-align:left;flex:1;">
-          <i class="dot dot-${m.family}"></i>
+          <i class="dot" style="background:${getFamilyColor(m.family)}"></i>
           <div>
             <div class="catalog-row-title">${m.name}</div>
             <div class="catalog-row-meta">${m.opera} · ${m.key} · ${m.timeSignature[0]}/${m.timeSignature[1]}</div>
@@ -293,7 +357,7 @@ async function boot() {
           : `${Math.min(slot.cycleCount + 1, slot.cyclesTotal || 1)}/${slot.cyclesTotal || 1}`;
         const instLabel = getInstrumentLabel(slot.instrument, snapshot.soundPalette);
         pill.innerHTML = `
-          <i class="dot dot-${slot.family}"></i>
+          <i class="dot" style="background:${getFamilyColor(slot.family)}"></i>
           <div class="slot-info">
             <div class="slot-title-row">
               <span class="slot-ex">${formatMotifCode(slot)}</span>
@@ -332,6 +396,77 @@ async function boot() {
     }
   }
 
+  function applyPackUI(pack, packMotives) {
+    activePack = pack;
+    motives = packMotives;
+    familyColorMap = new Map((pack.families || []).map((f) => [f.id, f.color]));
+
+    if (brandTitle) brandTitle.textContent = pack.title || 'The Endless Ring';
+    if (brandTagline) brandTagline.textContent = pack.tagline || '';
+    document.title = `${pack.title || 'The Endless Ring'} — Infinite Generative Leitmotif Engine`;
+    if (pedalLabelEl) pedalLabelEl.textContent = pack.pedalLabel || 'Rhine Pedal';
+    if (catalogCountLabel) catalogCountLabel.textContent = `${motives.length} Motifs`;
+    if (drawerSubtitle) {
+      drawerSubtitle.textContent = `${motives.length} motifs (${pack.composer || pack.title}) — click to summon, + to Focus`;
+    }
+
+    // Rebuild dynamic family legend pills
+    if (familyLegendEl && Array.isArray(pack.families)) {
+      familyLegendEl.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.className = 'legend-item active';
+      allBtn.dataset.family = 'all';
+      allBtn.type = 'button';
+      allBtn.textContent = 'All';
+      familyLegendEl.appendChild(allBtn);
+
+      for (const fam of pack.families) {
+        const btn = document.createElement('button');
+        btn.className = 'legend-item';
+        btn.dataset.family = fam.id;
+        btn.type = 'button';
+        btn.innerHTML = `<i class="dot" style="background:${fam.color}"></i>${fam.label}`;
+        familyLegendEl.appendChild(btn);
+      }
+    }
+
+    // Rebuild Journey dropdown options
+    if (journeySelect && Array.isArray(pack.journeys)) {
+      journeySelect.innerHTML = '';
+      for (const j of pack.journeys) {
+        const opt = document.createElement('option');
+        opt.value = j.id;
+        opt.textContent = j.label;
+        journeySelect.appendChild(opt);
+      }
+    }
+
+    // Sync conducting controls to engine/pack defaults
+    const snap = engine.getSnapshot();
+    if (journeySelect) journeySelect.value = snap.journeyMode;
+    if (paletteSelect) paletteSelect.value = snap.soundPalette;
+    if (modulationSelect) modulationSelect.value = snap.modulationMode;
+    if (transitionSelect) transitionSelect.value = snap.transitionStyle;
+    if (pedalToggle) pedalToggle.checked = snap.pedalEnabled;
+
+    selectedFamilies.clear();
+    selectedMotifIds.clear();
+    if (constellation) {
+      constellation.setMotives(motives, pack.families);
+    }
+    syncSelection();
+  }
+
+  async function switchPack(packId) {
+    try {
+      const payload = await loadPackPayload(packId);
+      engine.loadPack(payload.motives, payload.transitions, payload.manifest);
+      applyPackUI(payload.manifest, payload.motives);
+    } catch (err) {
+      console.error(`Failed to switch to pack ${packId}:`, err);
+    }
+  }
+
   // Smooth telemetry update (elapsed timer, live BPM/dynamic/progress)
   window.setInterval(() => {
     const snap = engine.getSnapshot();
@@ -341,9 +476,17 @@ async function boot() {
     hudBpm.textContent = `${snap.currentBpm} BPM`;
     hudDynamic.textContent = snap.dynamicMark;
     elapsedEl.textContent = formatElapsed(snap.elapsedSeconds);
-    const pct = (snap.elapsedSeconds / FULL_RING_SECONDS) * 100;
-    percentEl.textContent = `${pct.toFixed(3)}% of a Ring · ∞% remaining`;
+    const benchSec = Math.max(1, (activePack.benchmarkHours || 15) * 3600);
+    const benchLabel = activePack.benchmarkLabel || 'of a Ring';
+    const pct = (snap.elapsedSeconds / benchSec) * 100;
+    percentEl.textContent = `${pct.toFixed(3)}% ${benchLabel} · ∞% remaining`;
   }, 250);
+
+  if (packSelect) {
+    packSelect.addEventListener('change', (e) => {
+      switchPack(e.target.value);
+    });
+  }
 
   // Transport controls
   heroPlayBtn.addEventListener('click', () => engine.start());
@@ -356,9 +499,9 @@ async function boot() {
     const val = Number(e.target.value) / 100;
     engine.setDrama(val);
     dramaLabel.textContent =
-      val < 0.25 ? 'Pastoral Rhine' :
+      val < 0.25 ? 'Pastoral' :
       val < 0.52 ? 'Balanced' :
-      val < 0.78 ? 'Heroic' : 'Götterdämmerung';
+      val < 0.78 ? 'Heroic' : 'Tempest';
   });
 
   densitySlider.addEventListener('input', (e) => {
@@ -424,9 +567,11 @@ async function boot() {
     engine.setVolume(Number(e.target.value) / 100);
   });
 
-  // Multi-family legend toggles & Focus tightness slider
-  for (const btn of document.querySelectorAll('.legend-item')) {
-    btn.addEventListener('click', () => {
+  // Delegated multi-family legend toggles (works across dynamic pack swaps)
+  if (familyLegendEl) {
+    familyLegendEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.legend-item');
+      if (!btn) return;
       const fam = btn.dataset.family;
       if (fam === 'all') {
         selectedFamilies.clear();
@@ -439,6 +584,9 @@ async function boot() {
       syncSelection();
     });
   }
+
+  // Initialize UI for the default pack
+  applyPackUI(activePack, motives);
 
   if (focusSlider && focusValue) {
     focusSlider.addEventListener('input', (e) => {

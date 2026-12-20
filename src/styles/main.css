@@ -1073,6 +1073,37 @@ input[type='range']::-webkit-slider-thumb:hover {
   color: var(--gold-bright);
 }
 
+.pack-select {
+  appearance: none;
+  background: rgba(201, 162, 82, 0.09);
+  border: 1px solid var(--hairline-gold);
+  border-radius: 6px;
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.42rem 1.7rem 0.42rem 0.7rem;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pack-select:hover,
+.pack-select:focus-visible {
+  background-color: rgba(201, 162, 82, 0.18);
+  border-color: var(--gold-bright);
+  outline: none;
+}
+
+.pack-select option {
+  background: #171411;
+  color: var(--ink-primary);
+}
+
 /* ---------------- Responsive ---------------- */
 
 @media (max-width: 900px) {

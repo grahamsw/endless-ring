@@ -1,0 +1,577 @@
+{
+  "stats": {
+    "scenes": 12,
+    "steps": 194,
+    "uniqueTransitions": 194,
+    "connectedMotifs": 20
+  },
+  "full": {
+    "bach-wtc1-c": {
+      "bach-wtc1-cm-fugue": 6.5,
+      "bach-inv1": 0.9,
+      "bach-goldberg-aria": 2.3,
+      "bach-cello1": 0.9,
+      "bach-air-g": 0.9,
+      "bach-jesu": 0.9,
+      "bach-wachet-auf": 0.9
+    },
+    "bach-wtc1-cm-fugue": {
+      "bach-wtc1-c": 2.0,
+      "bach-inv1": 1.4,
+      "bach-inv4": 2.3,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-chaconne": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 2.3,
+      "bach-cipher": 2.3,
+      "bach-musical-offering": 0.9
+    },
+    "bach-inv1": {
+      "bach-inv4": 7.2,
+      "bach-wtc1-c": 0.9,
+      "bach-wtc1-cm-fugue": 1.4,
+      "bach-goldberg-aria": 0.9,
+      "bach-cello1": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-air-g": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-jesu": 0.9,
+      "bach-wachet-auf": 0.9,
+      "bach-art-of-fugue": 1.4,
+      "bach-cipher": 1.4
+    },
+    "bach-inv4": {
+      "bach-wtc1-cm-fugue": 2.3,
+      "bach-inv1": 3.4,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-wachet-auf": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 2.3,
+      "bach-cipher": 2.3,
+      "bach-musical-offering": 0.9
+    },
+    "bach-goldberg-aria": {
+      "bach-wtc1-c": 2.3,
+      "bach-inv1": 0.9,
+      "bach-cello1": 0.9,
+      "bach-air-g": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-jesu": 0.9,
+      "bach-wachet-auf": 0.9
+    },
+    "bach-toccata-dm": {
+      "bach-little-fugue": 7.4,
+      "bach-passacaglia": 4.3,
+      "bach-chaconne": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9,
+      "bach-musical-offering": 2.3
+    },
+    "bach-little-fugue": {
+      "bach-passacaglia": 8.3,
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv4": 0.9,
+      "bach-toccata-dm": 3.4,
+      "bach-chaconne": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9,
+      "bach-musical-offering": 2.3
+    },
+    "bach-passacaglia": {
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv4": 0.9,
+      "bach-toccata-dm": 4.3,
+      "bach-little-fugue": 4.3,
+      "bach-chaconne": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9,
+      "bach-musical-offering": 2.3
+    },
+    "bach-cello1": {
+      "bach-goldberg-aria": 4.7,
+      "bach-wtc1-c": 0.9,
+      "bach-inv1": 0.9,
+      "bach-chaconne": 3.4,
+      "bach-air-g": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-jesu": 0.9,
+      "bach-wachet-auf": 0.9
+    },
+    "bach-chaconne": {
+      "bach-passion-chorale": 4.9,
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-toccata-dm": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-cello1": 3.4,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9,
+      "bach-musical-offering": 0.9
+    },
+    "bach-brandenburg3": {
+      "bach-brandenburg2": 8.3,
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv1": 0.9,
+      "bach-inv4": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-air-g": 1.4,
+      "bach-badinerie": 2.3,
+      "bach-wachet-auf": 0.9,
+      "bach-art-of-fugue": 0.9
+    },
+    "bach-brandenburg2": {
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv1": 0.9,
+      "bach-inv4": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-brandenburg3": 4.3,
+      "bach-air-g": 1.4,
+      "bach-badinerie": 2.3,
+      "bach-wachet-auf": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 0.9,
+      "bach-musical-offering": 0.9
+    },
+    "bach-air-g": {
+      "bach-jesu": 5.1,
+      "bach-wtc1-c": 0.9,
+      "bach-inv1": 0.9,
+      "bach-goldberg-aria": 0.9,
+      "bach-cello1": 0.9,
+      "bach-brandenburg3": 1.4,
+      "bach-brandenburg2": 1.4,
+      "bach-badinerie": 3.4
+    },
+    "bach-badinerie": {
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv1": 0.9,
+      "bach-inv4": 0.9,
+      "bach-goldberg-aria": 0.9,
+      "bach-cello1": 0.9,
+      "bach-brandenburg3": 2.3,
+      "bach-brandenburg2": 2.3,
+      "bach-air-g": 3.4,
+      "bach-wachet-auf": 0.9
+    },
+    "bach-jesu": {
+      "bach-wtc1-c": 0.9,
+      "bach-inv1": 0.9,
+      "bach-goldberg-aria": 0.9,
+      "bach-cello1": 0.9,
+      "bach-air-g": 0.9,
+      "bach-wachet-auf": 4.3,
+      "bach-passion-chorale": 1.4
+    },
+    "bach-wachet-auf": {
+      "bach-wtc1-c": 0.9,
+      "bach-inv1": 0.9,
+      "bach-inv4": 0.9,
+      "bach-goldberg-aria": 0.9,
+      "bach-cello1": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-badinerie": 0.9,
+      "bach-jesu": 4.3,
+      "bach-passion-chorale": 1.4
+    },
+    "bach-passion-chorale": {
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv4": 0.9,
+      "bach-toccata-dm": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-chaconne": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-jesu": 1.4,
+      "bach-wachet-auf": 1.4,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9,
+      "bach-musical-offering": 0.9
+    },
+    "bach-art-of-fugue": {
+      "bach-cipher": 9.3,
+      "bach-wtc1-cm-fugue": 2.3,
+      "bach-inv1": 1.4,
+      "bach-inv4": 2.3,
+      "bach-toccata-dm": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-chaconne": 0.9,
+      "bach-brandenburg3": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-musical-offering": 0.9
+    },
+    "bach-cipher": {
+      "bach-musical-offering": 5.1,
+      "bach-wtc1-cm-fugue": 2.3,
+      "bach-inv1": 1.4,
+      "bach-inv4": 2.3,
+      "bach-toccata-dm": 0.9,
+      "bach-little-fugue": 0.9,
+      "bach-passacaglia": 0.9,
+      "bach-chaconne": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 4.3
+    },
+    "bach-musical-offering": {
+      "bach-wtc1-cm-fugue": 0.9,
+      "bach-inv4": 0.9,
+      "bach-toccata-dm": 2.3,
+      "bach-little-fugue": 2.3,
+      "bach-passacaglia": 2.3,
+      "bach-chaconne": 0.9,
+      "bach-brandenburg2": 0.9,
+      "bach-passion-chorale": 0.9,
+      "bach-art-of-fugue": 0.9,
+      "bach-cipher": 0.9
+    }
+  },
+  "cooccurrence": {
+    "bach-wtc1-c": {
+      "bach-wtc1-cm-fugue": 5.95,
+      "bach-goldberg-aria": 3.22
+    },
+    "bach-wtc1-cm-fugue": {
+      "bach-wtc1-c": 5.95,
+      "bach-inv1": 1.96,
+      "bach-inv4": 3.22,
+      "bach-art-of-fugue": 3.22,
+      "bach-cipher": 3.22
+    },
+    "bach-inv1": {
+      "bach-inv4": 7.42,
+      "bach-wtc1-cm-fugue": 1.96,
+      "bach-art-of-fugue": 1.96,
+      "bach-cipher": 1.96
+    },
+    "bach-inv4": {
+      "bach-inv1": 7.42,
+      "bach-wtc1-cm-fugue": 3.22,
+      "bach-art-of-fugue": 3.22,
+      "bach-cipher": 3.22
+    },
+    "bach-goldberg-aria": {
+      "bach-cello1": 2.66,
+      "bach-wtc1-c": 3.22
+    },
+    "bach-toccata-dm": {
+      "bach-little-fugue": 7.56,
+      "bach-passacaglia": 6.02,
+      "bach-musical-offering": 3.22
+    },
+    "bach-little-fugue": {
+      "bach-toccata-dm": 7.56,
+      "bach-passacaglia": 8.82,
+      "bach-musical-offering": 3.22
+    },
+    "bach-passacaglia": {
+      "bach-little-fugue": 8.82,
+      "bach-toccata-dm": 6.02,
+      "bach-musical-offering": 3.22
+    },
+    "bach-cello1": {
+      "bach-goldberg-aria": 2.66,
+      "bach-chaconne": 4.76
+    },
+    "bach-chaconne": {
+      "bach-passion-chorale": 2.8,
+      "bach-cello1": 4.76
+    },
+    "bach-brandenburg3": {
+      "bach-brandenburg2": 8.82,
+      "bach-air-g": 1.96,
+      "bach-badinerie": 3.22
+    },
+    "bach-brandenburg2": {
+      "bach-brandenburg3": 8.82,
+      "bach-air-g": 1.96,
+      "bach-badinerie": 3.22
+    },
+    "bach-air-g": {
+      "bach-jesu": 2.94,
+      "bach-brandenburg3": 1.96,
+      "bach-brandenburg2": 1.96,
+      "bach-badinerie": 4.76
+    },
+    "bach-badinerie": {
+      "bach-brandenburg3": 3.22,
+      "bach-brandenburg2": 3.22,
+      "bach-air-g": 4.76
+    },
+    "bach-jesu": {
+      "bach-air-g": 2.94,
+      "bach-wachet-auf": 6.02,
+      "bach-passion-chorale": 1.96
+    },
+    "bach-wachet-auf": {
+      "bach-jesu": 6.02,
+      "bach-passion-chorale": 1.96
+    },
+    "bach-passion-chorale": {
+      "bach-chaconne": 2.8,
+      "bach-jesu": 1.96,
+      "bach-wachet-auf": 1.96
+    },
+    "bach-art-of-fugue": {
+      "bach-cipher": 9.52,
+      "bach-wtc1-cm-fugue": 3.22,
+      "bach-inv1": 1.96,
+      "bach-inv4": 3.22
+    },
+    "bach-cipher": {
+      "bach-art-of-fugue": 9.52,
+      "bach-musical-offering": 2.94,
+      "bach-wtc1-cm-fugue": 3.22,
+      "bach-inv1": 1.96,
+      "bach-inv4": 3.22
+    },
+    "bach-musical-offering": {
+      "bach-cipher": 2.94,
+      "bach-toccata-dm": 3.22,
+      "bach-little-fugue": 3.22,
+      "bach-passacaglia": 3.22
+    }
+  },
+  "operas": {
+    "counterpoint": {
+      "scenes": 3,
+      "motifs": [
+        "bach-wtc1-cm-fugue",
+        "bach-inv1",
+        "bach-inv4",
+        "bach-toccata-dm",
+        "bach-little-fugue",
+        "bach-passacaglia",
+        "bach-art-of-fugue",
+        "bach-cipher",
+        "bach-musical-offering"
+      ],
+      "transitions": {
+        "bach-wtc1-cm-fugue": {
+          "bach-inv1": 1.4,
+          "bach-inv4": 2.3,
+          "bach-little-fugue": 0.9,
+          "bach-passacaglia": 0.9,
+          "bach-art-of-fugue": 2.3,
+          "bach-cipher": 2.3,
+          "bach-musical-offering": 0.9
+        },
+        "bach-inv1": {
+          "bach-inv4": 7.2,
+          "bach-wtc1-cm-fugue": 1.4,
+          "bach-art-of-fugue": 1.4,
+          "bach-cipher": 1.4
+        },
+        "bach-inv4": {
+          "bach-wtc1-cm-fugue": 2.3,
+          "bach-inv1": 3.4,
+          "bach-little-fugue": 0.9,
+          "bach-passacaglia": 0.9,
+          "bach-art-of-fugue": 2.3,
+          "bach-cipher": 2.3,
+          "bach-musical-offering": 0.9
+        },
+        "bach-toccata-dm": {
+          "bach-little-fugue": 7.4,
+          "bach-passacaglia": 4.3,
+          "bach-art-of-fugue": 0.9,
+          "bach-cipher": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-little-fugue": {
+          "bach-passacaglia": 8.3,
+          "bach-wtc1-cm-fugue": 0.9,
+          "bach-inv4": 0.9,
+          "bach-toccata-dm": 3.4,
+          "bach-art-of-fugue": 0.9,
+          "bach-cipher": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-passacaglia": {
+          "bach-wtc1-cm-fugue": 0.9,
+          "bach-inv4": 0.9,
+          "bach-toccata-dm": 4.3,
+          "bach-little-fugue": 4.3,
+          "bach-art-of-fugue": 0.9,
+          "bach-cipher": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-art-of-fugue": {
+          "bach-cipher": 9.3,
+          "bach-wtc1-cm-fugue": 2.3,
+          "bach-inv1": 1.4,
+          "bach-inv4": 2.3,
+          "bach-toccata-dm": 0.9,
+          "bach-little-fugue": 0.9,
+          "bach-passacaglia": 0.9,
+          "bach-musical-offering": 0.9
+        },
+        "bach-cipher": {
+          "bach-musical-offering": 5.1,
+          "bach-wtc1-cm-fugue": 2.3,
+          "bach-inv1": 1.4,
+          "bach-inv4": 2.3,
+          "bach-toccata-dm": 0.9,
+          "bach-little-fugue": 0.9,
+          "bach-passacaglia": 0.9,
+          "bach-art-of-fugue": 4.3
+        },
+        "bach-musical-offering": {
+          "bach-wtc1-cm-fugue": 0.9,
+          "bach-inv4": 0.9,
+          "bach-toccata-dm": 2.3,
+          "bach-little-fugue": 2.3,
+          "bach-passacaglia": 2.3,
+          "bach-art-of-fugue": 0.9,
+          "bach-cipher": 0.9
+        }
+      }
+    },
+    "instrumental": {
+      "scenes": 2,
+      "motifs": [
+        "bach-wtc1-c",
+        "bach-goldberg-aria",
+        "bach-cello1",
+        "bach-chaconne",
+        "bach-brandenburg3",
+        "bach-brandenburg2",
+        "bach-air-g",
+        "bach-badinerie"
+      ],
+      "transitions": {
+        "bach-wtc1-c": {
+          "bach-goldberg-aria": 2.3,
+          "bach-cello1": 0.9,
+          "bach-air-g": 0.9
+        },
+        "bach-goldberg-aria": {
+          "bach-wtc1-c": 2.3,
+          "bach-cello1": 0.9,
+          "bach-air-g": 0.9,
+          "bach-badinerie": 0.9
+        },
+        "bach-cello1": {
+          "bach-goldberg-aria": 4.7,
+          "bach-wtc1-c": 0.9,
+          "bach-chaconne": 3.4,
+          "bach-air-g": 0.9,
+          "bach-badinerie": 0.9
+        },
+        "bach-chaconne": {
+          "bach-cello1": 3.4
+        },
+        "bach-brandenburg3": {
+          "bach-brandenburg2": 8.3,
+          "bach-air-g": 1.4,
+          "bach-badinerie": 2.3
+        },
+        "bach-brandenburg2": {
+          "bach-brandenburg3": 4.3,
+          "bach-air-g": 1.4,
+          "bach-badinerie": 2.3
+        },
+        "bach-air-g": {
+          "bach-wtc1-c": 0.9,
+          "bach-goldberg-aria": 0.9,
+          "bach-cello1": 0.9,
+          "bach-brandenburg3": 1.4,
+          "bach-brandenburg2": 1.4,
+          "bach-badinerie": 3.4
+        },
+        "bach-badinerie": {
+          "bach-goldberg-aria": 0.9,
+          "bach-cello1": 0.9,
+          "bach-brandenburg3": 2.3,
+          "bach-brandenburg2": 2.3,
+          "bach-air-g": 3.4
+        }
+      }
+    },
+    "sacred": {
+      "scenes": 3,
+      "motifs": [
+        "bach-wtc1-c",
+        "bach-goldberg-aria",
+        "bach-toccata-dm",
+        "bach-little-fugue",
+        "bach-passacaglia",
+        "bach-jesu",
+        "bach-wachet-auf",
+        "bach-passion-chorale",
+        "bach-musical-offering"
+      ],
+      "transitions": {
+        "bach-wtc1-c": {
+          "bach-goldberg-aria": 2.3,
+          "bach-jesu": 0.9,
+          "bach-wachet-auf": 0.9
+        },
+        "bach-goldberg-aria": {
+          "bach-wtc1-c": 2.3,
+          "bach-jesu": 0.9,
+          "bach-wachet-auf": 0.9
+        },
+        "bach-toccata-dm": {
+          "bach-little-fugue": 7.4,
+          "bach-passacaglia": 4.3,
+          "bach-passion-chorale": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-little-fugue": {
+          "bach-passacaglia": 8.3,
+          "bach-toccata-dm": 3.4,
+          "bach-passion-chorale": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-passacaglia": {
+          "bach-toccata-dm": 4.3,
+          "bach-little-fugue": 4.3,
+          "bach-passion-chorale": 0.9,
+          "bach-musical-offering": 2.3
+        },
+        "bach-jesu": {
+          "bach-wtc1-c": 0.9,
+          "bach-goldberg-aria": 0.9,
+          "bach-wachet-auf": 4.3,
+          "bach-passion-chorale": 1.4
+        },
+        "bach-wachet-auf": {
+          "bach-wtc1-c": 0.9,
+          "bach-goldberg-aria": 0.9,
+          "bach-jesu": 4.3,
+          "bach-passion-chorale": 1.4
+        },
+        "bach-passion-chorale": {
+          "bach-toccata-dm": 0.9,
+          "bach-little-fugue": 0.9,
+          "bach-passacaglia": 0.9,
+          "bach-jesu": 1.4,
+          "bach-wachet-auf": 1.4,
+          "bach-musical-offering": 0.9
+        },
+        "bach-musical-offering": {
+          "bach-toccata-dm": 2.3,
+          "bach-little-fugue": 2.3,
+          "bach-passacaglia": 2.3,
+          "bach-passion-chorale": 0.9
+        }
+      }
+    }
+  }
+}

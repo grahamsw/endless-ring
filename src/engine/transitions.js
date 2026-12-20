@@ -66,7 +66,7 @@ export function computePivotKey({
   const outPitches = outgoingMotif ? getFinalPitches(outgoingMotif, outgoingShift) : [];
   const inPitches = nextMotif ? getOpeningPitches(nextMotif) : [];
 
-  if (modulationMode === 'locked' || outPitches.length === 0 || inPitches.length === 0) {
+  if (modulationMode === 'locked' || modulationMode === 'native' || outPitches.length === 0 || inPitches.length === 0) {
     return {
       targetPitch: currentTargetPitch,
       pivotPitchClass: outPitches.length ? ((outPitches[0] % 12) + 12) % 12 : currentTargetPitch,

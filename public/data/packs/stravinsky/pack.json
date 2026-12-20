@@ -1,0 +1,91 @@
+{
+  "id": "stravinsky",
+  "title": "Endless Stravinsky",
+  "tagline": "Rite, Firebird, Petrushka, and Symphony of Psalms—in perpetual motion",
+  "composer": "Igor Stravinsky",
+  "benchmarkHours": 3.5,
+  "benchmarkLabel": "of the ballets & Psalms",
+  "pedalLabel": "Bass Drone",
+  "initialPitch": 4,
+  "motivesUrl": "./data/packs/stravinsky/motives.json",
+  "transitionsUrl": "./data/packs/stravinsky/transitions.json",
+  "defaults": {
+    "palette": "bayreuth",
+    "pedalEnabled": false,
+    "modulationMode": "native",
+    "transitionStyle": "dovetail",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "rite",
+      "label": "Rite of Spring",
+      "color": "#a84239"
+    },
+    {
+      "id": "firebird",
+      "label": "The Firebird",
+      "color": "#c86d44"
+    },
+    {
+      "id": "petrushka",
+      "label": "Petrushka",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "chamber",
+      "label": "Soldier's Tale",
+      "color": "#789c68"
+    },
+    {
+      "id": "psalms",
+      "label": "Symphony of Psalms",
+      "color": "#5b8c8e"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Stravinsky Markov"
+    },
+    {
+      "id": "ballets",
+      "label": "Russian Ballets"
+    },
+    {
+      "id": "psalms",
+      "label": "Symphony of Psalms"
+    },
+    {
+      "id": "neoclassical",
+      "label": "Psalms & Soldier's Tale"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "strav-psalms-chord",
+      "strav-rite-bassoon",
+      "strav-firebird-berceuse",
+      "strav-psalms-laudate"
+    ],
+    "ballets": [
+      "strav-rite-bassoon",
+      "strav-firebird-intro",
+      "strav-petrushka-fair"
+    ],
+    "psalms": [
+      "strav-psalms-chord",
+      "strav-psalms-alleluia",
+      "strav-psalms-laudate"
+    ],
+    "neoclassical": [
+      "strav-psalms-chord",
+      "strav-soldat-march",
+      "strav-psalms-fugue"
+    ]
+  }
+}

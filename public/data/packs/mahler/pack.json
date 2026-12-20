@@ -1,0 +1,82 @@
+{
+  "id": "mahler",
+  "title": "Endless Mahler",
+  "tagline": "If you love Mahler’s symphonies but just wish they were longer",
+  "composer": "Gustav Mahler",
+  "benchmarkHours": 12,
+  "benchmarkLabel": "of a Mahler cycle",
+  "pedalLabel": "Naturlaut Pedal",
+  "initialPitch": 2,
+  "motivesUrl": "./data/packs/mahler/motives.json",
+  "transitionsUrl": "./data/packs/mahler/transitions.json",
+  "defaults": {
+    "palette": "bayreuth",
+    "pedalEnabled": true,
+    "modulationMode": "wagnerian",
+    "transitionStyle": "dovetail",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "nature",
+      "label": "Nature & Bells",
+      "color": "#5b8c8e"
+    },
+    {
+      "id": "transcendence",
+      "label": "Light & Adagio",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "heroic",
+      "label": "Brass & Triumph",
+      "color": "#c86d44"
+    },
+    {
+      "id": "fate",
+      "label": "Fate & Funeral",
+      "color": "#a84239"
+    },
+    {
+      "id": "farewell",
+      "label": "Abschied & Silence",
+      "color": "#789c68"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Mahler Markov"
+    },
+    {
+      "id": "early",
+      "label": "Wunderhorn (Sym. 1–4)"
+    },
+    {
+      "id": "late",
+      "label": "Late Symphonies (5–9 & Lied)"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "mahler-1-naturlaut",
+      "mahler-2-urlicht",
+      "mahler-5-adagietto",
+      "mahler-9-heartbeat"
+    ],
+    "early": [
+      "mahler-1-naturlaut",
+      "mahler-2-urlicht",
+      "mahler-4-bells"
+    ],
+    "late": [
+      "mahler-5-adagietto",
+      "mahler-lied-abschied",
+      "mahler-9-heartbeat"
+    ]
+  }
+}

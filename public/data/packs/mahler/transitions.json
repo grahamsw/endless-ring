@@ -1,0 +1,550 @@
+{
+  "stats": {
+    "scenes": 8,
+    "steps": 200,
+    "uniqueTransitions": 200,
+    "connectedMotifs": 20
+  },
+  "full": {
+    "mahler-1-naturlaut": {
+      "mahler-1-fanfare": 8.8,
+      "mahler-1-funeral": 2.0,
+      "mahler-2-urlicht": 0.9,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 2.3,
+      "mahler-5-adagietto": 0.9,
+      "mahler-7-nachtmusik": 2.3,
+      "mahler-lied-abschied": 0.9,
+      "mahler-lied-ewig": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-1-fanfare": {
+      "mahler-1-funeral": 5.5,
+      "mahler-1-naturlaut": 4.3,
+      "mahler-2-urlicht": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 2.3,
+      "mahler-5-adagietto": 0.9,
+      "mahler-5-rondo": 0.9,
+      "mahler-6-alma": 0.9,
+      "mahler-7-nachtmusik": 2.3,
+      "mahler-lied-abschied": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-1-funeral": {
+      "mahler-1-naturlaut": 2.0,
+      "mahler-1-fanfare": 2.0,
+      "mahler-2-totenfeier": 2.3,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-horns": 0.9,
+      "mahler-5-fanfare": 0.9,
+      "mahler-5-rondo": 0.9,
+      "mahler-6-fate": 1.4,
+      "mahler-8-veni": 0.9
+    },
+    "mahler-2-totenfeier": {
+      "mahler-2-urlicht": 6.0,
+      "mahler-1-funeral": 2.3,
+      "mahler-2-resurrection": 2.0,
+      "mahler-3-horns": 0.9,
+      "mahler-5-fanfare": 0.9,
+      "mahler-6-fate": 2.3,
+      "mahler-8-veni": 0.9
+    },
+    "mahler-2-urlicht": {
+      "mahler-2-resurrection": 8.4,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-totenfeier": 2.0,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 2.3,
+      "mahler-6-alma": 2.3,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-lied-abschied": 0.9,
+      "mahler-lied-ewig": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 2.3
+    },
+    "mahler-2-resurrection": {
+      "mahler-1-fanfare": 0.9,
+      "mahler-1-funeral": 0.9,
+      "mahler-2-totenfeier": 2.0,
+      "mahler-2-urlicht": 3.4,
+      "mahler-3-horns": 0.9,
+      "mahler-5-adagietto": 1.4,
+      "mahler-5-rondo": 0.9,
+      "mahler-6-alma": 2.3,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-8-veni": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 1.4
+    },
+    "mahler-3-horns": {
+      "mahler-1-funeral": 0.9,
+      "mahler-2-totenfeier": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-mensch": 2.0,
+      "mahler-5-fanfare": 2.3,
+      "mahler-5-rondo": 2.3,
+      "mahler-6-fate": 0.9,
+      "mahler-8-veni": 2.3
+    },
+    "mahler-3-mensch": {
+      "mahler-2-urlicht": 4.7,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-3-horns": 2.0,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 0.9,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-lied-abschied": 2.3,
+      "mahler-lied-ewig": 2.3,
+      "mahler-9-heartbeat": 2.3,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-4-bells": {
+      "mahler-1-naturlaut": 2.3,
+      "mahler-1-fanfare": 2.3,
+      "mahler-2-urlicht": 0.9,
+      "mahler-3-mensch": 0.9,
+      "mahler-5-adagietto": 0.9,
+      "mahler-6-alma": 0.9,
+      "mahler-7-nachtmusik": 2.3,
+      "mahler-lied-abschied": 0.9,
+      "mahler-lied-ewig": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-5-fanfare": {
+      "mahler-5-adagietto": 6.5,
+      "mahler-1-funeral": 0.9,
+      "mahler-2-totenfeier": 0.9,
+      "mahler-3-horns": 2.3,
+      "mahler-5-rondo": 3.4,
+      "mahler-6-fate": 0.9,
+      "mahler-8-veni": 2.3
+    },
+    "mahler-5-adagietto": {
+      "mahler-5-rondo": 5.5,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-urlicht": 2.3,
+      "mahler-2-resurrection": 1.4,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 0.9,
+      "mahler-5-fanfare": 2.0,
+      "mahler-6-alma": 1.4,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-lied-abschied": 0.9,
+      "mahler-lied-ewig": 0.9,
+      "mahler-9-adagio": 2.3
+    },
+    "mahler-5-rondo": {
+      "mahler-1-fanfare": 0.9,
+      "mahler-1-funeral": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-horns": 2.3,
+      "mahler-5-fanfare": 3.4,
+      "mahler-5-adagietto": 2.0,
+      "mahler-6-alma": 0.9,
+      "mahler-8-veni": 2.3,
+      "mahler-9-heartbeat": 0.9
+    },
+    "mahler-6-fate": {
+      "mahler-6-alma": 6.5,
+      "mahler-1-funeral": 1.4,
+      "mahler-2-totenfeier": 2.3,
+      "mahler-3-horns": 0.9,
+      "mahler-5-fanfare": 0.9
+    },
+    "mahler-6-alma": {
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-urlicht": 2.3,
+      "mahler-2-resurrection": 2.3,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 1.4,
+      "mahler-5-rondo": 0.9,
+      "mahler-6-fate": 2.0,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-8-veni": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 1.4
+    },
+    "mahler-7-nachtmusik": {
+      "mahler-1-naturlaut": 2.3,
+      "mahler-1-fanfare": 2.3,
+      "mahler-2-urlicht": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 2.3,
+      "mahler-5-adagietto": 0.9,
+      "mahler-6-alma": 0.9,
+      "mahler-lied-abschied": 0.9,
+      "mahler-9-heartbeat": 0.9,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-8-veni": {
+      "mahler-1-funeral": 0.9,
+      "mahler-2-totenfeier": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-horns": 2.3,
+      "mahler-5-fanfare": 2.3,
+      "mahler-5-rondo": 2.3,
+      "mahler-6-alma": 0.9
+    },
+    "mahler-lied-abschied": {
+      "mahler-lied-ewig": 9.3,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-urlicht": 0.9,
+      "mahler-3-mensch": 2.3,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 0.9,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-9-heartbeat": 2.3,
+      "mahler-9-adagio": 0.9
+    },
+    "mahler-lied-ewig": {
+      "mahler-9-adagio": 5.1,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-2-urlicht": 0.9,
+      "mahler-3-mensch": 2.3,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 0.9,
+      "mahler-lied-abschied": 4.3,
+      "mahler-9-heartbeat": 1.4
+    },
+    "mahler-9-heartbeat": {
+      "mahler-9-adagio": 7.9,
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-urlicht": 0.9,
+      "mahler-2-resurrection": 0.9,
+      "mahler-3-mensch": 2.3,
+      "mahler-4-bells": 0.9,
+      "mahler-5-rondo": 0.9,
+      "mahler-6-alma": 0.9,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-lied-abschied": 2.3,
+      "mahler-lied-ewig": 1.4
+    },
+    "mahler-9-adagio": {
+      "mahler-1-naturlaut": 0.9,
+      "mahler-1-fanfare": 0.9,
+      "mahler-2-urlicht": 2.3,
+      "mahler-2-resurrection": 1.4,
+      "mahler-3-mensch": 0.9,
+      "mahler-4-bells": 0.9,
+      "mahler-5-adagietto": 2.3,
+      "mahler-6-alma": 1.4,
+      "mahler-7-nachtmusik": 0.9,
+      "mahler-lied-abschied": 0.9,
+      "mahler-lied-ewig": 0.9,
+      "mahler-9-heartbeat": 2.9
+    }
+  },
+  "cooccurrence": {
+    "mahler-1-naturlaut": {
+      "mahler-1-fanfare": 9.17,
+      "mahler-1-funeral": 2.8,
+      "mahler-4-bells": 3.22,
+      "mahler-7-nachtmusik": 3.22
+    },
+    "mahler-1-fanfare": {
+      "mahler-1-naturlaut": 9.17,
+      "mahler-1-funeral": 5.25,
+      "mahler-4-bells": 3.22,
+      "mahler-7-nachtmusik": 3.22
+    },
+    "mahler-1-funeral": {
+      "mahler-1-fanfare": 5.25,
+      "mahler-1-naturlaut": 2.8,
+      "mahler-2-totenfeier": 3.22,
+      "mahler-6-fate": 1.96
+    },
+    "mahler-2-totenfeier": {
+      "mahler-2-urlicht": 5.6,
+      "mahler-1-funeral": 3.22,
+      "mahler-2-resurrection": 2.8,
+      "mahler-6-fate": 3.22
+    },
+    "mahler-2-urlicht": {
+      "mahler-2-totenfeier": 5.6,
+      "mahler-2-resurrection": 8.26,
+      "mahler-3-mensch": 2.66,
+      "mahler-5-adagietto": 3.22,
+      "mahler-6-alma": 3.22,
+      "mahler-9-adagio": 3.22
+    },
+    "mahler-2-resurrection": {
+      "mahler-2-urlicht": 8.26,
+      "mahler-2-totenfeier": 2.8,
+      "mahler-5-adagietto": 1.96,
+      "mahler-6-alma": 3.22,
+      "mahler-9-adagio": 1.96
+    },
+    "mahler-3-horns": {
+      "mahler-3-mensch": 2.8,
+      "mahler-5-fanfare": 3.22,
+      "mahler-5-rondo": 3.22,
+      "mahler-8-veni": 3.22
+    },
+    "mahler-3-mensch": {
+      "mahler-2-urlicht": 2.66,
+      "mahler-3-horns": 2.8,
+      "mahler-lied-abschied": 3.22,
+      "mahler-lied-ewig": 3.22,
+      "mahler-9-heartbeat": 3.22
+    },
+    "mahler-4-bells": {
+      "mahler-1-naturlaut": 3.22,
+      "mahler-1-fanfare": 3.22,
+      "mahler-7-nachtmusik": 3.22
+    },
+    "mahler-5-fanfare": {
+      "mahler-5-adagietto": 5.95,
+      "mahler-3-horns": 3.22,
+      "mahler-5-rondo": 4.76,
+      "mahler-8-veni": 3.22
+    },
+    "mahler-5-adagietto": {
+      "mahler-5-fanfare": 5.95,
+      "mahler-5-rondo": 5.25,
+      "mahler-2-urlicht": 3.22,
+      "mahler-2-resurrection": 1.96,
+      "mahler-6-alma": 1.96,
+      "mahler-9-adagio": 3.22
+    },
+    "mahler-5-rondo": {
+      "mahler-5-adagietto": 5.25,
+      "mahler-3-horns": 3.22,
+      "mahler-5-fanfare": 4.76,
+      "mahler-8-veni": 3.22
+    },
+    "mahler-6-fate": {
+      "mahler-6-alma": 5.95,
+      "mahler-1-funeral": 1.96,
+      "mahler-2-totenfeier": 3.22
+    },
+    "mahler-6-alma": {
+      "mahler-6-fate": 5.95,
+      "mahler-2-urlicht": 3.22,
+      "mahler-2-resurrection": 3.22,
+      "mahler-5-adagietto": 1.96,
+      "mahler-9-adagio": 1.96
+    },
+    "mahler-7-nachtmusik": {
+      "mahler-1-naturlaut": 3.22,
+      "mahler-1-fanfare": 3.22,
+      "mahler-4-bells": 3.22
+    },
+    "mahler-8-veni": {
+      "mahler-3-horns": 3.22,
+      "mahler-5-fanfare": 3.22,
+      "mahler-5-rondo": 3.22
+    },
+    "mahler-lied-abschied": {
+      "mahler-lied-ewig": 9.52,
+      "mahler-3-mensch": 3.22,
+      "mahler-9-heartbeat": 3.22
+    },
+    "mahler-lied-ewig": {
+      "mahler-lied-abschied": 9.52,
+      "mahler-9-adagio": 2.94,
+      "mahler-3-mensch": 3.22,
+      "mahler-9-heartbeat": 1.96
+    },
+    "mahler-9-heartbeat": {
+      "mahler-9-adagio": 7.56,
+      "mahler-3-mensch": 3.22,
+      "mahler-lied-abschied": 3.22,
+      "mahler-lied-ewig": 1.96
+    },
+    "mahler-9-adagio": {
+      "mahler-9-heartbeat": 7.56,
+      "mahler-lied-ewig": 2.94,
+      "mahler-2-urlicht": 3.22,
+      "mahler-2-resurrection": 1.96,
+      "mahler-5-adagietto": 3.22,
+      "mahler-6-alma": 1.96
+    }
+  },
+  "operas": {
+    "early": {
+      "scenes": 3,
+      "motifs": [
+        "mahler-1-naturlaut",
+        "mahler-1-fanfare",
+        "mahler-1-funeral",
+        "mahler-2-totenfeier",
+        "mahler-2-urlicht",
+        "mahler-2-resurrection",
+        "mahler-3-horns",
+        "mahler-3-mensch",
+        "mahler-4-bells"
+      ],
+      "transitions": {
+        "mahler-1-naturlaut": {
+          "mahler-1-fanfare": 8.8,
+          "mahler-1-funeral": 2.0,
+          "mahler-2-urlicht": 0.9,
+          "mahler-3-mensch": 0.9,
+          "mahler-4-bells": 2.3
+        },
+        "mahler-1-fanfare": {
+          "mahler-1-funeral": 5.5,
+          "mahler-1-naturlaut": 4.3,
+          "mahler-2-urlicht": 0.9,
+          "mahler-2-resurrection": 0.9,
+          "mahler-3-mensch": 0.9,
+          "mahler-4-bells": 2.3
+        },
+        "mahler-1-funeral": {
+          "mahler-1-naturlaut": 2.0,
+          "mahler-1-fanfare": 2.0,
+          "mahler-2-totenfeier": 2.3,
+          "mahler-2-resurrection": 0.9,
+          "mahler-3-horns": 0.9
+        },
+        "mahler-2-totenfeier": {
+          "mahler-2-urlicht": 6.0,
+          "mahler-1-funeral": 2.3,
+          "mahler-2-resurrection": 2.0,
+          "mahler-3-horns": 0.9
+        },
+        "mahler-2-urlicht": {
+          "mahler-2-resurrection": 8.4,
+          "mahler-1-naturlaut": 0.9,
+          "mahler-1-fanfare": 0.9,
+          "mahler-2-totenfeier": 2.0,
+          "mahler-3-mensch": 0.9,
+          "mahler-4-bells": 0.9
+        },
+        "mahler-2-resurrection": {
+          "mahler-1-fanfare": 0.9,
+          "mahler-1-funeral": 0.9,
+          "mahler-2-totenfeier": 2.0,
+          "mahler-2-urlicht": 3.4,
+          "mahler-3-horns": 0.9
+        },
+        "mahler-3-horns": {
+          "mahler-1-funeral": 0.9,
+          "mahler-2-totenfeier": 0.9,
+          "mahler-2-resurrection": 0.9,
+          "mahler-3-mensch": 2.0
+        },
+        "mahler-3-mensch": {
+          "mahler-2-urlicht": 4.7,
+          "mahler-1-naturlaut": 0.9,
+          "mahler-1-fanfare": 0.9,
+          "mahler-3-horns": 2.0,
+          "mahler-4-bells": 0.9
+        },
+        "mahler-4-bells": {
+          "mahler-1-naturlaut": 2.3,
+          "mahler-1-fanfare": 2.3,
+          "mahler-2-urlicht": 0.9,
+          "mahler-3-mensch": 0.9
+        }
+      }
+    },
+    "late": {
+      "scenes": 3,
+      "motifs": [
+        "mahler-5-fanfare",
+        "mahler-5-adagietto",
+        "mahler-5-rondo",
+        "mahler-6-fate",
+        "mahler-6-alma",
+        "mahler-7-nachtmusik",
+        "mahler-8-veni",
+        "mahler-lied-abschied",
+        "mahler-lied-ewig",
+        "mahler-9-heartbeat",
+        "mahler-9-adagio"
+      ],
+      "transitions": {
+        "mahler-5-fanfare": {
+          "mahler-5-adagietto": 6.5,
+          "mahler-5-rondo": 3.4,
+          "mahler-6-fate": 0.9,
+          "mahler-8-veni": 2.3
+        },
+        "mahler-5-adagietto": {
+          "mahler-5-rondo": 5.5,
+          "mahler-5-fanfare": 2.0,
+          "mahler-6-alma": 1.4,
+          "mahler-7-nachtmusik": 0.9,
+          "mahler-lied-abschied": 0.9,
+          "mahler-lied-ewig": 0.9,
+          "mahler-9-adagio": 2.3
+        },
+        "mahler-5-rondo": {
+          "mahler-5-fanfare": 3.4,
+          "mahler-5-adagietto": 2.0,
+          "mahler-6-alma": 0.9,
+          "mahler-8-veni": 2.3,
+          "mahler-9-heartbeat": 0.9
+        },
+        "mahler-6-fate": {
+          "mahler-6-alma": 6.5,
+          "mahler-5-fanfare": 0.9
+        },
+        "mahler-6-alma": {
+          "mahler-5-adagietto": 1.4,
+          "mahler-5-rondo": 0.9,
+          "mahler-6-fate": 2.0,
+          "mahler-7-nachtmusik": 0.9,
+          "mahler-8-veni": 0.9,
+          "mahler-9-heartbeat": 0.9,
+          "mahler-9-adagio": 1.4
+        },
+        "mahler-7-nachtmusik": {
+          "mahler-5-adagietto": 0.9,
+          "mahler-6-alma": 0.9,
+          "mahler-lied-abschied": 0.9,
+          "mahler-9-heartbeat": 0.9,
+          "mahler-9-adagio": 0.9
+        },
+        "mahler-8-veni": {
+          "mahler-5-fanfare": 2.3,
+          "mahler-5-rondo": 2.3,
+          "mahler-6-alma": 0.9
+        },
+        "mahler-lied-abschied": {
+          "mahler-lied-ewig": 9.3,
+          "mahler-5-adagietto": 0.9,
+          "mahler-7-nachtmusik": 0.9,
+          "mahler-9-heartbeat": 2.3,
+          "mahler-9-adagio": 0.9
+        },
+        "mahler-lied-ewig": {
+          "mahler-9-adagio": 5.1,
+          "mahler-5-adagietto": 0.9,
+          "mahler-lied-abschied": 4.3,
+          "mahler-9-heartbeat": 1.4
+        },
+        "mahler-9-heartbeat": {
+          "mahler-9-adagio": 7.9,
+          "mahler-5-rondo": 0.9,
+          "mahler-6-alma": 0.9,
+          "mahler-7-nachtmusik": 0.9,
+          "mahler-lied-abschied": 2.3,
+          "mahler-lied-ewig": 1.4
+        },
+        "mahler-9-adagio": {
+          "mahler-5-adagietto": 2.3,
+          "mahler-6-alma": 1.4,
+          "mahler-7-nachtmusik": 0.9,
+          "mahler-lied-abschied": 0.9,
+          "mahler-lied-ewig": 0.9,
+          "mahler-9-heartbeat": 2.9
+        }
+      }
+    }
+  }
+}

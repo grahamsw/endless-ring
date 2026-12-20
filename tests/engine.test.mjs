@@ -474,5 +474,46 @@ test('Auto quality monitors scheduler stalls and automatically steps down to Eco
   assert.equal(engine.autoDowngraded, false);
 });
 
+test('RingEngine hot-swaps across Bach, Mahler, and Stravinsky packs and preserves native pitches in Polytonal mode', async () => {
+  const mockCtx = createStrictMockAudioContext();
+  attachMockEnv(mockCtx);
+
+  const engine = new RingEngine(motives, {}, transitions);
+  await engine.start();
+
+  for (const packId of ['bach', 'mahler', 'stravinsky']) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/packs/${packId}/pack.json`), 'utf8'));
+    const packMotives = JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/packs/${packId}/motives.json`), 'utf8'));
+    const packTrans = JSON.parse(fs.readFileSync(path.join(ROOT, `public/data/packs/${packId}/transitions.json`), 'utf8'));
+    const validIds = new Set(packMotives.map((m) => m.id));
+
+    engine.loadPack(packMotives, packTrans, manifest);
+
+    if (packId === 'bach') {
+      assert.equal(engine.soundPalette, 'organ');
+    } else if (packId === 'stravinsky') {
+      assert.equal(engine.modulationMode, 'native');
+      assert.equal(engine.pedalEnabled, false);
+      assert.equal(engine.getSnapshot().keyName, 'Polytonal');
+      for (const m of packMotives) {
+        assert.equal(engine.computeTransposition(m, 3), 0, `native mode should not transpose ${m.id}`);
+      }
+    }
+
+    for (let i = 0; i < 60; i++) {
+      mockCtx.advance(0.1);
+      engine.tick();
+      const active = engine.slots.filter((s) => !s.fadingOut);
+      assert.ok(active.length >= 1, `${packId}: voice drop-out after pack hot-swap`);
+      for (const s of active) {
+        assert.ok(validIds.has(s.motif.id), `${packId}: active slot ${s.motif.id} not in current pack`);
+      }
+    }
+  }
+
+  engine.pause();
+});
+
+
 
 

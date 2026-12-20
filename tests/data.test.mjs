@@ -125,3 +125,59 @@ test('About & Contact content and index.html modal hooks are well-formed', () =>
   assert.equal(link.label, 'spiderhats.com');
 });
 
+test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transition integrity checks', () => {
+  const indexPath = path.join(ROOT, 'public/data/packs/index.json');
+  const packIndex = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const packIds = packIndex.map((p) => p.id);
+  for (const required of ['ring', 'bach', 'mahler', 'stravinsky']) {
+    assert.ok(packIds.includes(required), `packs/index.json missing ${required}`);
+  }
+
+  for (const entry of packIndex) {
+    const manifestPath = path.join(ROOT, 'public', entry.path.replace(/^\.\//, ''));
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    assert.equal(manifest.id, entry.id);
+    assert.ok(Array.isArray(manifest.families) && manifest.families.length >= 3, `${entry.id}: missing families`);
+    assert.ok(Array.isArray(manifest.journeys) && manifest.journeys.length >= 2, `${entry.id}: missing journeys`);
+
+    const famIds = new Set(manifest.families.map((f) => f.id));
+    const motivesPath = path.join(ROOT, 'public', manifest.motivesUrl.replace(/^\.\//, ''));
+    const packMotives = JSON.parse(fs.readFileSync(motivesPath, 'utf8'));
+    assert.ok(packMotives.length >= 16, `${entry.id}: expected >= 16 motifs, got ${packMotives.length}`);
+
+    const seen = new Set();
+    for (const m of packMotives) {
+      assert.ok(!seen.has(m.id), `${entry.id}: duplicate motif ${m.id}`);
+      seen.add(m.id);
+      assert.ok(famIds.has(m.family), `${entry.id}/${m.id}: unknown family ${m.family}`);
+      assert.ok(VALID_INSTRUMENTS.has(m.defaultInstrument), `${entry.id}/${m.id}: invalid instrument`);
+      assert.ok(m.totalBeats >= 1, `${entry.id}/${m.id}: invalid totalBeats`);
+      for (const part of m.parts) {
+        for (const ev of part.events) {
+          assert.ok(ev.dur > 0 && ev.dur <= 64, `${entry.id}/${m.id}: invalid dur ${ev.dur}`);
+          for (const note of ev.midi) {
+            assert.ok(Number.isInteger(note) && note >= 21 && note <= 108, `${entry.id}/${m.id}: MIDI ${note} out of range`);
+          }
+        }
+      }
+    }
+
+    const transPath = path.join(ROOT, 'public', manifest.transitionsUrl.replace(/^\.\//, ''));
+    const packTrans = JSON.parse(fs.readFileSync(transPath, 'utf8'));
+    for (const [src, edges] of Object.entries(packTrans.full || {})) {
+      assert.ok(seen.has(src), `${entry.id}: dangling transition source ${src}`);
+      for (const [dst, w] of Object.entries(edges)) {
+        assert.ok(seen.has(dst), `${entry.id}: dangling transition target ${src} -> ${dst}`);
+        assert.notEqual(src, dst, `${entry.id}: self-loop on ${src}`);
+        assert.ok(w > 0, `${entry.id}: invalid edge weight ${src} -> ${dst}`);
+      }
+    }
+
+    if (entry.id === 'stravinsky') {
+      assert.ok(seen.has('strav-psalms-chord'), 'Stravinsky pack should include Symphony of Psalms opening chord');
+      assert.ok(seen.has('strav-psalms-laudate'), 'Stravinsky pack should include Symphony of Psalms Laudate Dominum');
+    }
+  }
+});
+
+
