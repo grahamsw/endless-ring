@@ -514,6 +514,33 @@ test('RingEngine hot-swaps across Bach, Mahler, and Stravinsky packs and preserv
   engine.pause();
 });
 
+test('Fugue Stretto journey answers active Bach subject at the 5th (+7 semitones)', async () => {
+  const mockCtx = createStrictMockAudioContext();
+  attachMockEnv(mockCtx);
+
+  const bachManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/packs/bach/pack.json'), 'utf8'));
+  const bachMotives = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/packs/bach/motives.json'), 'utf8'));
+  const bachTrans = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/packs/bach/transitions.json'), 'utf8'));
+
+  const engine = new RingEngine(bachMotives, {}, bachTrans);
+  engine.loadPack(bachMotives, bachTrans, bachManifest);
+  engine.setJourneyMode('stretto');
+  engine.setDensity(1);
+  await engine.start();
+
+  // Increase density to 2 -> should trigger a +7 semitone 5th Answer of the active subject
+  engine.setDensity(2);
+  const active = engine.slots.filter((s) => !s.fadingOut);
+  assert.equal(active.length, 2);
+  const answer = active.find((s) => s.pitchOffset === 7);
+  assert.ok(answer, 'expected a +7 semitone 5th Answer slot in stretto mode');
+  assert.equal(answer.motif.id, active[0].motif.id, 'stretto Answer should imitate the active subject');
+  assert.ok(answer.keyLabel.includes('5th Answer'), `unexpected Answer label: ${answer.keyLabel}`);
+
+  engine.pause();
+});
+
+
 
 
 

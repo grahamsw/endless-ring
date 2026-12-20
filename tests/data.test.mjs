@@ -173,6 +173,20 @@ test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transiti
       }
     }
 
+    if (entry.id === 'bach') {
+      assert.ok(packMotives.length >= 100, `Bach pack should have >= 100 motifs, got ${packMotives.length}`);
+      const byId = new Map(packMotives.map((m) => [m.id, m]));
+      for (const [a, peers] of Object.entries(packTrans.cooccurrence || {})) {
+        for (const b of Object.keys(peers)) {
+          assert.equal(
+            byId.get(a).meterGroup,
+            byId.get(b).meterGroup,
+            `Bach co-occurrence should match meterGroup: ${a} (${byId.get(a).meterGroup}) vs ${b} (${byId.get(b).meterGroup})`
+          );
+        }
+      }
+    }
+
     if (entry.id === 'stravinsky') {
       assert.ok(seen.has('strav-psalms-chord'), 'Stravinsky pack should include Symphony of Psalms opening chord');
       assert.ok(seen.has('strav-psalms-laudate'), 'Stravinsky pack should include Symphony of Psalms Laudate Dominum');

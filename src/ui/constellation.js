@@ -70,8 +70,8 @@ export class ConstellationView {
 
     const cmp = (a, b) => sortByFamily(a, b, this.familyOrder);
     this.motives = motives || [];
-    this.innerMotives = this.motives.filter((m) => m.source === 'cooke').sort(cmp);
-    this.outerMotives = this.motives.filter((m) => m.source !== 'cooke').sort(cmp);
+    this.innerMotives = this.motives.filter((m) => m.ring === 'inner' || m.source === 'cooke').sort(cmp);
+    this.outerMotives = this.motives.filter((m) => m.ring !== 'inner' && m.source !== 'cooke').sort(cmp);
 
     if (this.innerMotives.length === 0) {
       this.innerMotives = [...this.motives].sort(cmp);
