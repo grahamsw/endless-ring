@@ -51,15 +51,23 @@
   "journeys": [
     {
       "id": "markov",
-      "label": "Full Bach Markov"
+      "label": "Contrapuntal Match"
+    },
+    {
+      "id": "stretto",
+      "label": "Fugue Stretto (5th Answer)"
+    },
+    {
+      "id": "wtc",
+      "label": "The 48 (WTC I & II)"
     },
     {
       "id": "counterpoint",
-      "label": "Fugues & Organ"
+      "label": "Art of Fugue & Organ"
     },
     {
       "id": "instrumental",
-      "label": "Concertos & Solo"
+      "label": "Brandenburg, Goldberg & Solo"
     },
     {
       "id": "sacred",
@@ -91,6 +99,18 @@
       "bach-jesu",
       "bach-wachet-auf",
       "bach-passion-chorale"
+    ],
+    "stretto": [
+      "bach-art-of-fugue",
+      "bach-wtc1-cm-fugue",
+      "bach-little-fugue",
+      "bach-wtc1f01"
+    ],
+    "wtc": [
+      "bach-wtc1-c",
+      "bach-wtc1f01",
+      "bach-wtc1f02",
+      "bach-wtc2f01"
     ]
   }
 }

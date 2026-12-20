@@ -529,12 +529,15 @@ export class RingEngine {
       }
     }
 
-    // 3. Musical breath & optional orchestral bridge swell on contrasting transitions
+    // 3. Musical breath & optional orchestral bridge swell on contrasting or cross-meter transitions
     const secPerBeat = 60 / Math.max(40, this.currentBpm);
-    const isContrasting = outgoingSlot.motif.family !== nextMotif.family || pivot.isPivotModulation;
-    const useBridge = !isManual && isContrasting && Math.random() < 0.45;
-    const breathBeats = useBridge ? 1.75 : isManual ? 0.5 : 0.75;
-    const breathSec = Math.max(0.25, Math.min(2.2, breathBeats * secPerBeat));
+    const isMeterChange = outgoingSlot.motif.meterGroup !== nextMotif.meterGroup;
+    const isContrasting = outgoingSlot.motif.family !== nextMotif.family || pivot.isPivotModulation || isMeterChange;
+    const useBridge = !isManual && isContrasting && Math.random() < (isMeterChange ? 0.65 : 0.45);
+    const breathBeats = isMeterChange
+      ? Math.max(1.5, useBridge ? 2.0 : 1.5)
+      : useBridge ? 1.75 : isManual ? 0.5 : 0.75;
+    const breathSec = Math.max(0.25, Math.min(2.6, breathBeats * secPerBeat));
 
     if (useBridge && this.wetBus) {
       const bridgeNotes = buildBridgeChord(pivot.pivotPitchClass, this.targetPitch, this.drama);
@@ -751,8 +754,16 @@ export class RingEngine {
       const moodDist = Math.abs(m.mood - this.drama);
       let w = Math.exp(-moodDist * 3.0) + 0.14;
 
-      if (referenceMotif && m.meterGroup === referenceMotif.meterGroup) {
-        w *= 1.55;
+      if (referenceMotif) {
+        if (m.meterGroup === referenceMotif.meterGroup) {
+          const sameTs =
+            m.timeSignature?.[0] === referenceMotif.timeSignature?.[0] &&
+            m.timeSignature?.[1] === referenceMotif.timeSignature?.[1];
+          w *= role === 'layer' ? (sameTs ? 4.2 : 2.8) : 1.65;
+        } else if (role === 'layer') {
+          // Strongly avoid simultaneous 2/4 vs. 3/4 meter collisions
+          w *= 0.06;
+        }
       }
 
       if (coMap && activeSlots.length > 0) {
@@ -792,7 +803,7 @@ export class RingEngine {
     return weighted[weighted.length - 1].motif;
   }
 
-  spawnSlot(motif, { delaySec = 0.08, fadeInSec = 2.4 } = {}) {
+  spawnSlot(motif, { delaySec = 0.08, fadeInSec = 2.4, pitchOffset = 0, instrumentOverride = null } = {}) {
     const now = this.ctx.currentTime;
     const slotIndex = this.slots.length % PAN_POSITIONS.length;
 
@@ -813,12 +824,21 @@ export class RingEngine {
     // Sample how many cycles this motif lingers using Persistence & heavy-tailed Variation
     const cycles = this.sampleSlotCycles(motif);
 
+    const effectivePitch = (this.targetPitch + pitchOffset + 120) % 12;
+    const baseShift = this.computeTransposition(motif, effectivePitch);
+    const semitoneShift = this.modulationMode === 'native' ? pitchOffset : baseShift;
+    const keyLabel =
+      pitchOffset === 7
+        ? `${PITCH_NAMES[effectivePitch]} (5th Answer)`
+        : this.getSlotKeyLabel(motif);
+
     const slot = {
       id: this.nextSlotId++,
       motif,
-      instrument: motif.defaultInstrument || 'strings',
-      semitoneShift: this.computeTransposition(motif, this.targetPitch),
-      keyLabel: this.getSlotKeyLabel(motif),
+      instrument: instrumentOverride || motif.defaultInstrument || 'strings',
+      pitchOffset,
+      semitoneShift,
+      keyLabel,
       gainNode,
       panner,
       targetGain,
@@ -855,9 +875,28 @@ export class RingEngine {
   reconcileDensity() {
     const active = this.slots.filter((s) => !s.fadingOut);
     if (active.length < this.targetDensity) {
-      const ref = active[active.length - 1]?.motif || null;
-      const next = this.pickNextMotif(ref, false, 'layer');
-      this.spawnSlot(next, { fadeInSec: 2.8 });
+      const refSlot = active[active.length - 1] || null;
+      const ref = refSlot?.motif || null;
+      // In Fugue Stretto mode, answer an active subject at the dominant (+7 semitones)
+      const canStretto =
+        this.journeyMode === 'stretto' &&
+        refSlot &&
+        !active.some((s) => s.motif.id === ref.id && s.pitchOffset === 7);
+
+      if (canStretto) {
+        const instIdx = INSTRUMENTS.indexOf(refSlot.instrument);
+        const answerInst = INSTRUMENTS[(instIdx + 1) % INSTRUMENTS.length];
+        const secPerBeat = 60 / Math.max(40, this.currentBpm);
+        this.spawnSlot(ref, {
+          delaySec: Math.min(2.6, Math.max(0.8, 2 * secPerBeat)),
+          fadeInSec: 1.4,
+          pitchOffset: 7,
+          instrumentOverride: answerInst,
+        });
+      } else {
+        const next = this.pickNextMotif(ref, false, 'layer');
+        this.spawnSlot(next, { fadeInSec: 2.8 });
+      }
     } else if (active.length > this.targetDensity) {
       const excess = active.length - this.targetDensity;
       const unlocked = active.filter((s) => !s.locked);
