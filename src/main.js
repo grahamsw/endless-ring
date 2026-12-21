@@ -111,6 +111,7 @@ async function boot() {
   const varianceLabel = document.getElementById('variance-label');
   const journeySelect = document.getElementById('journey-select');
   const transitionSelect = document.getElementById('transition-select');
+  const mixSelect = document.getElementById('mix-select');
   const paletteSelect = document.getElementById('palette-select');
   const qualitySelect = document.getElementById('quality-select');
   const qualityBadge = document.getElementById('quality-badge');
@@ -359,17 +360,20 @@ async function boot() {
       activeSlotsEl.innerHTML = '';
       for (const slot of snapshot.slots) {
         const pill = document.createElement('div');
-        pill.className = `slot-pill${slot.fadingOut ? ' is-fading' : ''}${slot.locked ? ' is-locked' : ''}`;
+        const isLead = slot.depthRole === 'foreground' && !slot.fadingOut;
+        pill.className = `slot-pill${slot.fadingOut ? ' is-fading' : ''}${slot.locked ? ' is-locked' : ''}${isLead ? ' is-foreground' : ''}`;
         const cycleBadge = slot.locked
           ? '∞'
           : `${Math.min(slot.cycleCount + 1, slot.cyclesTotal || 1)}/${slot.cyclesTotal || 1}`;
         const instLabel = getInstrumentLabel(slot.instrument, snapshot.soundPalette);
+        const leadBadge = isLead ? '<span class="slot-lead-badge" title="Foreground spotlight">Lead</span>' : '';
         pill.innerHTML = `
           <i class="dot" style="background:${getFamilyColor(slot.family)}"></i>
           <div class="slot-info">
             <div class="slot-title-row">
               <span class="slot-ex">${formatMotifCode(slot)}</span>
               <span class="slot-name">${slot.name}</span>
+              ${leadBadge}
             </div>
             <div class="slot-meta-row">
               <button type="button" class="slot-inst-btn" title="Click to switch section">${instLabel}</button>
@@ -455,6 +459,7 @@ async function boot() {
     if (paletteSelect) paletteSelect.value = snap.soundPalette;
     if (modulationSelect) modulationSelect.value = snap.modulationMode;
     if (transitionSelect) transitionSelect.value = snap.transitionStyle;
+    if (mixSelect) mixSelect.value = snap.mixMode;
     if (pedalToggle) pedalToggle.checked = snap.pedalEnabled;
 
     selectedFamilies.clear();
@@ -548,6 +553,12 @@ async function boot() {
   if (transitionSelect) {
     transitionSelect.addEventListener('change', (e) => {
       engine.setTransitionStyle(e.target.value);
+    });
+  }
+
+  if (mixSelect) {
+    mixSelect.addEventListener('change', (e) => {
+      engine.setMixMode(e.target.value);
     });
   }
 

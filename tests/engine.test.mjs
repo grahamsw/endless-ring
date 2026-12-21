@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { RingEngine } from '../src/engine/ringEngine.js';
+import { RingEngine, computeOctaveSeparation } from '../src/engine/ringEngine.js';
 import { INSTRUMENTS, PALETTES, playOrchestralNote, playBridgeSwell } from '../src/engine/instruments.js';
 import {
   getFinalPitches,
@@ -539,6 +539,57 @@ test('Fugue Stretto journey answers active Bach subject at the 5th (+7 semitones
 
   engine.pause();
 });
+
+test('computeOctaveSeparation nudges overlapping midground voices by ±12 within [40..80]', () => {
+  const midMotif = { pitchRange: [58, 66] }; // median 62
+  // Foreground at median 60 -> within 5 semitones -> should drop an octave to 50
+  assert.equal(computeOctaveSeparation(midMotif, 0, [60]), -12);
+  // Foreground far away at median 44 -> no nudge needed
+  assert.equal(computeOctaveSeparation(midMotif, 0, [44]), 0);
+  // Low motif (median 44) overlapping foreground at 46 -> cannot go down (32 < 40), goes up +12 to 56
+  const lowMotif = { pitchRange: [40, 48] };
+  assert.equal(computeOctaveSeparation(lowMotif, 0, [46]), 12);
+});
+
+test('Murch Depth Mix enforces at most one foreground spotlight, recedes smoothly, and switches cleanly to Ensemble', async () => {
+  const mockCtx = createStrictMockAudioContext();
+  attachMockEnv(mockCtx);
+
+  const engine = new RingEngine(motives, {}, transitions);
+  engine.setMixMode('depth');
+  engine.setDensity(3);
+  await engine.start();
+
+  // Summon two motifs in succession -> only the most recent should hold foreground
+  await engine.summonMotif('ex-7');
+  await engine.summonMotif('pjb-d63');
+  const active = engine.slots.filter((s) => !s.fadingOut);
+  const fgSlots = active.filter((s) => s.depthRole === 'foreground');
+  assert.equal(fgSlots.length, 1, 'Depth Mix must allow at most 1 foreground spotlight at a time');
+  assert.equal(fgSlots[0].motif.id, 'pjb-d63');
+
+  // Midground voices should be warmer/recessed compared to foreground
+  const midSlot = active.find((s) => s.depthRole === 'midground');
+  assert.ok(midSlot, 'expected at least one midground voice alongside foreground');
+  assert.ok(midSlot.targetGain < fgSlots[0].targetGain, 'midground voice should duck below foreground');
+
+  // Advance playback enough for spotlight cycles to finish -> foreground recedes to midground
+  for (let i = 0; i < 200; i++) {
+    mockCtx.advance(0.1);
+    engine.tick();
+    const curFg = engine.slots.filter((s) => !s.fadingOut && s.depthRole === 'foreground');
+    assert.ok(curFg.length <= 1, 'never more than 1 simultaneous foreground spotlight');
+  }
+
+  // Switching to Ensemble sets all active voices to 'equal'
+  engine.setMixMode('ensemble');
+  for (const s of engine.slots.filter((sl) => !sl.fadingOut)) {
+    assert.equal(s.depthRole, 'equal');
+  }
+
+  engine.pause();
+});
+
 
 
 

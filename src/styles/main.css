@@ -517,6 +517,24 @@ button {
   border-color: var(--hairline-gold);
 }
 
+.slot-pill.is-foreground {
+  border-color: rgba(226, 190, 112, 0.55);
+  box-shadow: 0 0 14px rgba(201, 162, 82, 0.14);
+}
+
+.slot-lead-badge {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.06rem 0.34rem;
+  border-radius: 3px;
+  background: rgba(201, 162, 82, 0.2);
+  color: var(--gold-bright);
+  border: 1px solid rgba(201, 162, 82, 0.4);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
 .slot-info {
   display: flex;
   flex-direction: column;
