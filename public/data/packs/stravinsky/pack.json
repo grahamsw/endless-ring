@@ -1,10 +1,10 @@
 {
   "id": "stravinsky",
   "title": "Endless Stravinsky",
-  "tagline": "Rite, Firebird, Petrushka, and Symphony of Psalms—in perpetual motion",
+  "tagline": "Symphony of Psalms, Rite, Firebird, Petrushka & Apollo—in perpetual motion",
   "composer": "Igor Stravinsky",
-  "benchmarkHours": 3.5,
-  "benchmarkLabel": "of the ballets & Psalms",
+  "benchmarkHours": 5,
+  "benchmarkLabel": "of Stravinsky's ballets & Psalms",
   "pedalLabel": "Bass Drone",
   "initialPitch": 4,
   "motivesUrl": "./data/packs/stravinsky/motives.json",
@@ -17,6 +17,11 @@
     "journeyMode": "markov"
   },
   "families": [
+    {
+      "id": "psalms",
+      "label": "Symphony of Psalms",
+      "color": "#5b8c8e"
+    },
     {
       "id": "rite",
       "label": "Rite of Spring",
@@ -38,9 +43,9 @@
       "color": "#789c68"
     },
     {
-      "id": "psalms",
-      "label": "Symphony of Psalms",
-      "color": "#5b8c8e"
+      "id": "neoclassical",
+      "label": "Noces, Pulcinella & Apollo",
+      "color": "#9b7cb8"
     }
   ],
   "journeys": [
@@ -49,16 +54,20 @@
       "label": "Full Stravinsky Markov"
     },
     {
+      "id": "psalms",
+      "label": "Symphony of Psalms (14)"
+    },
+    {
+      "id": "rite",
+      "label": "The Rite of Spring"
+    },
+    {
       "id": "ballets",
       "label": "Russian Ballets"
     },
     {
-      "id": "psalms",
-      "label": "Symphony of Psalms"
-    },
-    {
       "id": "neoclassical",
-      "label": "Psalms & Soldier's Tale"
+      "label": "Psalms & Neoclassical"
     },
     {
       "id": "free",
@@ -68,24 +77,31 @@
   "openers": {
     "default": [
       "strav-psalms-chord",
+      "strav-psalms-laudate",
       "strav-rite-bassoon",
-      "strav-firebird-berceuse",
+      "strav-firebird-berceuse"
+    ],
+    "psalms": [
+      "strav-psalms-chord",
+      "strav-psalms-fugue",
+      "strav-psalms-alleluia",
       "strav-psalms-laudate"
+    ],
+    "rite": [
+      "strav-rite-bassoon",
+      "strav-rite-night",
+      "strav-rite-rounds"
     ],
     "ballets": [
       "strav-rite-bassoon",
       "strav-firebird-intro",
       "strav-petrushka-fair"
     ],
-    "psalms": [
-      "strav-psalms-chord",
-      "strav-psalms-alleluia",
-      "strav-psalms-laudate"
-    ],
     "neoclassical": [
       "strav-psalms-chord",
-      "strav-soldat-march",
-      "strav-psalms-fugue"
+      "strav-apollo-birth",
+      "strav-pulcinella-overture",
+      "strav-soldat-march"
     ]
   }
 }
