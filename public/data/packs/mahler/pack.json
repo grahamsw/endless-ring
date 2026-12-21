@@ -3,7 +3,7 @@
   "title": "Endless Mahler",
   "tagline": "If you love Mahler’s symphonies but just wish they were longer",
   "composer": "Gustav Mahler",
-  "benchmarkHours": 12,
+  "benchmarkHours": 14,
   "benchmarkLabel": "of a Mahler cycle",
   "pedalLabel": "Naturlaut Pedal",
   "initialPitch": 2,
@@ -39,7 +39,7 @@
     },
     {
       "id": "farewell",
-      "label": "Abschied & Silence",
+      "label": "Abschied & Lieder",
       "color": "#789c68"
     }
   ],
@@ -53,8 +53,16 @@
       "label": "Wunderhorn (Sym. 1–4)"
     },
     {
+      "id": "middle",
+      "label": "Middle Instrumental (Sym. 5–7)"
+    },
+    {
       "id": "late",
-      "label": "Late Symphonies (5–9 & Lied)"
+      "label": "Late & Farewell (Sym. 8–10 & Lied)"
+    },
+    {
+      "id": "adagios",
+      "label": "Adagios & Orchestral Lieder"
     },
     {
       "id": "free",
@@ -66,17 +74,30 @@
       "mahler-1-naturlaut",
       "mahler-2-urlicht",
       "mahler-5-adagietto",
-      "mahler-9-heartbeat"
+      "mahler-9-heartbeat",
+      "mahler-ruckert-welt"
     ],
     "early": [
       "mahler-1-naturlaut",
       "mahler-2-urlicht",
+      "mahler-3-posthorn",
       "mahler-4-bells"
     ],
-    "late": [
+    "middle": [
       "mahler-5-adagietto",
+      "mahler-6-cowbells",
+      "mahler-7-nachtmusik1"
+    ],
+    "late": [
       "mahler-lied-abschied",
-      "mahler-9-heartbeat"
+      "mahler-9-heartbeat",
+      "mahler-10-viola"
+    ],
+    "adagios": [
+      "mahler-5-adagietto",
+      "mahler-ruckert-welt",
+      "mahler-3-love",
+      "mahler-9-adagio"
     ]
   }
 }
