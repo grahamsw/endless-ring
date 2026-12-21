@@ -32,6 +32,35 @@ const PAN_POSITIONS = [-0.42, 0.42, -0.18, 0.22];
 const SCHEDULER_INTERVAL_MS = 40;
 const LOOKAHEAD_SEC = 0.16;
 
+/**
+ * Nudges a midground motif by ±12 semitones when its transposed median pitch
+ * sits within 5 semitones of an active foreground voice, keeping orchestral
+ * registers clear while staying inside a comfortable MIDI range [40..80].
+ */
+export function computeOctaveSeparation(motif, baseShift, otherMedians = []) {
+  if (!otherMedians || otherMedians.length === 0 || !motif?.pitchRange) {
+    return baseShift;
+  }
+  const [minP, maxP] = motif.pitchRange;
+  const median = (minP + maxP) / 2 + baseShift;
+  const minDist = (val) => Math.min(...otherMedians.map((m) => Math.abs(val - m)));
+  const curDist = minDist(median);
+  if (curDist > 5) return baseShift;
+
+  const downMedian = median - 12;
+  const upMedian = median + 12;
+  const downOk = downMedian >= 40;
+  const upOk = upMedian <= 80;
+
+  if (downOk && minDist(downMedian) > curDist + 2) {
+    return baseShift - 12;
+  }
+  if (upOk && minDist(upMedian) > curDist + 2) {
+    return baseShift + 12;
+  }
+  return baseShift;
+}
+
 export class RingEngine {
   constructor(motives, callbacks = {}, transitions = null) {
     this.motives = motives;
@@ -57,6 +86,7 @@ export class RingEngine {
     // Generative parameters (user-controllable)
     this.journeyMode = transitions ? 'markov' : 'free'; // 'markov' | 'rheingold' | 'walkure' | 'siegfried' | 'gotterdammerung' | 'free'
     this.transitionStyle = 'dovetail'; // 'dovetail' (pivot + phrase breath + bridge) | 'crossfade'
+    this.mixMode = 'depth';            // 'depth' (Murch 3-layer sparse spotlight) | 'ensemble' (equal voices)
     this.soundPalette = 'bayreuth';    // 'bayreuth' | 'moog' | 'organ'
     this.qualityMode = 'auto';         // 'auto' | 'full' | 'eco'
     this.effectiveQuality = 'full';
@@ -70,7 +100,7 @@ export class RingEngine {
     this.tempoMultiplier = 1.0;  // 0.55..1.45
     this.dwellSeconds = 24;      // 6..90s average stay before switching
     this.dwellVariance = 0.72;   // 0..1 heavy-tailed variation (some motifs linger 3x-4.5x)
-    this.modulationMode = 'wagnerian'; // 'wagnerian' | 'fifths' | 'locked'
+    this.modulationMode = 'wagnerian'; // 'wagnerian' | 'fifths' | 'locked' | 'native'
     this.pedalEnabled = true;
     this.masterVolume = 0.78;
 
@@ -82,6 +112,7 @@ export class RingEngine {
     this.driftPhaseTempo = Math.random() * Math.PI * 2;
     this.driftPhaseDyn = Math.random() * Math.PI * 2;
     this.nextModulationAt = 0;
+    this.lastSpotlightEndedAt = -999;
     this.nextSlotId = 1;
 
     // Active motif slots & recent history
@@ -306,6 +337,8 @@ export class RingEngine {
     if (typeof defaults.pedalEnabled === 'boolean') this.pedalEnabled = defaults.pedalEnabled;
     if (defaults.modulationMode) this.modulationMode = defaults.modulationMode;
     if (defaults.transitionStyle) this.transitionStyle = defaults.transitionStyle;
+    if (defaults.mixMode) this.mixMode = defaults.mixMode === 'ensemble' ? 'ensemble' : 'depth';
+    this.lastSpotlightEndedAt = -999;
     if (defaults.journeyMode) {
       this.journeyMode = defaults.journeyMode;
     } else {
@@ -391,7 +424,7 @@ export class RingEngine {
       sourceMotifId = active[active.length - 1].motif.id;
     }
 
-    this.spawnSlot(motif, { fadeInSec: 1.6 });
+    this.spawnSlot(motif, { fadeInSec: 1.6, forceForeground: true });
     if (sourceMotifId) {
       this.onTransition({ fromId: sourceMotifId, toId: motif.id });
     }
@@ -403,6 +436,7 @@ export class RingEngine {
     if (!slot) return;
     slot.locked = false;
     this.fadeOutSlot(slot, 1.4);
+    this.updateMixDepths(1.2);
     this.emitState();
   }
 
@@ -424,6 +458,69 @@ export class RingEngine {
   setTransitionStyle(style) {
     this.transitionStyle = style === 'crossfade' ? 'crossfade' : 'dovetail';
     this.emitState();
+  }
+
+  setMixMode(mode) {
+    this.mixMode = mode === 'ensemble' ? 'ensemble' : 'depth';
+    const active = this.slots.filter((s) => !s.fadingOut);
+    if (this.mixMode === 'ensemble') {
+      for (const s of active) {
+        s.depthRole = 'equal';
+        s.spotlightCyclesLeft = 0;
+      }
+    } else {
+      let hasFg = false;
+      for (const s of active) {
+        if (s.depthRole === 'foreground' && !hasFg) {
+          hasFg = true;
+        } else {
+          s.depthRole = 'midground';
+          s.spotlightCyclesLeft = 0;
+        }
+      }
+    }
+    this.updateMixDepths(1.4);
+    this.emitState();
+  }
+
+  /**
+   * Smoothly updates every active slot's dry/wet depth sends, stereo width,
+   * and level according to its Murch depth role (foreground / midground / equal).
+   */
+  updateMixDepths(rampSec = 1.6) {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const tc = Math.max(0.15, rampSec / 3);
+    const active = this.slots.filter((s) => !s.fadingOut);
+    const hasForeground = this.mixMode === 'depth' && active.some((s) => s.depthRole === 'foreground');
+    const baseTarget = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
+
+    for (const s of active) {
+      let dry = 0.85;
+      let wet = 0.85;
+      let gainMult = 1.0;
+      let pan = s.basePan ?? 0;
+
+      if (this.mixMode === 'depth') {
+        if (s.depthRole === 'foreground') {
+          dry = 1.0;
+          wet = 0.52;
+          gainMult = 1.18;
+          pan = (s.basePan ?? 0) * 0.22; // centered spotlight
+        } else {
+          dry = 0.56;
+          wet = 1.08;
+          gainMult = hasForeground ? 0.72 : 0.90;
+          pan = Math.max(-0.68, Math.min(0.68, (s.basePan ?? 0) * 1.35)); // wider midground
+        }
+      }
+
+      s.targetGain = baseTarget * gainMult;
+      if (s.drySend) s.drySend.gain.setTargetAtTime(dry, now, tc);
+      if (s.wetSend) s.wetSend.gain.setTargetAtTime(wet, now, tc);
+      if (s.panner) s.panner.pan.setTargetAtTime(pan, now, tc);
+      if (s.gainNode) s.gainNode.gain.setTargetAtTime(s.targetGain, now, tc);
+    }
   }
 
   setSoundPalette(palette) {
@@ -803,21 +900,68 @@ export class RingEngine {
     return weighted[weighted.length - 1].motif;
   }
 
-  spawnSlot(motif, { delaySec = 0.08, fadeInSec = 2.4, pitchOffset = 0, instrumentOverride = null } = {}) {
+  spawnSlot(
+    motif,
+    { delaySec = 0.08, fadeInSec = 2.4, pitchOffset = 0, instrumentOverride = null, forceForeground = false } = {}
+  ) {
     const now = this.ctx.currentTime;
     const slotIndex = this.slots.length % PAN_POSITIONS.length;
+    const basePan = PAN_POSITIONS[slotIndex] + (Math.random() * 0.14 - 0.07);
+
+    // Choose dynamic Murch depth role (foreground spotlight is sparse; default is lush midground)
+    const activeSlots = this.slots.filter((s) => !s.fadingOut);
+    let depthRole = 'equal';
+    let spotlightCyclesLeft = 0;
+
+    if (this.mixMode === 'depth') {
+      const existingFg = activeSlots.find((s) => s.depthRole === 'foreground');
+      if (forceForeground) {
+        if (existingFg) {
+          existingFg.depthRole = 'midground';
+          existingFg.spotlightCyclesLeft = 0;
+        }
+        depthRole = 'foreground';
+        spotlightCyclesLeft = motif.totalBeats <= 6 ? 2 : 1;
+      } else if (!existingFg && now - this.lastSpotlightEndedAt >= 10 && Math.random() < 0.45) {
+        depthRole = 'foreground';
+        spotlightCyclesLeft = motif.totalBeats <= 6 ? 2 : 1;
+      } else {
+        depthRole = 'midground';
+      }
+    }
 
     const gainNode = this.ctx.createGain();
     gainNode.gain.setValueAtTime(0.0001, now);
 
     const panner = this.ctx.createStereoPanner();
-    panner.pan.setValueAtTime(PAN_POSITIONS[slotIndex] + (Math.random() * 0.14 - 0.07), now);
+    const initialPan =
+      depthRole === 'foreground'
+        ? basePan * 0.22
+        : depthRole === 'midground'
+          ? Math.max(-0.68, Math.min(0.68, basePan * 1.35))
+          : basePan;
+    panner.pan.setValueAtTime(initialPan, now);
+
+    const drySend = this.ctx.createGain();
+    const wetSend = this.ctx.createGain();
+    drySend.gain.setValueAtTime(depthRole === 'foreground' ? 1.0 : depthRole === 'midground' ? 0.56 : 0.85, now);
+    wetSend.gain.setValueAtTime(depthRole === 'foreground' ? 0.52 : depthRole === 'midground' ? 1.08 : 0.85, now);
 
     gainNode.connect(panner);
-    panner.connect(this.dryBus);
-    panner.connect(this.wetBus);
+    panner.connect(drySend);
+    panner.connect(wetSend);
+    drySend.connect(this.dryBus);
+    wetSend.connect(this.wetBus);
 
-    const targetGain = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
+    const hasForeground = this.mixMode === 'depth' && (depthRole === 'foreground' || activeSlots.some((s) => s.depthRole === 'foreground'));
+    const baseTarget = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
+    const gainMult =
+      depthRole === 'foreground'
+        ? 1.18
+        : depthRole === 'midground'
+          ? (hasForeground ? 0.72 : 0.90)
+          : 1.0;
+    const targetGain = baseTarget * gainMult;
     gainNode.gain.setValueAtTime(0.0001, now + delaySec);
     gainNode.gain.linearRampToValueAtTime(targetGain, now + delaySec + fadeInSec);
 
@@ -825,7 +969,18 @@ export class RingEngine {
     const cycles = this.sampleSlotCycles(motif);
 
     const effectivePitch = (this.targetPitch + pitchOffset + 120) % 12;
-    const baseShift = this.computeTransposition(motif, effectivePitch);
+    let baseShift = this.computeTransposition(motif, effectivePitch);
+
+    // Gentle octave separation: keep midground voices clear of an active foreground voice's register
+    if (this.mixMode === 'depth' && depthRole === 'midground' && this.modulationMode !== 'native') {
+      const fgMedians = activeSlots
+        .filter((s) => s.depthRole === 'foreground' && s.motif?.pitchRange)
+        .map((s) => (s.motif.pitchRange[0] + s.motif.pitchRange[1]) / 2 + s.semitoneShift);
+      if (fgMedians.length > 0) {
+        baseShift = computeOctaveSeparation(motif, baseShift, fgMedians);
+      }
+    }
+
     const semitoneShift = this.modulationMode === 'native' ? pitchOffset : baseShift;
     const keyLabel =
       pitchOffset === 7
@@ -839,8 +994,13 @@ export class RingEngine {
       pitchOffset,
       semitoneShift,
       keyLabel,
+      depthRole,
+      spotlightCyclesLeft,
+      basePan,
       gainNode,
       panner,
+      drySend,
+      wetSend,
       targetGain,
       locked: false,
       fadingOut: false,
@@ -857,6 +1017,11 @@ export class RingEngine {
 
     this.slots.push(slot);
 
+    // Rebalance other active voices' depth/ducking if a foreground spotlight just entered
+    if (depthRole === 'foreground') {
+      this.updateMixDepths(1.6);
+    }
+
     // Track recency
     this.recentMotifIds = [motif.id, ...this.recentMotifIds.filter((id) => id !== motif.id)].slice(0, 24);
     return slot;
@@ -864,12 +1029,19 @@ export class RingEngine {
 
   fadeOutSlot(slot, fadeSec = 2.6) {
     if (slot.fadingOut) return;
+    const wasForeground = slot.depthRole === 'foreground';
     slot.fadingOut = true;
+    slot.depthRole = this.mixMode === 'depth' ? 'midground' : 'equal';
+    slot.spotlightCyclesLeft = 0;
     const now = this.ctx.currentTime;
     slot.gainNode.gain.cancelScheduledValues(now);
     slot.gainNode.gain.setValueAtTime(Math.max(0.001, slot.gainNode.gain.value), now);
     slot.gainNode.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
     slot.fadeOutEndTime = now + fadeSec + 0.15;
+    if (wasForeground) {
+      this.lastSpotlightEndedAt = now;
+      this.updateMixDepths(1.6);
+    }
   }
 
   reconcileDensity() {
@@ -904,15 +1076,7 @@ export class RingEngine {
         this.fadeOutSlot(unlocked[i], 2.2);
       }
     }
-    // Rebalance active slot target gains
-    const now = this.ctx.currentTime;
-    const newTarget = 0.85 / Math.sqrt(Math.max(1, this.targetDensity));
-    for (const s of this.slots) {
-      if (!s.fadingOut) {
-        s.targetGain = newTarget;
-        s.gainNode.gain.setTargetAtTime(newTarget, now, 0.8);
-      }
-    }
+    this.updateMixDepths(1.6);
   }
 
   getDynamicMark() {
@@ -964,6 +1128,8 @@ export class RingEngine {
         try {
           slot.gainNode.disconnect();
           slot.panner.disconnect();
+          if (slot.drySend) slot.drySend.disconnect();
+          if (slot.wetSend) slot.wetSend.disconnect();
         } catch (_) {}
         return false;
       }
@@ -993,6 +1159,10 @@ export class RingEngine {
         const windowStart = slot.lastScheduledBeat;
         const windowEnd = slot.currentBeat + stepBeats;
 
+        const depthBrightOffset =
+          slot.depthRole === 'foreground' ? 0.16 : slot.depthRole === 'midground' ? -0.18 : 0;
+        const noteBrightness = Math.max(0.15, Math.min(0.95, 0.35 + this.drama * 0.55 + depthBrightOffset));
+
         for (const part of slot.motif.parts) {
           for (const ev of part.events) {
             if (ev.beat > windowStart && ev.beat <= windowEnd) {
@@ -1009,7 +1179,7 @@ export class RingEngine {
                 startTime: eventTime,
                 duration: eventDur,
                 velocity: this.dynamicLevel,
-                brightness: 0.35 + this.drama * 0.55,
+                brightness: noteBrightness,
               });
 
               this.onNoteEvent({
@@ -1034,6 +1204,16 @@ export class RingEngine {
           slot.lastScheduledBeat = -0.0001;
           slot.cycleCount += 1;
           stateDirty = true;
+
+          // Sparse Murch spotlight: step back smoothly into midground after spotlight cycles finish
+          if (this.mixMode === 'depth' && slot.depthRole === 'foreground' && !slot.fadingOut) {
+            slot.spotlightCyclesLeft -= 1;
+            if (slot.spotlightCyclesLeft <= 0) {
+              slot.depthRole = 'midground';
+              this.lastSpotlightEndedAt = now;
+              this.updateMixDepths(2.0);
+            }
+          }
 
           if (!slot.locked && !slot.fadingOut) {
             slot.cyclesRemaining -= 1;
@@ -1063,6 +1243,7 @@ export class RingEngine {
       dynamicLevel: this.dynamicLevel,
       journeyMode: this.journeyMode,
       transitionStyle: this.transitionStyle,
+      mixMode: this.mixMode,
       soundPalette: this.soundPalette,
       qualityMode: this.qualityMode,
       effectiveQuality: this.effectiveQuality,
@@ -1084,6 +1265,7 @@ export class RingEngine {
         family: s.motif.family,
         instrument: s.instrument,
         keyLabel: s.keyLabel,
+        depthRole: s.depthRole || 'equal',
         locked: s.locked,
         fadingOut: s.fadingOut,
         progress: s.progress,
