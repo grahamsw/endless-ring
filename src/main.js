@@ -2,6 +2,10 @@ import { RingEngine } from './engine/ringEngine.js';
 import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
 import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
+import { createVersionChecker, forceHardReload } from './ui/versionChecker.js';
+
+/* global __APP_VERSION__ */
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev';
 
 const DEFAULT_PACK_META = {
   id: 'ring',
@@ -32,7 +36,11 @@ const DEFAULT_PACK_META = {
 };
 
 async function fetchJson(url) {
-  const res = await fetch(url);
+  const sep = url.includes('?') ? '&' : '?';
+  const versionedUrl = APP_VERSION && APP_VERSION !== 'dev'
+    ? `${url}${sep}v=${encodeURIComponent(APP_VERSION)}`
+    : url;
+  const res = await fetch(versionedUrl);
   if (!res.ok) {
     throw new Error(`Failed to load ${url} (${res.status})`);
   }
@@ -736,6 +744,34 @@ async function boot() {
       setAboutOpen(false);
     }
   });
+
+  // Background version check for long-lived tabs
+  const updateBanner = document.getElementById('update-banner');
+  const updateReloadBtn = document.getElementById('update-reload-btn');
+  const updateDismissBtn = document.getElementById('update-dismiss-btn');
+
+  if (updateReloadBtn) {
+    updateReloadBtn.addEventListener('click', () => {
+      updateReloadBtn.disabled = true;
+      updateReloadBtn.textContent = 'Updating…';
+      forceHardReload();
+    });
+  }
+  if (updateDismissBtn && updateBanner) {
+    updateDismissBtn.addEventListener('click', () => {
+      updateBanner.hidden = true;
+    });
+  }
+
+  const versionChecker = createVersionChecker({
+    currentVersion: APP_VERSION,
+    onUpdateAvailable() {
+      if (updateBanner) {
+        updateBanner.hidden = false;
+      }
+    },
+  });
+  versionChecker.start();
 
   // Initial render
   renderState(engine.getSnapshot());
