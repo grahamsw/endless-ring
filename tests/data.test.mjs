@@ -188,8 +188,22 @@ test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transiti
     }
 
     if (entry.id === 'stravinsky') {
+      assert.ok(packMotives.length >= 55, `Stravinsky pack should have >= 55 motifs, got ${packMotives.length}`);
+      const psalmsMotifs = packMotives.filter((m) => m.family === 'psalms');
+      assert.ok(psalmsMotifs.length >= 14, `expected >= 14 Symphony of Psalms motifs, got ${psalmsMotifs.length}`);
       assert.ok(seen.has('strav-psalms-chord'), 'Stravinsky pack should include Symphony of Psalms opening chord');
+      assert.ok(seen.has('strav-psalms-expectans'), 'Stravinsky pack should include Expectans Expectavi choral fugue');
       assert.ok(seen.has('strav-psalms-laudate'), 'Stravinsky pack should include Symphony of Psalms Laudate Dominum');
+      const byId = new Map(packMotives.map((m) => [m.id, m]));
+      for (const [a, peers] of Object.entries(packTrans.cooccurrence || {})) {
+        for (const b of Object.keys(peers)) {
+          assert.equal(
+            byId.get(a).meterGroup,
+            byId.get(b).meterGroup,
+            `Stravinsky co-occurrence should match meterGroup: ${a} vs ${b}`
+          );
+        }
+      }
     }
   }
 });
