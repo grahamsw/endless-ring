@@ -13,6 +13,13 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <!-- New Version Available Banner -->
+    <div id="update-banner" class="update-banner" role="status" aria-live="polite" hidden>
+      <span>There is a new version of this site available.</span>
+      <button id="update-reload-btn" class="update-reload-btn" type="button">Click here to update</button>
+      <button id="update-dismiss-btn" class="update-dismiss-btn" type="button" aria-label="Dismiss update notice">✕</button>
+    </div>
+
     <!-- Header -->
     <header class="site-header">
       <div class="brand">

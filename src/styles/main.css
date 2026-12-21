@@ -1104,6 +1104,57 @@ input[type='range']::-webkit-slider-thumb:hover {
   color: var(--ink-primary);
 }
 
+/* ---------------- Update Available Banner ---------------- */
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(90deg, rgba(201, 162, 82, 0.16), rgba(226, 190, 112, 0.24), rgba(201, 162, 82, 0.16));
+  border-bottom: 1px solid var(--hairline-gold);
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  z-index: 40;
+}
+
+.update-banner[hidden] {
+  display: none;
+}
+
+.update-reload-btn {
+  padding: 0.28rem 0.7rem;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  background: rgba(201, 162, 82, 0.22);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.update-reload-btn:hover {
+  background: var(--gold);
+  color: #14110e;
+}
+
+.update-dismiss-btn {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.update-dismiss-btn:hover {
+  color: var(--ink-primary);
+}
+
 /* ---------------- Responsive ---------------- */
 
 @media (max-width: 900px) {
