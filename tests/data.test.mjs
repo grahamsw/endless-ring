@@ -187,6 +187,22 @@ test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transiti
       }
     }
 
+    if (entry.id === 'mahler') {
+      assert.ok(packMotives.length >= 55, `Mahler pack should have >= 55 motifs, got ${packMotives.length}`);
+      assert.ok(seen.has('mahler-10-viola'), 'Mahler pack should include Symphony No. 10 Viola Soliloquy');
+      assert.ok(seen.has('mahler-ruckert-welt'), 'Mahler pack should include Ich bin der Welt abhanden gekommen');
+      const byId = new Map(packMotives.map((m) => [m.id, m]));
+      for (const [a, peers] of Object.entries(packTrans.cooccurrence || {})) {
+        for (const b of Object.keys(peers)) {
+          assert.equal(
+            byId.get(a).meterGroup,
+            byId.get(b).meterGroup,
+            `Mahler co-occurrence should match meterGroup: ${a} vs ${b}`
+          );
+        }
+      }
+    }
+
     if (entry.id === 'stravinsky') {
       assert.ok(packMotives.length >= 55, `Stravinsky pack should have >= 55 motifs, got ${packMotives.length}`);
       const psalmsMotifs = packMotives.filter((m) => m.family === 'psalms');

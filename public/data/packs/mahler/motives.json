@@ -1,7 +1,7 @@
 [
   {
     "id": "mahler-1-naturlaut",
-    "exNumber": "Sym. 1",
+    "exNumber": "Sym. 1.I",
     "name": "Naturlaut (Falling Fourths)",
     "opera": "Symphony No. 1",
     "family": "nature",
@@ -20,7 +20,7 @@
       45,
       81
     ],
-    "description": "The primeval descending fourths emerging out of a 7-octave sustained A pedal.",
+    "description": "Primeval descending fourths emerging out of a 7-octave sustained A pedal.",
     "parts": [
       {
         "events": [
@@ -73,11 +73,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.75
   },
   {
     "id": "mahler-1-fanfare",
-    "exNumber": "Sym. 1",
+    "exNumber": "Sym. 1.I",
     "name": "Distant Clarinet & Brass Call",
     "opera": "Symphony No. 1",
     "family": "nature",
@@ -165,11 +167,168 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "mahler-1-landler",
+    "exNumber": "Sym. 1.II",
+    "name": "Titan Ländler (Kräftig bewegt)",
+    "opera": "Symphony No. 1",
+    "family": "nature",
+    "mood": 0.46,
+    "defaultInstrument": "strings",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 112,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      38,
+      76
+    ],
+    "description": "Stomping Austrian country dance driven by a booming open-fifth bass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              76
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.42
   },
   {
     "id": "mahler-1-funeral",
-    "exNumber": "Sym. 1",
+    "exNumber": "Sym. 1.III",
     "name": "Hunter's Funeral March",
     "opera": "Symphony No. 1",
     "family": "fate",
@@ -318,11 +477,249 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.42
+  },
+  {
+    "id": "mahler-1-klezmer",
+    "exNumber": "Sym. 1.III",
+    "name": "Bohemian Street Band",
+    "opera": "Symphony No. 1",
+    "family": "nature",
+    "mood": 0.58,
+    "defaultInstrument": "woodwinds",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 94,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "Wry, nasal oboe-and-clarinet klezmer band interrupting the funeral march.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 3.5
+  },
+  {
+    "id": "mahler-1-triumph",
+    "exNumber": "Sym. 1.IV",
+    "name": "Titan Finale: Standing Horns",
+    "opera": "Symphony No. 1",
+    "family": "heroic",
+    "mood": 0.8,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 104,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      38,
+      76
+    ],
+    "description": "Blazing D-major horn chorale triumphing over the opening storm.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62,
+              69,
+              74
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64,
+              69,
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66,
+              69,
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67,
+              71,
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66,
+              69,
+              74
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              38
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              38
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
   },
   {
     "id": "mahler-2-totenfeier",
-    "exNumber": "Sym. 2",
+    "exNumber": "Sym. 2.I",
     "name": "Totenfeier (Funeral Rites)",
     "opera": "Symphony No. 2",
     "family": "fate",
@@ -453,15 +850,285 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.75
+  },
+  {
+    "id": "mahler-2-landler",
+    "exNumber": "Sym. 2.II",
+    "name": "Andante Moderato (Sunlit Memory)",
+    "opera": "Symphony No. 2",
+    "family": "nature",
+    "mood": 0.28,
+    "defaultInstrument": "strings",
+    "key": "Ab major",
+    "transpose": 8,
+    "bpm": 82,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      39,
+      75
+    ],
+    "description": "Graceful, nostalgic Ländler recalling a sunlit hour from the hero's life.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              63
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              44
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              39
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              44
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.17
+  },
+  {
+    "id": "mahler-2-fish",
+    "exNumber": "Sym. 2.III",
+    "name": "St. Anthony's Sermon to the Fishes",
+    "opera": "Symphony No. 2",
+    "family": "fate",
+    "mood": 0.64,
+    "defaultInstrument": "woodwinds",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 108,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      75
+    ],
+    "description": "Swirling, ironic perpetuum mobile of winds and strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              43
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              43
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 2.33
   },
   {
     "id": "mahler-2-urlicht",
-    "exNumber": "Sym. 2",
+    "exNumber": "Sym. 2.IV",
     "name": "Urlicht (Primeval Light)",
     "opera": "Symphony No. 2",
     "family": "transcendence",
-    "mood": 0.26,
+    "mood": 0.24,
     "defaultInstrument": "brass",
     "key": "Db major",
     "transpose": 1,
@@ -537,11 +1204,107 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "mahler-2-judgment",
+    "exNumber": "Sym. 2.V",
+    "name": "The Great Summons (Offstage Horns)",
+    "opera": "Symphony No. 2",
+    "family": "heroic",
+    "mood": 0.74,
+    "defaultInstrument": "brass",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 68,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      39,
+      79
+    ],
+    "description": "Distant apocalyptic horn call echoing across empty space before the Resurrection.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              39,
+              46
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46,
+              53
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
   },
   {
     "id": "mahler-2-resurrection",
-    "exNumber": "Sym. 2",
+    "exNumber": "Sym. 2.V",
     "name": "Resurrection Chorale",
     "opera": "Symphony No. 2",
     "family": "transcendence",
@@ -621,11 +1384,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.5
   },
   {
     "id": "mahler-3-horns",
-    "exNumber": "Sym. 3",
+    "exNumber": "Sym. 3.I",
     "name": "Eight Horns of Pan",
     "opera": "Symphony No. 3",
     "family": "heroic",
@@ -732,11 +1497,294 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.38
+  },
+  {
+    "id": "mahler-3-summer",
+    "exNumber": "Sym. 3.I",
+    "name": "Summer Marches In",
+    "opera": "Symphony No. 3",
+    "family": "heroic",
+    "mood": 0.62,
+    "defaultInstrument": "brass",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 108,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      41,
+      81
+    ],
+    "description": "Striding, exuberant parade march bursting out of winter's slumber.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              81
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              41
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 2.12
+  },
+  {
+    "id": "mahler-3-posthorn",
+    "exNumber": "Sym. 3.III",
+    "name": "Distant Posthorn Solo",
+    "opera": "Symphony No. 3",
+    "family": "nature",
+    "mood": 0.22,
+    "defaultInstrument": "brass",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 64,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      53,
+      74
+    ],
+    "description": "Wistful offstage posthorn floating serenely over shimmering muted strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53,
+              57,
+              60
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              53,
+              58,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              53,
+              57,
+              60
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.5
   },
   {
     "id": "mahler-3-mensch",
-    "exNumber": "Sym. 3",
+    "exNumber": "Sym. 3.IV",
     "name": "O Mensch! Midnight Bell",
     "opera": "Symphony No. 3",
     "family": "farewell",
@@ -808,11 +1856,90 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.75
+  },
+  {
+    "id": "mahler-3-love",
+    "exNumber": "Sym. 3.VI",
+    "name": "What Love Tells Me (Finale Adagio)",
+    "opera": "Symphony No. 3",
+    "family": "transcendence",
+    "mood": 0.16,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 48,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      50,
+      71
+    ],
+    "description": "Deep, hymn-like string choir unfolding in oceanic serenity.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              57,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              54,
+              57,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55,
+              62,
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              54,
+              62,
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.62
   },
   {
     "id": "mahler-4-bells",
-    "exNumber": "Sym. 4",
+    "exNumber": "Sym. 4.I",
     "name": "Sleigh Bells & Flutes",
     "opera": "Symphony No. 4",
     "family": "nature",
@@ -950,11 +2077,531 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.88
+  },
+  {
+    "id": "mahler-4-pastoral",
+    "exNumber": "Sym. 4.I",
+    "name": "Bedächtig (Pastoral First Theme)",
+    "opera": "Symphony No. 4",
+    "family": "nature",
+    "mood": 0.24,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 94,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "Sunny, Haydn-inflected violin melody skipping down from the opening bells.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.75
+  },
+  {
+    "id": "mahler-4-hein",
+    "exNumber": "Sym. 4.II",
+    "name": "Freund Hein (Scordatura Fiddle)",
+    "opera": "Symphony No. 4",
+    "family": "fate",
+    "mood": 0.66,
+    "defaultInstrument": "strings",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 92,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      43,
+      75
+    ],
+    "description": "Macabre, high-tuned solo violin dance of Death as a friendly fiddler.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              43
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 2.4
+  },
+  {
+    "id": "mahler-4-ruhevoll",
+    "exNumber": "Sym. 4.III",
+    "name": "Ruhevoll (Gates of Heaven)",
+    "opera": "Symphony No. 4",
+    "family": "transcendence",
+    "mood": 0.14,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 52,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 16.0,
+    "pitchRange": [
+      38,
+      71
+    ],
+    "description": "Calm, timeless double-variation melody over slow pizzicato bass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 14.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              47
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              38
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.06
+  },
+  {
+    "id": "mahler-4-heaven",
+    "exNumber": "Sym. 4.IV",
+    "name": "Das himmlische Leben",
+    "opera": "Symphony No. 4",
+    "family": "transcendence",
+    "mood": 0.2,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 76,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      80
+    ],
+    "description": "Child's-eye vision of paradise closing in tranquil E-major harp and strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              80
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
   },
   {
     "id": "mahler-5-fanfare",
-    "exNumber": "Sym. 5",
+    "exNumber": "Sym. 5.I",
     "name": "Trauermarsch Trumpet Call",
     "opera": "Symphony No. 5",
     "family": "heroic",
@@ -1063,11 +2710,376 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.38
+  },
+  {
+    "id": "mahler-5-lament",
+    "exNumber": "Sym. 5.I",
+    "name": "Funeral March Lament",
+    "opera": "Symphony No. 5",
+    "family": "fate",
+    "mood": 0.72,
+    "defaultInstrument": "strings",
+    "key": "C# minor",
+    "transpose": 1,
+    "bpm": 62,
+    "timeSignature": [
+      2,
+      2
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      37,
+      69
+    ],
+    "description": "Heavy, measured string procession following the solo trumpet call.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              37
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              44
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              37
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "mahler-5-storm",
+    "exNumber": "Sym. 5.II",
+    "name": "Stürmisch bewegt (Tempest)",
+    "opera": "Symphony No. 5",
+    "family": "fate",
+    "mood": 0.9,
+    "defaultInstrument": "strings",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 118,
+    "timeSignature": [
+      2,
+      2
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      65
+    ],
+    "description": "Tormented low-string outburst tearing open the second movement.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41,
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.62
+  },
+  {
+    "id": "mahler-5-scherzo",
+    "exNumber": "Sym. 5.III",
+    "name": "Scherzo: Corno Obligato",
+    "opera": "Symphony No. 5",
+    "family": "heroic",
+    "mood": 0.52,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 114,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      43,
+      78
+    ],
+    "description": "Joyful, swaggering solo horn waltz-call at the center of Symphony No. 5.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.22
   },
   {
     "id": "mahler-5-adagietto",
-    "exNumber": "Sym. 5",
+    "exNumber": "Sym. 5.IV",
     "name": "Adagietto (Love Letter)",
     "opera": "Symphony No. 5",
     "family": "transcendence",
@@ -1237,11 +3249,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
   },
   {
     "id": "mahler-5-rondo",
-    "exNumber": "Sym. 5",
+    "exNumber": "Sym. 5.V",
     "name": "Rondo-Finale Horn Motto",
     "opera": "Symphony No. 5",
     "family": "heroic",
@@ -1369,11 +3383,161 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.75
+  },
+  {
+    "id": "mahler-6-march",
+    "exNumber": "Sym. 6.I",
+    "name": "Tragic March (Allegro energico)",
+    "opera": "Symphony No. 6",
+    "family": "fate",
+    "mood": 0.88,
+    "defaultInstrument": "strings",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 112,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      64
+    ],
+    "description": "Relentless, hammering A-minor march launching the Tragic Symphony.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              40
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
   },
   {
     "id": "mahler-6-fate",
-    "exNumber": "Sym. 6",
+    "exNumber": "Sym. 6.I",
     "name": "Fate Chord (Major → Minor)",
     "opera": "Symphony No. 6",
     "family": "fate",
@@ -1473,11 +3637,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.0
   },
   {
     "id": "mahler-6-alma",
-    "exNumber": "Sym. 6",
+    "exNumber": "Sym. 6.I",
     "name": "Alma Theme",
     "opera": "Symphony No. 6",
     "family": "transcendence",
@@ -1588,12 +3754,332 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.38
   },
   {
-    "id": "mahler-7-nachtmusik",
-    "exNumber": "Sym. 7",
-    "name": "Nachtmusik Horn Echo",
+    "id": "mahler-6-cowbells",
+    "exNumber": "Sym. 6.I",
+    "name": "Alpine Cowbell Stillness",
+    "opera": "Symphony No. 6",
+    "family": "nature",
+    "mood": 0.16,
+    "defaultInstrument": "harp",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      46,
+      75
+    ],
+    "description": "High-altitude pastoral vision suspended far above the valley.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              63,
+              67,
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65,
+              68,
+              72
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67,
+              70,
+              75
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              63,
+              67,
+              70
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 0.75
+  },
+  {
+    "id": "mahler-6-andante",
+    "exNumber": "Sym. 6.III",
+    "name": "Andante Moderato (Solace)",
+    "opera": "Symphony No. 6",
+    "family": "transcendence",
+    "mood": 0.2,
+    "defaultInstrument": "strings",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 10.0,
+    "pitchRange": [
+      44,
+      72
+    ],
+    "description": "Tender, bittersweet E♭-major oasis of calm amidst tragedy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.2
+  },
+  {
+    "id": "mahler-7-tenorhorn",
+    "exNumber": "Sym. 7.I",
+    "name": "Tenor Horn Nocturnal Call",
+    "opera": "Symphony No. 7",
+    "family": "fate",
+    "mood": 0.7,
+    "defaultInstrument": "brass",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      62
+    ],
+    "description": "Dark, craggy tenor-horn melody rowing across the midnight water.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              58
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              59
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              35,
+              42
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "mahler-7-nachtmusik1",
+    "exNumber": "Sym. 7.II",
+    "name": "Nachtmusik I: Horn Echo",
     "opera": "Symphony No. 7",
     "family": "nature",
     "mood": 0.34,
@@ -1678,11 +4164,382 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "mahler-7-scherzo",
+    "exNumber": "Sym. 7.III",
+    "name": "Schattenhaft (Shadowy Waltz)",
+    "opera": "Symphony No. 7",
+    "family": "fate",
+    "mood": 0.64,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 116,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      38,
+      70
+    ],
+    "description": "Ghostly, flickering waltz in the shadows.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              38
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              38
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "mahler-7-nachtmusik2",
+    "exNumber": "Sym. 7.IV",
+    "name": "Nachtmusik II (Serenade)",
+    "opera": "Symphony No. 7",
+    "family": "nature",
+    "mood": 0.22,
+    "defaultInstrument": "harp",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 72,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      53,
+      72
+    ],
+    "description": "Intimate twilight serenade with mandolin, guitar, and solo violin.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 3.5
+  },
+  {
+    "id": "mahler-7-rondo",
+    "exNumber": "Sym. 7.V",
+    "name": "Daybreak Rondo-Finale",
+    "opera": "Symphony No. 7",
+    "family": "heroic",
+    "mood": 0.76,
+    "defaultInstrument": "brass",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 122,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      36,
+      79
+    ],
+    "description": "Blazing C-major Meistersinger-like fanfare bursting into daylight.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60,
+              67,
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              36
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              36
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
   },
   {
     "id": "mahler-8-veni",
-    "exNumber": "Sym. 8",
+    "exNumber": "Sym. 8.I",
     "name": "Veni, Creator Spiritus",
     "opera": "Symphony No. 8",
     "family": "heroic",
@@ -1764,11 +4621,736 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.75
+  },
+  {
+    "id": "mahler-8-accende",
+    "exNumber": "Sym. 8.I",
+    "name": "Accende Lumen Sensibus",
+    "opera": "Symphony No. 8",
+    "family": "heroic",
+    "mood": 0.78,
+    "defaultInstrument": "brass",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 104,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      78
+    ],
+    "description": "Radiant, ecstatic blaze of light ('Kindle a light in our senses!').",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64,
+              71,
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              66,
+              71,
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68,
+              71,
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69,
+              73,
+              78
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              68,
+              71,
+              76
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "mahler-8-faust",
+    "exNumber": "Sym. 8.II",
+    "name": "Mountain Gorges (Faust Opening)",
+    "opera": "Symphony No. 8",
+    "family": "nature",
+    "mood": 0.22,
+    "defaultInstrument": "woodwinds",
+    "key": "Eb minor",
+    "transpose": 3,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      39,
+      70
+    ],
+    "description": "Hushed, mysterious forest-cavern opening to Part II (Goethe's Faust).",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              63
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              61
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              39,
+              46
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              47
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 0.88
+  },
+  {
+    "id": "mahler-8-mysticus",
+    "exNumber": "Sym. 8.II",
+    "name": "Chorus Mysticus (Alles Vergängliche)",
+    "opera": "Symphony No. 8",
+    "family": "transcendence",
+    "mood": 0.3,
+    "defaultInstrument": "brass",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 54,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      51,
+      70
+    ],
+    "description": "Whispered, cosmic E♭-major chorale rising to the Eternal Feminine.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              55,
+              58,
+              63
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              56,
+              60,
+              63,
+              68
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              58,
+              62,
+              65,
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              51,
+              55,
+              58,
+              63
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "mahler-lied-trinklied",
+    "exNumber": "Lied I",
+    "name": "Trinklied Horn Call",
+    "opera": "Das Lied von der Erde",
+    "family": "heroic",
+    "mood": 0.8,
+    "defaultInstrument": "brass",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 110,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      40,
+      79
+    ],
+    "description": "Defiant, blazing horn call ('Dark is life, dark is death!').",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "mahler-lied-herbst",
+    "exNumber": "Lied II",
+    "name": "Der Einsame im Herbst",
+    "opera": "Das Lied von der Erde",
+    "family": "farewell",
+    "mood": 0.28,
+    "defaultInstrument": "woodwinds",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 60,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      45,
+      69
+    ],
+    "description": "Autumn mists drifting in a pale, lonely solo oboe over muted strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "mahler-lied-jugend",
+    "exNumber": "Lied III",
+    "name": "Von der Jugend (Porcelain Pavilion)",
+    "opera": "Das Lied von der Erde",
+    "family": "nature",
+    "mood": 0.26,
+    "defaultInstrument": "woodwinds",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 98,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      53,
+      82
+    ],
+    "description": "Delicate pentatonic watercolors dancing over a jade bridge.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              82
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              58
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 2.75
+  },
+  {
+    "id": "mahler-lied-schonheit",
+    "exNumber": "Lied IV",
+    "name": "Von der Schönheit (Lotus Flowers)",
+    "opera": "Das Lied von der Erde",
+    "family": "nature",
+    "mood": 0.32,
+    "defaultInstrument": "harp",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 84,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      81
+    ],
+    "description": "Sun-dappled riverbank harp and winds gathering lotus blossoms.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              81
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.38
   },
   {
     "id": "mahler-lied-abschied",
-    "exNumber": "Lied",
+    "exNumber": "Lied VI",
     "name": "Der Abschied (Pentatonic Sigh)",
     "opera": "Das Lied von der Erde",
     "family": "farewell",
@@ -1856,11 +5438,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.0
   },
   {
     "id": "mahler-lied-ewig",
-    "exNumber": "Lied",
+    "exNumber": "Lied VI",
     "name": "Ewig... Ewig... (Eternity)",
     "opera": "Das Lied von der Erde",
     "family": "farewell",
@@ -1928,11 +5512,13 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 0.62
   },
   {
     "id": "mahler-9-heartbeat",
-    "exNumber": "Sym. 9",
+    "exNumber": "Sym. 9.I",
     "name": "Ninth Symphony Heartbeat & Sigh",
     "opera": "Symphony No. 9",
     "family": "farewell",
@@ -2039,11 +5625,281 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.38
+  },
+  {
+    "id": "mahler-9-landler",
+    "exNumber": "Sym. 9.II",
+    "name": "Ninth Symphony Clumsy Ländler",
+    "opera": "Symphony No. 9",
+    "family": "nature",
+    "mood": 0.5,
+    "defaultInstrument": "woodwinds",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 98,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      41,
+      76
+    ],
+    "description": "Rustic, slightly stumbling alpine dance looking back at earthly joy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.44
+  },
+  {
+    "id": "mahler-9-burleske",
+    "exNumber": "Sym. 9.III",
+    "name": "Rondo-Burleske (Defiant Fugato)",
+    "opera": "Symphony No. 9",
+    "family": "fate",
+    "mood": 0.88,
+    "defaultInstrument": "brass",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 126,
+    "timeSignature": [
+      2,
+      2
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      72
+    ],
+    "description": "Fierce, biting contrapuntal defiance snarling in the trumpets and strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.88
   },
   {
     "id": "mahler-9-adagio",
-    "exNumber": "Sym. 9",
+    "exNumber": "Sym. 9.IV",
     "name": "Final Adagio (Dissolving Light)",
     "opera": "Symphony No. 9",
     "family": "transcendence",
@@ -2146,6 +6002,873 @@
         ]
       }
     ],
-    "source": "mahler"
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "mahler-10-viola",
+    "exNumber": "Sym. 10.I",
+    "name": "Tenth Symphony Viola Soliloquy",
+    "opera": "Symphony No. 10",
+    "family": "farewell",
+    "mood": 0.3,
+    "defaultInstrument": "strings",
+    "key": "F# major",
+    "transpose": 6,
+    "bpm": 52,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      58,
+      66
+    ],
+    "description": "Unaccompanied searching viola line opening the unfinished Tenth Symphony.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              58
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 0.88
+  },
+  {
+    "id": "mahler-10-adagio",
+    "exNumber": "Sym. 10.I",
+    "name": "Tenth Adagio: Nine-Note Outcry & Peace",
+    "opera": "Symphony No. 10",
+    "family": "farewell",
+    "mood": 0.42,
+    "defaultInstrument": "strings",
+    "key": "F# major",
+    "transpose": 6,
+    "bpm": 50,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      54,
+      73
+    ],
+    "description": "Mahler's luminous F♯-major chorale emerging out of modern expressionist tension.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54,
+              61,
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              56,
+              63,
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              58,
+              65,
+              73
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              54,
+              61,
+              70
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "mahler-wayfarer-field",
+    "exNumber": "Wayf. II",
+    "name": "Ging heut' morgen übers Feld",
+    "opera": "Lieder eines fahrenden Gesellen",
+    "family": "nature",
+    "mood": 0.26,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 96,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      78
+    ],
+    "description": "Dew-sparkling morning walk across the fields (later woven into Symphony No. 1).",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.75
+  },
+  {
+    "id": "mahler-wayfarer-linden",
+    "exNumber": "Wayf. IV",
+    "name": "Die zwei blauen Augen (Linden Tree)",
+    "opera": "Lieder eines fahrenden Gesellen",
+    "family": "farewell",
+    "mood": 0.24,
+    "defaultInstrument": "woodwinds",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 60,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      41,
+      72
+    ],
+    "description": "Gentle F-major lullaby beneath the falling blossoms of the linden tree.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53,
+              60
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46,
+              53
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              41,
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "mahler-kinder-sonn",
+    "exNumber": "Kinder. I",
+    "name": "Nun will die Sonn' so hell aufgeh'n",
+    "opera": "Kindertotenlieder",
+    "family": "farewell",
+    "mood": 0.34,
+    "defaultInstrument": "woodwinds",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 56,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      45,
+      70
+    ],
+    "description": "Stark, chamber-like oboe and horn counterpoint at dawn.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "mahler-kinder-oft",
+    "exNumber": "Kinder. IV",
+    "name": "Oft denk' ich, sie sind nur ausgegangen",
+    "opera": "Kindertotenlieder",
+    "family": "farewell",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      44,
+      70
+    ],
+    "description": "Bittersweet consolation: 'I often think they have only stepped out for a walk.'",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "mahler-ruckert-duft",
+    "exNumber": "Rückert I",
+    "name": "Ich atmet' einen linden Duft",
+    "opera": "Rückert-Lieder",
+    "family": "nature",
+    "mood": 0.16,
+    "defaultInstrument": "harp",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 62,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      50,
+      78
+    ],
+    "description": "Weightless celesta, harp, and woodwind fragrance of a lime-tree sprig.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              78
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              66
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55,
+              59,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57,
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "outer",
+    "rhythmicDensity": 1.38
+  },
+  {
+    "id": "mahler-ruckert-welt",
+    "exNumber": "Rückert III",
+    "name": "Ich bin der Welt abhanden gekommen",
+    "opera": "Rückert-Lieder",
+    "family": "transcendence",
+    "mood": 0.12,
+    "defaultInstrument": "woodwinds",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 48,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      41,
+      74
+    ],
+    "description": "Mahler's most intimate farewell: 'I am lost to the world—I live alone in my heaven, in my love, in my song.'",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53,
+              60
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              46,
+              53,
+              62
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              41,
+              48,
+              57
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "mahler",
+    "ring": "inner",
+    "rhythmicDensity": 1.08
   }
 ]
