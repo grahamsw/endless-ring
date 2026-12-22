@@ -1,37 +1,8 @@
 /**
  * Editable copy for the "About The Endless Ring" modal.
- * Edit any text here to update the About panel without touching HTML or CSS.
+ * Authoritative source: content/strings.md (compiled via `npm run sync:strings`).
  */
-export const ABOUT_CONTENT = {
-  title: 'About The Endless Ring',
-  subtitle: 'If you love the Ring Cycle but just wish it was longer',
-  intro: [
-    'A full staging of Richard Wagner’s Der Ring des Nibelungen takes roughly fifteen hours. This does much better than that.',
-  ],
-  sections: [
-    {
-      heading: 'How It Works',
-      body: 'Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments, Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.',
-    },
-    {
-      heading: 'Playing the Constellation',
-      body: 'Click any star on the ring (or search the 148 Motifs index) to summon a motif into the mix. Shift+Click stars—or toggle family pills in the top-right—to build a Focus pool, then dial the Focus slider from loose inspiration to strict repetition. Pin any active motif with ★ or click its instrument tag to re-orchestrate it live.',
-    },
-    {
-      heading: 'Credits & Sources',
-      body: 'Music by Richard Wagner (1848–1874, public domain). Core motif numbering and taxonomy adapted from Deryck Cooke’s An Introduction to Der Ring des Nibelungen, combined with public muscript transcriptions from Peter Billam’s Ring leitmotif archive.',
-    },
-    {
-      heading: 'Part of the Spiderhats Universe of Unnecessary Content',
-      body: 'If you like this sort of thing take a look at https://spiderhats.com, and please get in touch',
-    },
-  ],
-  contactHeading: 'Say Hello',
-  contactPrompt: 'Found a favorite combination, found a problem, or just want to say hi?',
-  contactEmail: 'contact@endless-ring.com',
-  repoUrl: 'https://github.com/grahamsw/endless-ring',
-  repoLabel: 'View source & issues on GitHub',
-};
+export { ABOUT_CONTENT } from './strings.generated.js';
 
 /**
  * Splits plain prose into text and link segments for safe DOM rendering.

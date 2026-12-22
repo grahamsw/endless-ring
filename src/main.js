@@ -3,6 +3,7 @@ import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
 import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
 import { createVersionChecker, forceHardReload } from './ui/versionChecker.js';
+import { t, getPackCopy, applyStrings, setFormattedNote } from './ui/strings.js';
 import {
   extractShareableState,
   encodeUrlState,
@@ -10,6 +11,24 @@ import {
   getUrlStateToken,
   buildShareUrl,
 } from './ui/urlState.js';
+
+function formatDramaLabel(val) {
+  return val < 0.25 ? t('tune.atmosphere.pastoral') :
+    val < 0.52 ? t('tune.atmosphere.balanced') :
+    val < 0.78 ? t('tune.atmosphere.heroic') : t('tune.atmosphere.tempest');
+}
+
+function formatVarianceLabel(v) {
+  return v < 0.15 ? t('tune.variation.steady') :
+    v < 0.50 ? t('tune.variation.gentle') :
+    v < 0.82 ? t('tune.variation.organic') : t('tune.variation.wild');
+}
+
+function formatFocusLabel(v) {
+  return v <= 0.01 ? t('themes.focus.visual') :
+    v < 0.55 ? t('themes.focus.gentle') :
+    v < 0.98 ? t('themes.focus.focused') : t('themes.focus.strict');
+}
 
 /* global __APP_VERSION__ */
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev';
@@ -89,6 +108,9 @@ async function boot() {
 
   const getFamilyColor = (familyId) => familyColorMap.get(familyId) || '#c9a252';
 
+  // Hydrate all static UI strings from content/strings.md
+  applyStrings(document);
+
   // DOM references
   const brandTitle = document.getElementById('brand-title');
   const brandTagline = document.getElementById('brand-tagline');
@@ -99,6 +121,8 @@ async function boot() {
   const canvas = document.getElementById('constellation-canvas');
   const centerOverlay = document.getElementById('center-overlay');
   const heroPlayBtn = document.getElementById('hero-play-btn');
+  const heroPlayLabel = document.getElementById('hero-play-label');
+  const heroHint = document.getElementById('hero-hint');
   const playPauseBtn = document.getElementById('play-pause-btn');
   const playPauseIcon = document.getElementById('play-pause-icon');
   const playPauseText = document.getElementById('play-pause-text');
@@ -162,7 +186,7 @@ async function boot() {
     for (const entry of packIndex) {
       const opt = document.createElement('option');
       opt.value = entry.id;
-      opt.textContent = entry.name;
+      opt.textContent = getPackCopy(entry.id)?.selectorName || entry.name;
       if (entry.id === activePack.id) opt.selected = true;
       packSelect.appendChild(opt);
     }
@@ -353,21 +377,26 @@ async function boot() {
 
     centerOverlay.classList.toggle('is-hidden', snapshot.isPlaying);
     playPauseIcon.textContent = snapshot.isPlaying ? '❚❚' : '▶';
-    playPauseText.textContent = snapshot.isPlaying ? 'Pause' : 'Play';
+    playPauseText.textContent = snapshot.isPlaying ? t('perform.pause') : t('perform.play');
 
     if (crossfadeBtn) {
       const isCrossfade = snapshot.transitionStyle === 'crossfade';
-      crossfadeBtn.textContent = isCrossfade ? 'Crossfade' : 'Pivot';
+      crossfadeBtn.textContent = isCrossfade ? t('perform.crossfade') : t('perform.pivot');
       crossfadeBtn.title = isCrossfade
-        ? 'Trigger a crossfade to a new motif now'
-        : 'Trigger a Wagnerian pivot transition to a new motif now';
+        ? t('perform.crossfadeTitle')
+        : t('perform.pivotTitle');
     }
 
     if (qualityBadge) {
       if (snapshot.qualityMode === 'auto') {
-        qualityBadge.textContent = snapshot.autoDowngraded ? 'Auto (Eco)' : 'Auto';
+        qualityBadge.textContent = snapshot.autoDowngraded
+          ? t('sound.quality.autoEco')
+          : t('sound.quality.auto');
       } else {
-        qualityBadge.textContent = snapshot.effectiveQuality === 'eco' ? 'Eco' : 'Full';
+        qualityBadge.textContent =
+          snapshot.effectiveQuality === 'eco'
+            ? t('sound.quality.ecoShort')
+            : t('sound.quality.fullShort');
       }
     }
 
@@ -377,8 +406,14 @@ async function boot() {
 
     // Update active slots strip
     if (snapshot.slots.length === 0) {
-      activeSlotsEl.innerHTML =
-        '<div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif above.</div>';
+      activeSlotsEl.innerHTML = '';
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'empty-voices-note';
+      const emptyNote =
+        getPackCopy(activePack.id)?.emptyNote ||
+        'The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.';
+      setFormattedNote(emptyEl, emptyNote);
+      activeSlotsEl.appendChild(emptyEl);
     } else {
       activeSlotsEl.innerHTML = '';
       for (const slot of snapshot.slots) {
@@ -389,7 +424,9 @@ async function boot() {
           ? '∞'
           : `${Math.min(slot.cycleCount + 1, slot.cyclesTotal || 1)}/${slot.cyclesTotal || 1}`;
         const instLabel = getInstrumentLabel(slot.instrument, snapshot.soundPalette);
-        const leadBadge = isLead ? '<span class="slot-lead-badge" title="Foreground spotlight">Lead</span>' : '';
+        const leadBadge = isLead
+          ? `<span class="slot-lead-badge" title="${t('nowPlaying.leadTitle')}">${t('nowPlaying.lead')}</span>`
+          : '';
         pill.innerHTML = `
           <i class="dot" style="background:${getFamilyColor(slot.family)}"></i>
           <div class="slot-info">
@@ -399,16 +436,16 @@ async function boot() {
               ${leadBadge}
             </div>
             <div class="slot-meta-row">
-              <button type="button" class="slot-inst-btn" title="Click to switch section">${instLabel}</button>
+              <button type="button" class="slot-inst-btn" title="${t('nowPlaying.switchInstrument')}">${instLabel}</button>
               <span>· ${slot.keyLabel}</span>
-              <span class="mono-readout" title="Current repetition of planned stay">· ${cycleBadge}</span>
+              <span class="mono-readout" title="${t('nowPlaying.cycleTitle')}">· ${cycleBadge}</span>
             </div>
           </div>
           <div class="slot-actions">
-            <button type="button" class="slot-action-btn lock-btn${slot.locked ? ' active' : ''}" title="${slot.locked ? 'Unlock motif' : 'Pin motif in mix'}">
+            <button type="button" class="slot-action-btn lock-btn${slot.locked ? ' active' : ''}" title="${slot.locked ? t('nowPlaying.unpin') : t('nowPlaying.pin')}">
               ${slot.locked ? '★' : '☆'}
             </button>
-            <button type="button" class="slot-action-btn dismiss-btn" title="Fade out this motif">✕</button>
+            <button type="button" class="slot-action-btn dismiss-btn" title="${t('nowPlaying.dismiss')}">✕</button>
           </div>
         `;
         pill.querySelector('.slot-inst-btn').addEventListener('click', () => {
@@ -436,13 +473,20 @@ async function boot() {
     motives = packMotives;
     familyColorMap = new Map((pack.families || []).map((f) => [f.id, f.color]));
 
-    if (brandTitle) brandTitle.textContent = pack.title || 'The Endless Ring';
-    if (brandTagline) brandTagline.textContent = pack.tagline || '';
-    document.title = `${pack.title || 'The Endless Ring'} — Infinite Generative Leitmotif Engine`;
-    if (pedalLabelEl) pedalLabelEl.textContent = pack.pedalLabel || 'Rhine Pedal';
+    const packCopy = getPackCopy(pack.id);
+    const title = packCopy?.title || pack.title || 'The Endless Ring';
+    const tagline = packCopy?.tagline || pack.tagline || '';
+    const pedalLabel = packCopy?.pedalLabel || pack.pedalLabel || 'Rhine Pedal';
+
+    if (brandTitle) brandTitle.textContent = title;
+    if (brandTagline) brandTagline.textContent = tagline;
+    document.title = `${title} — Infinite Generative Leitmotif Engine`;
+    if (pedalLabelEl) pedalLabelEl.textContent = pedalLabel;
+    if (heroPlayLabel && packCopy?.heroCta) heroPlayLabel.textContent = packCopy.heroCta;
+    if (heroHint && packCopy?.heroHint) heroHint.textContent = packCopy.heroHint;
     if (catalogCountLabel) catalogCountLabel.textContent = `${motives.length} Motifs`;
     if (drawerSubtitle) {
-      drawerSubtitle.textContent = `${motives.length} motifs (${pack.composer || pack.title}) — click to summon, + to Focus`;
+      drawerSubtitle.textContent = `${motives.length} motifs (${pack.composer || title}) — click to summon, + to Focus`;
     }
 
     // Rebuild dynamic family legend pills
@@ -452,7 +496,7 @@ async function boot() {
       allBtn.className = 'legend-item active';
       allBtn.dataset.family = 'all';
       allBtn.type = 'button';
-      allBtn.textContent = 'All';
+      allBtn.textContent = t('themes.allFamilies');
       familyLegendEl.appendChild(allBtn);
 
       for (const fam of pack.families) {
@@ -460,7 +504,8 @@ async function boot() {
         btn.className = 'legend-item';
         btn.dataset.family = fam.id;
         btn.type = 'button';
-        btn.innerHTML = `<i class="dot" style="background:${fam.color}"></i>${fam.label}`;
+        const famLabel = packCopy?.families?.[fam.id] || fam.label;
+        btn.innerHTML = `<i class="dot" style="background:${fam.color}"></i>${famLabel}`;
         familyLegendEl.appendChild(btn);
       }
     }
@@ -471,7 +516,7 @@ async function boot() {
       for (const j of pack.journeys) {
         const opt = document.createElement('option');
         opt.value = j.id;
-        opt.textContent = j.label;
+        opt.textContent = packCopy?.journeys?.[j.id] || j.label;
         journeySelect.appendChild(opt);
       }
     }
@@ -534,10 +579,7 @@ async function boot() {
   dramaSlider.addEventListener('input', (e) => {
     const val = Number(e.target.value) / 100;
     engine.setDrama(val);
-    dramaLabel.textContent =
-      val < 0.25 ? 'Pastoral' :
-      val < 0.52 ? 'Balanced' :
-      val < 0.78 ? 'Heroic' : 'Tempest';
+    dramaLabel.textContent = formatDramaLabel(val);
   });
 
   densitySlider.addEventListener('input', (e) => {
@@ -561,10 +603,7 @@ async function boot() {
   varianceSlider.addEventListener('input', (e) => {
     const v = Number(e.target.value) / 100;
     engine.setDwellVariance(v);
-    varianceLabel.textContent =
-      v < 0.15 ? 'Steady' :
-      v < 0.50 ? 'Gentle' :
-      v < 0.82 ? 'Organic' : 'Wild';
+    varianceLabel.textContent = formatVarianceLabel(v);
   });
 
   if (journeySelect) {
@@ -634,10 +673,7 @@ async function boot() {
     focusSlider.addEventListener('input', (e) => {
       const v = Number(e.target.value) / 100;
       engine.setSteeringStrength(v);
-      focusValue.textContent =
-        v <= 0.01 ? 'Visual' :
-        v < 0.55 ? 'Gentle' :
-        v < 0.98 ? 'Focused' : 'Strict';
+      focusValue.textContent = formatFocusLabel(v);
     });
   }
 
@@ -750,11 +786,11 @@ async function boot() {
           document.execCommand('copy');
           tmp.remove();
         }
-        copyContactBtn.textContent = 'Copied ✓';
+        copyContactBtn.textContent = t('about.copied');
         copyContactBtn.classList.add('is-copied');
         if (copyResetTimer) window.clearTimeout(copyResetTimer);
         copyResetTimer = window.setTimeout(() => {
-          copyContactBtn.textContent = 'Copy address';
+          copyContactBtn.textContent = t('about.copyAddress');
           copyContactBtn.classList.remove('is-copied');
         }, 2000);
       } catch {
@@ -787,7 +823,7 @@ async function boot() {
   if (updateReloadBtn) {
     updateReloadBtn.addEventListener('click', () => {
       updateReloadBtn.disabled = true;
-      updateReloadBtn.textContent = 'Updating…';
+      updateReloadBtn.textContent = t('banner.updating');
       forceHardReload();
     });
   }
@@ -840,10 +876,7 @@ async function boot() {
     if (typeof initialUrlState.drama === 'number') {
       engine.setDrama(initialUrlState.drama);
       dramaSlider.value = String(Math.round(initialUrlState.drama * 100));
-      dramaLabel.textContent =
-        initialUrlState.drama < 0.25 ? 'Pastoral' :
-        initialUrlState.drama < 0.52 ? 'Balanced' :
-        initialUrlState.drama < 0.78 ? 'Heroic' : 'Tempest';
+      dramaLabel.textContent = formatDramaLabel(initialUrlState.drama);
     }
     if (typeof initialUrlState.targetDensity === 'number') {
       engine.setDensity(initialUrlState.targetDensity);
@@ -863,19 +896,13 @@ async function boot() {
     if (typeof initialUrlState.dwellVariance === 'number') {
       engine.setDwellVariance(initialUrlState.dwellVariance);
       varianceSlider.value = String(Math.round(initialUrlState.dwellVariance * 100));
-      varianceLabel.textContent =
-        initialUrlState.dwellVariance < 0.15 ? 'Steady' :
-        initialUrlState.dwellVariance < 0.50 ? 'Gentle' :
-        initialUrlState.dwellVariance < 0.82 ? 'Organic' : 'Wild';
+      varianceLabel.textContent = formatVarianceLabel(initialUrlState.dwellVariance);
     }
     if (typeof initialUrlState.steeringStrength === 'number') {
       engine.setSteeringStrength(initialUrlState.steeringStrength);
       if (focusSlider && focusValue) {
         focusSlider.value = String(Math.round(initialUrlState.steeringStrength * 100));
-        focusValue.textContent =
-          initialUrlState.steeringStrength <= 0.01 ? 'Visual' :
-          initialUrlState.steeringStrength < 0.55 ? 'Gentle' :
-          initialUrlState.steeringStrength < 0.98 ? 'Focused' : 'Strict';
+        focusValue.textContent = formatFocusLabel(initialUrlState.steeringStrength);
       }
     }
     if (Array.isArray(initialUrlState.selectedFamilies)) {
@@ -943,13 +970,13 @@ async function boot() {
           document.execCommand('copy');
           tmp.remove();
         }
-        shareStateBtn.textContent = 'Copied link ✓';
+        shareStateBtn.textContent = t('header.shareCopied');
         if (shareResetTimer) window.clearTimeout(shareResetTimer);
         shareResetTimer = window.setTimeout(() => {
-          shareStateBtn.textContent = 'Share';
+          shareStateBtn.textContent = t('header.share');
         }, 2000);
       } catch {
-        shareStateBtn.textContent = 'URL updated';
+        shareStateBtn.textContent = t('header.shareUpdated');
       }
     });
   }

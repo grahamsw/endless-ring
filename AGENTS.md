@@ -15,7 +15,7 @@
 ## 3. Engineering & Testing Philosophy
 - **Debuggability first:** Prefer clear, small, inspectable code over clever abstractions (*"better to be wrong and fixable than right and immovable"*).
 - **Zero-bloat tests:** Add a regression test for every bug fixed and every core invariant using Node 22's built-in `node:test` runner (`npm test`, `tests/*.test.mjs`). Do not add external test frameworks or heavy audio libraries.
-- **No silent regressions on UI prose/links:** Keep editable UI copy (such as `src/ui/aboutContent.js`) isolated from layout/HTML, and render inline URLs via safe DOM helpers (`splitTextWithLinks`) with `target="_blank" rel="noopener noreferrer"`.
+- **Markdown String Resources (`content/strings.md`):** Keep all user-facing UI labels, composer titles/taglines/CTAs, and About prose in `content/strings.md` and run `npm run sync:strings` to regenerate `src/ui/strings.generated.js` (`tests/strings.test.mjs` enforces sync parity and complete coverage across `index.html` and all composer packs). Render inline URLs via safe DOM helpers (`splitTextWithLinks`) with `target="_blank" rel="noopener noreferrer"`.
 - **URL State Parity:** Whenever a user-facing control or shareable engine setting is added, renamed, or removed, update `src/ui/urlState.js` (field registry, encode, decode, defaults, and schema version if breaking) and update `tests/urlState.test.mjs` so shared URLs stay complete and backward-compatible.
 
 ## 4. Web Audio, Mobile CPU & Caching Guardrails
