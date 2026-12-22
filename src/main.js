@@ -3,6 +3,13 @@ import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
 import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
 import { createVersionChecker, forceHardReload } from './ui/versionChecker.js';
+import {
+  extractShareableState,
+  encodeUrlState,
+  decodeUrlState,
+  getUrlStateToken,
+  buildShareUrl,
+} from './ui/urlState.js';
 
 /* global __APP_VERSION__ */
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev';
@@ -69,7 +76,13 @@ async function boot() {
     return payload;
   }
 
-  const initialPayload = await loadPackPayload(packIndex[0]?.id || 'ring');
+  const initialUrlState = await decodeUrlState(getUrlStateToken());
+  const requestedPackId =
+    initialUrlState?.packId && packIndex.some((p) => p.id === initialUrlState.packId)
+      ? initialUrlState.packId
+      : packIndex[0]?.id || 'ring';
+
+  const initialPayload = await loadPackPayload(requestedPackId);
   let activePack = initialPayload.manifest;
   let motives = initialPayload.motives;
   let familyColorMap = new Map((activePack.families || []).map((f) => [f.id, f.color]));
@@ -157,11 +170,16 @@ async function boot() {
 
   let constellation = null;
   let lastSnapshot = null;
+  let urlSyncReady = false;
+  let scheduleUrlSync = () => {};
 
   const engine = new RingEngine(motives, {
     onStateChange(snapshot) {
       lastSnapshot = snapshot;
       renderState(snapshot);
+      if (urlSyncReady) {
+        scheduleUrlSync(snapshot);
+      }
     },
     onNoteEvent(ev) {
       if (constellation) {
@@ -174,7 +192,12 @@ async function boot() {
       }
     },
   }, initialPayload.transitions);
-  engine.packOpeners = activePack.openers || null;
+  // Apply initial pack defaults cleanly when booting directly into a non-Ring pack via URL
+  if (activePack.id !== 'ring') {
+    engine.loadPack(motives, initialPayload.transitions, activePack);
+  } else {
+    engine.packOpeners = activePack.openers || null;
+  }
 
   const formatMotifCode = (m) =>
     typeof m.exNumber === 'number' ? `Ex.${m.exNumber}` : String(m.exNumber);
@@ -783,6 +806,153 @@ async function boot() {
     },
   });
   versionChecker.start();
+
+  // Restore full URL state (if ?s=... was provided) and sync UI controls
+  if (initialUrlState) {
+    const validFamilyIds = new Set((activePack.families || []).map((f) => f.id));
+    const validMotifIds = new Set(motives.map((m) => m.id));
+    const validJourneyIds = new Set((activePack.journeys || []).map((j) => j.id));
+
+    if (initialUrlState.journeyMode && validJourneyIds.has(initialUrlState.journeyMode)) {
+      engine.setJourneyMode(initialUrlState.journeyMode);
+      if (journeySelect) journeySelect.value = initialUrlState.journeyMode;
+    }
+    if (initialUrlState.soundPalette) {
+      engine.setSoundPalette(initialUrlState.soundPalette);
+      if (paletteSelect) paletteSelect.value = initialUrlState.soundPalette;
+    }
+    if (initialUrlState.mixMode) {
+      engine.setMixMode(initialUrlState.mixMode);
+      if (mixSelect) mixSelect.value = initialUrlState.mixMode;
+    }
+    if (initialUrlState.transitionStyle) {
+      engine.setTransitionStyle(initialUrlState.transitionStyle);
+      if (transitionSelect) transitionSelect.value = initialUrlState.transitionStyle;
+    }
+    if (initialUrlState.modulationMode) {
+      engine.setModulationMode(initialUrlState.modulationMode);
+      if (modulationSelect) modulationSelect.value = initialUrlState.modulationMode;
+    }
+    if (typeof initialUrlState.pedalEnabled === 'boolean') {
+      engine.setPedalEnabled(initialUrlState.pedalEnabled);
+      if (pedalToggle) pedalToggle.checked = initialUrlState.pedalEnabled;
+    }
+    if (typeof initialUrlState.drama === 'number') {
+      engine.setDrama(initialUrlState.drama);
+      dramaSlider.value = String(Math.round(initialUrlState.drama * 100));
+      dramaLabel.textContent =
+        initialUrlState.drama < 0.25 ? 'Pastoral' :
+        initialUrlState.drama < 0.52 ? 'Balanced' :
+        initialUrlState.drama < 0.78 ? 'Heroic' : 'Tempest';
+    }
+    if (typeof initialUrlState.targetDensity === 'number') {
+      engine.setDensity(initialUrlState.targetDensity);
+      densitySlider.value = String(initialUrlState.targetDensity);
+      densityLabel.textContent = String(initialUrlState.targetDensity);
+    }
+    if (typeof initialUrlState.tempoMultiplier === 'number') {
+      engine.setTempoMultiplier(initialUrlState.tempoMultiplier);
+      tempoSlider.value = String(initialUrlState.tempoMultiplier);
+      tempoLabel.textContent = `${initialUrlState.tempoMultiplier.toFixed(2).replace(/0$/, '')}×`;
+    }
+    if (typeof initialUrlState.dwellSeconds === 'number') {
+      engine.setDwellSeconds(initialUrlState.dwellSeconds);
+      dwellSlider.value = String(initialUrlState.dwellSeconds);
+      dwellLabel.textContent = `${initialUrlState.dwellSeconds}s`;
+    }
+    if (typeof initialUrlState.dwellVariance === 'number') {
+      engine.setDwellVariance(initialUrlState.dwellVariance);
+      varianceSlider.value = String(Math.round(initialUrlState.dwellVariance * 100));
+      varianceLabel.textContent =
+        initialUrlState.dwellVariance < 0.15 ? 'Steady' :
+        initialUrlState.dwellVariance < 0.50 ? 'Gentle' :
+        initialUrlState.dwellVariance < 0.82 ? 'Organic' : 'Wild';
+    }
+    if (typeof initialUrlState.steeringStrength === 'number') {
+      engine.setSteeringStrength(initialUrlState.steeringStrength);
+      if (focusSlider && focusValue) {
+        focusSlider.value = String(Math.round(initialUrlState.steeringStrength * 100));
+        focusValue.textContent =
+          initialUrlState.steeringStrength <= 0.01 ? 'Visual' :
+          initialUrlState.steeringStrength < 0.55 ? 'Gentle' :
+          initialUrlState.steeringStrength < 0.98 ? 'Focused' : 'Strict';
+      }
+    }
+    if (Array.isArray(initialUrlState.selectedFamilies)) {
+      selectedFamilies.clear();
+      for (const f of initialUrlState.selectedFamilies) {
+        if (validFamilyIds.has(f)) selectedFamilies.add(f);
+      }
+    }
+    if (Array.isArray(initialUrlState.selectedMotifIds)) {
+      selectedMotifIds.clear();
+      for (const id of initialUrlState.selectedMotifIds) {
+        if (validMotifIds.has(id)) selectedMotifIds.add(id);
+      }
+    }
+    if (Array.isArray(initialUrlState.pinned) && initialUrlState.pinned.length > 0) {
+      engine.pendingPins = initialUrlState.pinned.filter((p) => validMotifIds.has(p.motifId));
+    }
+    syncSelection();
+  }
+
+  // Live debounced URL sync (replaceState — never pollutes browser Back history)
+  let urlSyncTimer = null;
+  let lastWrittenToken = getUrlStateToken();
+
+  async function syncUrlNow(snapshot = engine.getSnapshot()) {
+    const payload = extractShareableState({
+      packId: activePack.id,
+      snapshot,
+      packDefaults: activePack.defaults || {},
+    });
+    const token = await encodeUrlState(payload);
+    if (token !== lastWrittenToken && window.history?.replaceState) {
+      lastWrittenToken = token;
+      const nextUrl = buildShareUrl(window.location.href, token);
+      window.history.replaceState(null, '', nextUrl);
+    }
+    return buildShareUrl(window.location.href, token);
+  }
+
+  scheduleUrlSync = (snapshot) => {
+    if (urlSyncTimer) window.clearTimeout(urlSyncTimer);
+    urlSyncTimer = window.setTimeout(() => {
+      syncUrlNow(snapshot).catch(() => {});
+    }, 300);
+  };
+  urlSyncReady = true;
+
+  // One-click Share button in header
+  const shareStateBtn = document.getElementById('share-state-btn');
+  if (shareStateBtn) {
+    let shareResetTimer = null;
+    shareStateBtn.addEventListener('click', async () => {
+      try {
+        const shareUrl = await syncUrlNow(engine.getSnapshot());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = shareUrl;
+          tmp.setAttribute('readonly', '');
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
+        shareStateBtn.textContent = 'Copied link ✓';
+        if (shareResetTimer) window.clearTimeout(shareResetTimer);
+        shareResetTimer = window.setTimeout(() => {
+          shareStateBtn.textContent = 'Share';
+        }, 2000);
+      } catch {
+        shareStateBtn.textContent = 'URL updated';
+      }
+    });
+  }
 
   // Initial render
   renderState(engine.getSnapshot());
