@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "convert": "python3 scripts/convert_motives.py",
+    "sync:strings": "node scripts/build_strings.mjs",
     "dev": "vite --host 0.0.0.0 --port 5173",
-    "build": "vite build",
+    "build": "node scripts/build_strings.mjs && vite build",
     "start": "node server.mjs",
     "test": "node --test tests/*.test.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 4173"
