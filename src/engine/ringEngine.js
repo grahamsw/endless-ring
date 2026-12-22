@@ -170,15 +170,30 @@ export class RingEngine {
 
     // Seed initial slots if empty
     if (this.slots.length === 0) {
-      // Open with Nature or The Rhine if drama is low/medium, or Hunding/Erda if high
-      const opener = this.pickNextMotif(null, true);
-      this.spawnSlot(opener, { fadeInSec: 2.2 });
-      if (this.targetDensity >= 2) {
-        const second = this.pickNextMotif(opener, false, 'layer');
-        this.spawnSlot(second, {
-          delaySec: 2.8,
-          fadeInSec: 3.4,
+      const validPins = (this.pendingPins || []).filter((p) => this.motifById.has(p.motifId));
+      this.pendingPins = [];
+      if (validPins.length > 0) {
+        validPins.slice(0, this.targetDensity).forEach((pin, idx) => {
+          const motif = this.motifById.get(pin.motifId);
+          const slot = this.spawnSlot(motif, {
+            delaySec: idx === 0 ? 0.08 : 1.6 * idx,
+            fadeInSec: 2.0,
+            instrumentOverride: pin.instrument || null,
+            forceForeground: idx === 0,
+          });
+          slot.locked = true;
         });
+      } else {
+        // Open with Nature or The Rhine if drama is low/medium, or Hunding/Erda if high
+        const opener = this.pickNextMotif(null, true);
+        this.spawnSlot(opener, { fadeInSec: 2.2 });
+        if (this.targetDensity >= 2) {
+          const second = this.pickNextMotif(opener, false, 'layer');
+          this.spawnSlot(second, {
+            delaySec: 2.8,
+            fadeInSec: 3.4,
+          });
+        }
       }
     } else {
       // Restore paused slot gains
@@ -1253,6 +1268,7 @@ export class RingEngine {
       steeringStrength: this.steeringStrength,
       drama: this.drama,
       targetDensity: this.targetDensity,
+      tempoMultiplier: this.tempoMultiplier,
       dwellSeconds: this.dwellSeconds,
       dwellVariance: this.dwellVariance,
       modulationMode: this.modulationMode,
