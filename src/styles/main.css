@@ -50,7 +50,7 @@ body {
 
 .app-shell {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   height: 100vh;
   width: 100vw;
   background:
@@ -254,6 +254,60 @@ button {
   border-bottom: 1px solid var(--hairline);
 }
 
+/* Segmented Inspector Tabs (Left Rail) */
+.inspector-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline);
+  flex-shrink: 0;
+}
+
+.inspector-tab {
+  padding: 0.42rem 0.3rem;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+  transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.inspector-tab:hover {
+  color: var(--ink-primary);
+  background: rgba(239, 232, 216, 0.05);
+}
+
+.inspector-tab.is-active {
+  color: var(--gold-bright);
+  background: rgba(201, 162, 82, 0.16);
+  box-shadow: inset 0 0 0 1px var(--hairline-gold);
+}
+
+.inspector-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.inspector-panel[hidden] {
+  display: none;
+}
+
+.rail-toggle {
+  padding: 0.48rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--hairline);
+}
+
 .rail-field {
   display: flex;
   flex-direction: column;
@@ -276,6 +330,7 @@ button {
   height: 1px;
   background: var(--hairline);
   margin: 0.1rem 0;
+  flex-shrink: 0;
 }
 
 .rail-catalog-btn {
@@ -693,94 +748,50 @@ button {
   color: var(--gold-bright);
 }
 
-/* ---------------- Conducting Desk (Option A: Two-Row) ---------------- */
+/* ---------------- Right Rail Perform & Controls ---------------- */
 
-.conducting-bar {
+.perform-section {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.72rem 1.5rem 0.78rem;
-  border-top: 1px solid var(--hairline);
-  background: var(--bg-stage);
-  z-index: 20;
-}
-
-.desk-row {
-  display: flex;
-  align-items: center;
-  gap: 1.15rem;
-  flex-wrap: wrap;
-}
-
-.desk-row-primary {
-  justify-content: space-between;
-}
-
-.desk-row-flow {
-  padding-top: 0.58rem;
-  border-top: 1px solid var(--hairline);
-  align-items: flex-start;
-}
-
-.desk-cluster {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.05rem;
-}
-
-.flow-cluster {
-  flex: 1;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.95rem 1.15rem;
-}
-
-.desk-divider {
-  width: 1px;
-  height: 28px;
-  background: var(--hairline);
+  gap: 0.7rem;
   flex-shrink: 0;
 }
 
-.desk-group-label {
-  font-size: 0.62rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--gold);
-  padding-top: 0.2rem;
-  white-space: nowrap;
-  flex-shrink: 0;
+.perform-play-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.68rem 1rem;
+  font-size: 0.9rem;
 }
 
-.transport-group {
-  display: flex;
-  align-items: center;
+.perform-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
+}
+
+.perform-actions-row .secondary-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.now-playing-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+  min-height: 0;
 }
 
 .control-item {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
-  min-width: 112px;
+  gap: 0.3rem;
+  width: 100%;
 }
 
 .volume-item {
-  min-width: 96px;
-}
-
-.voices-item {
-  min-width: 88px;
-}
-
-.tempo-item {
-  min-width: 102px;
-}
-
-.quality-item {
-  min-width: 118px;
+  padding-top: 0.1rem;
 }
 
 .control-header {
@@ -798,7 +809,7 @@ button {
   color: var(--ink-primary);
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
 }
 
 .range-ticks {
@@ -1310,15 +1321,11 @@ input[type='range']::-webkit-slider-thumb:hover {
 
 @media (max-width: 1180px) {
   .stage-container {
-    grid-template-columns: 224px minmax(0, 1fr) 236px;
+    grid-template-columns: 232px minmax(0, 1fr) 244px;
   }
 
   .stage-rail {
     padding: 0.9rem 0.95rem;
-  }
-
-  .conducting-bar {
-    padding: 0.7rem 1.15rem;
   }
 }
 
@@ -1384,19 +1391,5 @@ input[type='range']::-webkit-slider-thumb:hover {
   .active-slots {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  }
-
-  .conducting-bar {
-    padding: 0.9rem 1.1rem;
-    gap: 0.8rem;
-  }
-
-  .desk-divider {
-    display: none;
-  }
-
-  .desk-row-primary,
-  .flow-cluster {
-    justify-content: flex-start;
   }
 }

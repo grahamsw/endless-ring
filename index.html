@@ -50,64 +50,237 @@
       </div>
     </header>
 
-    <!-- Main Stage: Repertoire Rail · Constellation · Now Playing Rail -->
+    <!-- Main Stage: Tabbed Inspector Rail · Constellation · Perform & Now Playing Rail -->
     <main class="stage-container">
-      <!-- Left Rail: Composer, Journey & Motif Focus -->
-      <aside class="stage-rail rail-left" aria-label="Repertoire and Motif Selection">
-        <div class="rail-heading">Repertoire</div>
-
-        <div class="rail-field">
-          <label class="rail-field-label" for="pack-select">Composer</label>
-          <select id="pack-select" class="pack-select" aria-label="Composer Pack" title="Switch composer motif pack">
-            <option value="ring" selected>Wagner · The Ring Cycle (148)</option>
-          </select>
+      <!-- Left Rail: Tabbed Inspector (Themes · Sound · Fine-Tune) -->
+      <aside class="stage-rail rail-left" aria-label="Inspector Controls">
+        <div class="inspector-tabs" role="tablist" aria-label="Control panels">
+          <button
+            id="tab-themes"
+            class="inspector-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-themes"
+            data-inspector-tab="themes"
+          >
+            Themes
+          </button>
+          <button
+            id="tab-sound"
+            class="inspector-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-sound"
+            tabindex="-1"
+            data-inspector-tab="sound"
+          >
+            Sound
+          </button>
+          <button
+            id="tab-tune"
+            class="inspector-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-tune"
+            tabindex="-1"
+            data-inspector-tab="tune"
+          >
+            Fine-Tune
+          </button>
         </div>
 
-        <div class="rail-field">
-          <label class="rail-field-label" for="journey-select">Journey</label>
-          <select id="journey-select" class="select-input rail-select" aria-label="Journey Mode">
-            <option value="markov" selected>Full Ring Markov</option>
-            <option value="rheingold">Das Rheingold</option>
-            <option value="walkure">Die Walküre</option>
-            <option value="siegfried">Siegfried</option>
-            <option value="gotterdammerung">Götterdämmerung</option>
-            <option value="free">Free Atmosphere</option>
-          </select>
-        </div>
-
-        <div class="rail-divider" aria-hidden="true"></div>
-
-        <!-- Family Legend & Focus Steering -->
-        <div class="family-panel" aria-label="Leitmotif Families and Focus">
-          <div class="rail-field-label">Motif Families</div>
-          <div id="family-legend" class="family-legend">
-            <button class="legend-item active" data-family="all" type="button">All</button>
-            <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
-            <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
-            <button class="legend-item" data-family="gods" type="button"><i class="dot dot-gods"></i>Gold &amp; Gods</button>
-            <button class="legend-item" data-family="heroic" type="button"><i class="dot dot-heroic"></i>Heroic</button>
-            <button class="legend-item" data-family="doom" type="button"><i class="dot dot-doom"></i>Twilight &amp; Doom</button>
+        <!-- Tab 1: Themes (What to play) -->
+        <div
+          id="panel-themes"
+          class="inspector-panel"
+          role="tabpanel"
+          aria-labelledby="tab-themes"
+          data-inspector-panel="themes"
+        >
+          <div class="rail-field">
+            <label class="rail-field-label" for="pack-select">Composer</label>
+            <select id="pack-select" class="pack-select" aria-label="Composer Pack" title="Switch composer motif pack">
+              <option value="ring" selected>Wagner · The Ring Cycle (148)</option>
+            </select>
           </div>
-          <label class="focus-control" for="focus-slider" title="How tightly the orchestra steers toward selected families or custom motifs">
-            <div class="focus-header">
-              <span class="focus-label">Focus</span>
-              <span id="focus-value" class="focus-value">Focused</span>
+
+          <div class="rail-field">
+            <label class="rail-field-label" for="journey-select">Journey</label>
+            <select id="journey-select" class="select-input rail-select" aria-label="Journey Mode">
+              <option value="markov" selected>Full Ring Markov</option>
+              <option value="rheingold">Das Rheingold</option>
+              <option value="walkure">Die Walküre</option>
+              <option value="siegfried">Siegfried</option>
+              <option value="gotterdammerung">Götterdämmerung</option>
+              <option value="free">Free Atmosphere</option>
+            </select>
+          </div>
+
+          <div class="rail-divider" aria-hidden="true"></div>
+
+          <!-- Family Legend & Focus Steering -->
+          <div class="family-panel" aria-label="Leitmotif Families and Focus">
+            <div class="rail-field-label">Motif Families</div>
+            <div id="family-legend" class="family-legend">
+              <button class="legend-item active" data-family="all" type="button">All</button>
+              <button class="legend-item" data-family="nature" type="button"><i class="dot dot-nature"></i>Nature &amp; Rhine</button>
+              <button class="legend-item" data-family="forest" type="button"><i class="dot dot-forest"></i>Forest &amp; Bird</button>
+              <button class="legend-item" data-family="gods" type="button"><i class="dot dot-gods"></i>Gold &amp; Gods</button>
+              <button class="legend-item" data-family="heroic" type="button"><i class="dot dot-heroic"></i>Heroic</button>
+              <button class="legend-item" data-family="doom" type="button"><i class="dot dot-doom"></i>Twilight &amp; Doom</button>
             </div>
-            <input id="focus-slider" type="range" min="0" max="100" step="5" value="75" />
-          </label>
+            <label class="focus-control" for="focus-slider" title="How tightly the orchestra steers toward selected families or custom motifs">
+              <div class="focus-header">
+                <span class="focus-label">Focus</span>
+                <span id="focus-value" class="focus-value">Focused</span>
+              </div>
+              <input id="focus-slider" type="range" min="0" max="100" step="5" value="75" />
+            </label>
+          </div>
+
+          <button id="toggle-catalog-btn" class="ghost-btn rail-catalog-btn" type="button" aria-expanded="false" aria-controls="catalog-drawer">
+            <span id="catalog-count-label">148 Motifs</span>
+            <span class="rail-catalog-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
 
-        <button id="toggle-catalog-btn" class="ghost-btn rail-catalog-btn" type="button" aria-expanded="false" aria-controls="catalog-drawer">
-          <span id="catalog-count-label">148 Motifs</span>
-          <span class="rail-catalog-arrow" aria-hidden="true">→</span>
-        </button>
+        <!-- Tab 2: Sound (Instrumentation, Voices & Engine) -->
+        <div
+          id="panel-sound"
+          class="inspector-panel"
+          role="tabpanel"
+          aria-labelledby="tab-sound"
+          data-inspector-panel="sound"
+          hidden
+        >
+          <div class="control-item">
+            <div class="control-header">
+              <span>Instrumentation</span>
+            </div>
+            <select id="palette-select" class="select-input rail-select" aria-label="Instrumentation">
+              <option value="bayreuth" selected>Bayreuth Pit</option>
+              <option value="moog">Switched-On Wagner</option>
+              <option value="organ">Cathedral Organ</option>
+            </select>
+          </div>
+
+          <label class="control-item" for="density-slider">
+            <div class="control-header">
+              <span>Voices</span>
+              <span id="density-label" class="control-val mono-readout">2</span>
+            </div>
+            <input id="density-slider" type="range" min="1" max="4" step="1" value="2" />
+            <div class="range-ticks"><span>Solo</span><span>Duet</span><span>Trio</span><span>Full</span></div>
+          </label>
+
+          <label class="toggle-item rail-toggle" for="pedal-toggle" title="Sustained deep tonic pedal drone">
+            <input id="pedal-toggle" type="checkbox" checked />
+            <span id="pedal-label">Rhine Pedal</span>
+          </label>
+
+          <div class="rail-divider" aria-hidden="true"></div>
+
+          <div class="control-item">
+            <div class="control-header">
+              <span>Quality</span>
+              <span id="quality-badge" class="control-val">Auto</span>
+            </div>
+            <select id="quality-select" class="select-input rail-select" aria-label="Audio Quality">
+              <option value="auto" selected>Auto</option>
+              <option value="full">Full (Desktop)</option>
+              <option value="eco">Eco (Mobile)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tab 3: Fine-Tune (Flow, Pacing & Harmony) -->
+        <div
+          id="panel-tune"
+          class="inspector-panel"
+          role="tabpanel"
+          aria-labelledby="tab-tune"
+          data-inspector-panel="tune"
+          hidden
+        >
+          <label class="control-item" for="drama-slider">
+            <div class="control-header">
+              <span>Atmosphere</span>
+              <span id="drama-label" class="control-val">Balanced</span>
+            </div>
+            <input id="drama-slider" type="range" min="0" max="100" value="42" />
+            <div class="range-ticks"><span>Pastoral</span><span>Heroic</span><span>Twilight</span></div>
+          </label>
+
+          <label class="control-item" for="tempo-slider">
+            <div class="control-header">
+              <span>Tempo</span>
+              <span id="tempo-label" class="control-val mono-readout">1.0×</span>
+            </div>
+            <input id="tempo-slider" type="range" min="0.55" max="1.45" step="0.05" value="1.0" />
+          </label>
+
+          <label class="control-item" for="dwell-slider" title="Average time a motif stays before crossfading to another">
+            <div class="control-header">
+              <span>Persistence</span>
+              <span id="dwell-label" class="control-val mono-readout">24s</span>
+            </div>
+            <input id="dwell-slider" type="range" min="6" max="90" step="2" value="24" />
+            <div class="range-ticks"><span>Brief</span><span>Flowing</span><span>Hypnotic</span></div>
+          </label>
+
+          <label class="control-item" for="variance-slider" title="How much motif stay-times vary — higher values let occasional motifs linger much longer">
+            <div class="control-header">
+              <span>Variation</span>
+              <span id="variance-label" class="control-val">Organic</span>
+            </div>
+            <input id="variance-slider" type="range" min="0" max="100" step="5" value="72" />
+            <div class="range-ticks"><span>Steady</span><span>Organic</span><span>Wild</span></div>
+          </label>
+
+          <div class="rail-divider" aria-hidden="true"></div>
+
+          <div class="control-item">
+            <div class="control-header">
+              <span>Mix</span>
+            </div>
+            <select id="mix-select" class="select-input rail-select" aria-label="Texture Depth Mix">
+              <option value="depth" selected>Depth (Murch)</option>
+              <option value="ensemble">Ensemble (Equal)</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <div class="control-header">
+              <span>Transitions</span>
+            </div>
+            <select id="transition-select" class="select-input rail-select" aria-label="Transition Style">
+              <option value="dovetail" selected>Wagnerian Pivot</option>
+              <option value="crossfade">Classic Crossfade</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <div class="control-header">
+              <span>Key Drift</span>
+            </div>
+            <select id="modulation-select" class="select-input rail-select" aria-label="Key Drift Mode">
+              <option value="wagnerian" selected>Wagnerian (3rds)</option>
+              <option value="fifths">Circle of 5ths</option>
+              <option value="locked">Locked Key</option>
+              <option value="native">Polytonal (Native)</option>
+            </select>
+          </div>
+        </div>
       </aside>
 
       <!-- Center: Interactive Leitmotif Constellation -->
       <section class="constellation-stage" aria-label="Interactive Leitmotif Constellation">
         <canvas id="constellation-canvas"></canvas>
 
-        <!-- Center Play Callout (fades cleanly once playing, remains accessible via bottom bar) -->
+        <!-- Center Play Callout (fades cleanly once playing, remains accessible via right rail) -->
         <div id="center-overlay" class="center-overlay">
           <button id="hero-play-btn" class="hero-play-btn" type="button">
             <span class="hero-play-icon" aria-hidden="true">▶</span>
@@ -151,25 +324,17 @@
         </div>
       </section>
 
-      <!-- Right Rail: Currently Playing Voices -->
-      <aside class="stage-rail rail-right voices-strip" aria-label="Currently Playing Motifs">
-        <div class="rail-heading">Now Playing</div>
-        <div id="active-slots" class="active-slots">
-          <div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif on the circle.</div>
-        </div>
-      </aside>
-    </main>
+      <!-- Right Rail: Live Perform Controls + Currently Playing Voices -->
+      <aside class="stage-rail rail-right voices-strip" aria-label="Perform and Currently Playing">
+        <div class="perform-section" aria-label="Live Performance Controls">
+          <div class="rail-heading">Perform</div>
 
-    <!-- Bottom Conducting Console (Option A: Two-Row Conducting Desk) -->
-    <footer class="conducting-bar">
-      <!-- Row 1: Perform + Instrumentation & Engine -->
-      <div class="desk-row desk-row-primary">
-        <div class="desk-cluster perform-cluster">
-          <div class="transport-group">
-            <button id="play-pause-btn" class="primary-btn" type="button" aria-label="Play or Pause">
-              <span id="play-pause-icon" aria-hidden="true">▶</span>
-              <span id="play-pause-text">Play</span>
-            </button>
+          <button id="play-pause-btn" class="primary-btn perform-play-btn" type="button" aria-label="Play or Pause">
+            <span id="play-pause-icon" aria-hidden="true">▶</span>
+            <span id="play-pause-text">Play</span>
+          </button>
+
+          <div class="perform-actions-row">
             <button id="next-transition-btn" class="secondary-btn" type="button" title="Trigger a Wagnerian pivot transition to a new motif now">
               Pivot
             </button>
@@ -186,121 +351,16 @@
           </label>
         </div>
 
-        <div class="desk-divider" aria-hidden="true"></div>
+        <div class="rail-divider" aria-hidden="true"></div>
 
-        <div class="desk-cluster engine-cluster">
-          <div class="control-item">
-            <div class="control-header">
-              <span>Instrumentation</span>
-            </div>
-            <select id="palette-select" class="select-input" aria-label="Instrumentation">
-              <option value="bayreuth" selected>Bayreuth Pit</option>
-              <option value="moog">Switched-On Wagner</option>
-              <option value="organ">Cathedral Organ</option>
-            </select>
-          </div>
-
-          <label class="control-item voices-item" for="density-slider">
-            <div class="control-header">
-              <span>Voices</span>
-              <span id="density-label" class="control-val mono-readout">2</span>
-            </div>
-            <input id="density-slider" type="range" min="1" max="4" step="1" value="2" />
-          </label>
-
-          <label class="toggle-item" for="pedal-toggle" title="Sustained deep tonic pedal drone">
-            <input id="pedal-toggle" type="checkbox" checked />
-            <span id="pedal-label">Rhine Pedal</span>
-          </label>
-
-          <div class="control-item quality-item">
-            <div class="control-header">
-              <span>Quality</span>
-              <span id="quality-badge" class="control-val">Auto</span>
-            </div>
-            <select id="quality-select" class="select-input" aria-label="Audio Quality">
-              <option value="auto" selected>Auto</option>
-              <option value="full">Full (Desktop)</option>
-              <option value="eco">Eco (Mobile)</option>
-            </select>
+        <div class="now-playing-section">
+          <div class="rail-heading">Now Playing</div>
+          <div id="active-slots" class="active-slots">
+            <div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif on the circle.</div>
           </div>
         </div>
-      </div>
-
-      <!-- Row 2: Flow & Character -->
-      <div class="desk-row desk-row-flow" aria-label="Flow and Character">
-        <span class="desk-group-label">Flow &amp; Character</span>
-
-        <div class="desk-cluster flow-cluster">
-          <label class="control-item" for="drama-slider">
-            <div class="control-header">
-              <span>Atmosphere</span>
-              <span id="drama-label" class="control-val">Balanced</span>
-            </div>
-            <input id="drama-slider" type="range" min="0" max="100" value="42" />
-            <div class="range-ticks"><span>Pastoral</span><span>Heroic</span><span>Twilight</span></div>
-          </label>
-
-          <label class="control-item tempo-item" for="tempo-slider">
-            <div class="control-header">
-              <span>Tempo</span>
-              <span id="tempo-label" class="control-val mono-readout">1.0×</span>
-            </div>
-            <input id="tempo-slider" type="range" min="0.55" max="1.45" step="0.05" value="1.0" />
-          </label>
-
-          <label class="control-item" for="dwell-slider" title="Average time a motif stays before crossfading to another">
-            <div class="control-header">
-              <span>Persistence</span>
-              <span id="dwell-label" class="control-val mono-readout">24s</span>
-            </div>
-            <input id="dwell-slider" type="range" min="6" max="90" step="2" value="24" />
-            <div class="range-ticks"><span>Brief</span><span>Flowing</span><span>Hypnotic</span></div>
-          </label>
-
-          <label class="control-item" for="variance-slider" title="How much motif stay-times vary — higher values let occasional motifs linger much longer">
-            <div class="control-header">
-              <span>Variation</span>
-              <span id="variance-label" class="control-val">Organic</span>
-            </div>
-            <input id="variance-slider" type="range" min="0" max="100" step="5" value="72" />
-            <div class="range-ticks"><span>Steady</span><span>Organic</span><span>Wild</span></div>
-          </label>
-
-          <div class="control-item">
-            <div class="control-header">
-              <span>Mix</span>
-            </div>
-            <select id="mix-select" class="select-input" aria-label="Texture Depth Mix">
-              <option value="depth" selected>Depth (Murch)</option>
-              <option value="ensemble">Ensemble (Equal)</option>
-            </select>
-          </div>
-
-          <div class="control-item">
-            <div class="control-header">
-              <span>Transitions</span>
-            </div>
-            <select id="transition-select" class="select-input" aria-label="Transition Style">
-              <option value="dovetail" selected>Wagnerian Pivot</option>
-              <option value="crossfade">Classic Crossfade</option>
-            </select>
-          </div>
-
-          <div class="control-item">
-            <div class="control-header">
-              <span>Key Drift</span>
-            </div>
-            <select id="modulation-select" class="select-input" aria-label="Key Drift Mode">
-              <option value="wagnerian" selected>Wagnerian (3rds)</option>
-              <option value="fifths">Circle of 5ths</option>
-              <option value="locked">Locked Key</option>
-              <option value="native">Polytonal (Native)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </footer>
+      </aside>
+    </main>
 
     <!-- Slide-over Motif Catalog Drawer -->
     <aside id="catalog-drawer" class="catalog-drawer" aria-hidden="true">
