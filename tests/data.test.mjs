@@ -125,11 +125,11 @@ test('About & Contact content and index.html modal hooks are well-formed', () =>
   assert.equal(link.label, 'spiderhats.com');
 });
 
-test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transition integrity checks', () => {
+test('all pluggable packs (ring, bach, mahler, stravinsky, tchaikovsky, impressionism) pass motif & transition integrity checks', () => {
   const indexPath = path.join(ROOT, 'public/data/packs/index.json');
   const packIndex = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
   const packIds = packIndex.map((p) => p.id);
-  for (const required of ['ring', 'bach', 'mahler', 'stravinsky']) {
+  for (const required of ['ring', 'bach', 'mahler', 'stravinsky', 'tchaikovsky', 'impressionism']) {
     assert.ok(packIds.includes(required), `packs/index.json missing ${required}`);
   }
 
@@ -218,6 +218,32 @@ test('all pluggable packs (ring, bach, mahler, stravinsky) pass motif & transiti
             byId.get(b).meterGroup,
             `Stravinsky co-occurrence should match meterGroup: ${a} vs ${b}`
           );
+        }
+      }
+    }
+    if (entry.id === 'tchaikovsky') {
+      assert.ok(packMotives.length >= 55, `Tchaikovsky pack should have >= 55 motifs, got ${packMotives.length}`);
+      assert.ok(seen.has('tchaik-nut-sugarplum'), 'Tchaikovsky pack should include Sugar Plum Fairy');
+      assert.ok(seen.has('tchaik-swan-theme'), 'Tchaikovsky pack should include Swan Theme');
+      assert.ok(seen.has('tchaik-beauty-waltz'), 'Tchaikovsky pack should include Garland Waltz');
+      const byId = new Map(packMotives.map((m) => [m.id, m]));
+      for (const [a, peers] of Object.entries(packTrans.cooccurrence || {})) {
+        for (const b of Object.keys(peers)) {
+          assert.equal(byId.get(a).meterGroup, byId.get(b).meterGroup, `Tchaikovsky co-occurrence meter mismatch: ${a} vs ${b}`);
+        }
+      }
+    }
+
+    if (entry.id === 'impressionism') {
+      assert.ok(packMotives.length >= 55, `Impressionism pack should have >= 55 motifs, got ${packMotives.length}`);
+      assert.ok(seen.has('deb-clair-de-lune'), 'Impressionism pack should include Clair de Lune');
+      assert.ok(seen.has('deb-cathedrale'), 'Impressionism pack should include Sunken Cathedral');
+      assert.ok(seen.has('rav-daphnis-daybreak'), 'Impressionism pack should include Daphnis Daybreak');
+      assert.ok(seen.has('rav-bolero-a'), 'Impressionism pack should include Boléro');
+      const byId = new Map(packMotives.map((m) => [m.id, m]));
+      for (const [a, peers] of Object.entries(packTrans.cooccurrence || {})) {
+        for (const b of Object.keys(peers)) {
+          assert.equal(byId.get(a).meterGroup, byId.get(b).meterGroup, `Impressionism co-occurrence meter mismatch: ${a} vs ${b}`);
         }
       }
     }

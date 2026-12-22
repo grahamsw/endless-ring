@@ -1,0 +1,105 @@
+{
+  "id": "tchaikovsky",
+  "title": "Endless Tchaikovsky",
+  "tagline": "Ballets, waltzes, and Russian symphonic drama—in perpetual motion",
+  "composer": "Pyotr Ilyich Tchaikovsky",
+  "benchmarkHours": 10,
+  "benchmarkLabel": "of the ballets & symphonies",
+  "pedalLabel": "Orchestral Pedal",
+  "initialPitch": 2,
+  "motivesUrl": "./data/packs/tchaikovsky/motives.json",
+  "transitionsUrl": "./data/packs/tchaikovsky/transitions.json",
+  "defaults": {
+    "palette": "bayreuth",
+    "pedalEnabled": false,
+    "modulationMode": "wagnerian",
+    "transitionStyle": "dovetail",
+    "mixMode": "depth",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "nutcracker",
+      "label": "The Nutcracker",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "swan",
+      "label": "Swan Lake",
+      "color": "#5b8c8e"
+    },
+    {
+      "id": "beauty",
+      "label": "Sleeping Beauty",
+      "color": "#9b7cb8"
+    },
+    {
+      "id": "symphonies",
+      "label": "Symphonies 4–6",
+      "color": "#a84239"
+    },
+    {
+      "id": "concertos",
+      "label": "Overtures & Concertos",
+      "color": "#c86d44"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Tchaikovsky Markov"
+    },
+    {
+      "id": "ballets",
+      "label": "The Three Ballets (30)"
+    },
+    {
+      "id": "nutcracker",
+      "label": "The Nutcracker"
+    },
+    {
+      "id": "waltzes",
+      "label": "Imperial Waltzes & Dances"
+    },
+    {
+      "id": "symphonies",
+      "label": "Symphonies & Overtures"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "tchaik-nut-sugarplum",
+      "tchaik-swan-theme",
+      "tchaik-beauty-waltz",
+      "tchaik-rj-love",
+      "tchaik-serenade-waltz"
+    ],
+    "ballets": [
+      "tchaik-nut-sugarplum",
+      "tchaik-swan-theme",
+      "tchaik-beauty-lilac",
+      "tchaik-beauty-panorama"
+    ],
+    "nutcracker": [
+      "tchaik-nut-overture",
+      "tchaik-nut-sugarplum",
+      "tchaik-nut-flowers"
+    ],
+    "waltzes": [
+      "tchaik-nut-flowers",
+      "tchaik-swan-waltz",
+      "tchaik-beauty-waltz",
+      "tchaik-serenade-waltz"
+    ],
+    "symphonies": [
+      "tchaik-sym5-horn",
+      "tchaik-rj-love",
+      "tchaik-pc1-opening",
+      "tchaik-sym6-love"
+    ]
+  }
+}
