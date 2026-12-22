@@ -954,6 +954,36 @@ async function boot() {
     });
   }
 
+  // Left Rail tabbed inspector (Themes · Sound · Fine-Tune)
+  const inspectorTabs = Array.from(document.querySelectorAll('[data-inspector-tab]'));
+  const inspectorPanels = Array.from(document.querySelectorAll('[data-inspector-panel]'));
+  if (inspectorTabs.length > 0 && inspectorPanels.length > 0) {
+    const activateTab = (tabId, { focus = false } = {}) => {
+      for (const tab of inspectorTabs) {
+        const active = tab.dataset.inspectorTab === tabId;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      }
+      for (const panel of inspectorPanels) {
+        panel.hidden = panel.dataset.inspectorPanel !== tabId;
+      }
+    };
+
+    inspectorTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab.dataset.inspectorTab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = inspectorTabs[(idx + dir + inspectorTabs.length) % inspectorTabs.length];
+          activateTab(next.dataset.inspectorTab, { focus: true });
+        }
+      });
+    });
+  }
+
   // Initial render
   renderState(engine.getSnapshot());
 }
