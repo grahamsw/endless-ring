@@ -18,5 +18,15 @@
     "id": "stravinsky",
     "name": "Stravinsky · Psalms, Ballets & Apollo (60)",
     "path": "./data/packs/stravinsky/pack.json"
+  },
+  {
+    "id": "tchaikovsky",
+    "name": "Tchaikovsky · Ballets & Symphonies (56)",
+    "path": "./data/packs/tchaikovsky/pack.json"
+  },
+  {
+    "id": "impressionism",
+    "name": "Debussy & Ravel · Impressionism (56)",
+    "path": "./data/packs/impressionism/pack.json"
   }
 ]

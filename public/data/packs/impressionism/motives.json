@@ -1,0 +1,6408 @@
+[
+  {
+    "id": "deb-faune-flute",
+    "exNumber": "Faune I",
+    "name": "Afternoon of a Faun (Flute Solo)",
+    "opera": "Prélude à l'après-midi d'un faune",
+    "family": "debussy_orch",
+    "mood": 0.2,
+    "defaultInstrument": "woodwinds",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 56,
+    "timeSignature": [
+      9,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      67,
+      73
+    ],
+    "description": "The languid chromatic C♯–G tritone flute arabesque that launched modern music.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 1.83,
+            "midi": [
+              70
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 2.16,
+            "midi": [
+              71
+            ],
+            "dur": 0.34
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 2.83,
+            "midi": [
+              68
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 3.16,
+            "midi": [
+              67
+            ],
+            "dur": 0.34
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "deb-faune-harp",
+    "exNumber": "Faune II",
+    "name": "Faun: Sunlit Harp Glissando",
+    "opera": "Prélude à l'après-midi d'un faune",
+    "family": "debussy_orch",
+    "mood": 0.16,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 58,
+    "timeSignature": [
+      9,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      40,
+      71
+    ],
+    "description": "Warm, shimmering harp and horn wash answering the solo flute.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              56
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.83
+  },
+  {
+    "id": "deb-faune-swell",
+    "exNumber": "Faune III",
+    "name": "Faun: D♭ Major Summer Swell",
+    "opera": "Prélude à l'après-midi d'un faune",
+    "family": "debussy_orch",
+    "mood": 0.28,
+    "defaultInstrument": "strings",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 60,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Lush, glowing D♭-major woodwind and string ecstasy at the heart of the poem.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              68
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56,
+              65
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49,
+              58
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "deb-mer-dawn",
+    "exNumber": "La Mer I",
+    "name": "La Mer: From Dawn to Noon on the Sea",
+    "opera": "La Mer",
+    "family": "debussy_orch",
+    "mood": 0.24,
+    "defaultInstrument": "strings",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 56,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      37,
+      68
+    ],
+    "description": "Slowly brightening ocean swell rising from deep basses through pentatonic winds.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              56
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              58
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              63
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 10.5,
+            "midi": [
+              65
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              37,
+              44
+            ],
+            "dur": 6.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 6.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 0.83
+  },
+  {
+    "id": "deb-mer-waves",
+    "exNumber": "La Mer II",
+    "name": "La Mer: Play of the Waves",
+    "opera": "La Mer",
+    "family": "debussy_orch",
+    "mood": 0.46,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 114,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      49,
+      76
+    ],
+    "description": "Sparkling, cresting harp and flute spray dancing across sunlit swells.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              49,
+              56
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "deb-mer-wind",
+    "exNumber": "La Mer III",
+    "name": "La Mer: Dialogue of Wind and Sea",
+    "opera": "La Mer",
+    "family": "debussy_orch",
+    "mood": 0.76,
+    "defaultInstrument": "brass",
+    "key": "C# minor",
+    "transpose": 1,
+    "bpm": 96,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      49,
+      69
+    ],
+    "description": "Surging brass sea-chorale cresting over roaring low-string breakers.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56,
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              51,
+              57,
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              59,
+              68
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              54,
+              61,
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              52,
+              59,
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              49,
+              56,
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 0.75
+  },
+  {
+    "id": "deb-nuages",
+    "exNumber": "Noct. I",
+    "name": "Nuages (Drifting Clouds)",
+    "opera": "Nocturnes",
+    "family": "debussy_orch",
+    "mood": 0.18,
+    "defaultInstrument": "woodwinds",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 52,
+    "timeSignature": [
+      6,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      54,
+      66
+    ],
+    "description": "Grey parallel-fifth clouds drifting beneath a solitary English-horn sigh.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              59,
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              59,
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              54,
+              61
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              59,
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "deb-fetes",
+    "exNumber": "Noct. II",
+    "name": "Fêtes (Distant Procession)",
+    "opera": "Nocturnes",
+    "family": "debussy_orch",
+    "mood": 0.66,
+    "defaultInstrument": "brass",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 126,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      48,
+      77
+    ],
+    "description": "Distant muted trumpets marching out of a glittering nocturnal festival.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 2.17
+  },
+  {
+    "id": "deb-sirenes",
+    "exNumber": "Noct. III",
+    "name": "Sirènes (Moonlit Sea)",
+    "opera": "Nocturnes",
+    "family": "debussy_orch",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "B major",
+    "transpose": 11,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      71
+    ],
+    "description": "Wordless, hypnotic siren call undulating over moonlit waves.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47,
+              54,
+              63
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40,
+              47,
+              56
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.12
+  },
+  {
+    "id": "deb-pelleas-forest",
+    "exNumber": "Pell. I",
+    "name": "Pelléas: The Forest",
+    "opera": "Pelléas et Mélisande",
+    "family": "debussy_orch",
+    "mood": 0.34,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 52,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      45,
+      65
+    ],
+    "description": "Ancient, modal Dorian forest chords opening Debussy's only completed opera.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48,
+              55,
+              60
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45,
+              52,
+              60
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "deb-pelleas-melisande",
+    "exNumber": "Pell. II",
+    "name": "Mélisande's Motif",
+    "opera": "Pelléas et Mélisande",
+    "family": "debussy_orch",
+    "mood": 0.2,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      71
+    ],
+    "description": "Fragile, haunting oboe sigh characterizing the mysterious Mélisande.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              62
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.12
+  },
+  {
+    "id": "deb-pelleas-golaud",
+    "exNumber": "Pell. III",
+    "name": "Golaud's Shadow",
+    "opera": "Pelléas et Mélisande",
+    "family": "debussy_orch",
+    "mood": 0.68,
+    "defaultInstrument": "brass",
+    "key": "C minor",
+    "transpose": 0,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      32,
+      56
+    ],
+    "description": "Brooding low-horn and cello motif of Golaud's darkened jealousy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              56
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              54
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              36,
+              43
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              32,
+              39
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.12
+  },
+  {
+    "id": "deb-iberia",
+    "exNumber": "Ibéria",
+    "name": "Ibéria: Parfums de la nuit",
+    "opera": "Images pour orchestre",
+    "family": "debussy_orch",
+    "mood": 0.26,
+    "defaultInstrument": "woodwinds",
+    "key": "F# major",
+    "transpose": 6,
+    "bpm": 62,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      42,
+      74
+    ],
+    "description": "Sultry Andalusian night fragrance drifting over distant chimes.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "deb-danse-sacree",
+    "exNumber": "Danse",
+    "name": "Danse Sacrée (Harp & Strings)",
+    "opera": "Danses sacrée et profane",
+    "family": "debussy_orch",
+    "mood": 0.28,
+    "defaultInstrument": "harp",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 64,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      48,
+      67
+    ],
+    "description": "Ceremonial modal harp dance floating through antique Dorian harmonies.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              48,
+              55,
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              52,
+              59,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 0.83
+  },
+  {
+    "id": "deb-clair-de-lune",
+    "exNumber": "Berg. III",
+    "name": "Clair de Lune",
+    "opera": "Suite bergamasque",
+    "family": "debussy_piano",
+    "mood": 0.14,
+    "defaultInstrument": "harp",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 52,
+    "timeSignature": [
+      9,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 9.5,
+    "pitchRange": [
+      42,
+      80
+    ],
+    "description": "Silver moonlight descending in luminous thirds over a velvet D♭-major night.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 1.0,
+            "midi": [
+              77,
+              80
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              73,
+              77
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72,
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              73,
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              72,
+              75
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              70,
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              72,
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              70,
+              73
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              53
+            ],
+            "dur": 4.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              42,
+              51
+            ],
+            "dur": 4.5
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 1.05
+  },
+  {
+    "id": "deb-arabesque1",
+    "exNumber": "Arab. I",
+    "name": "Arabesque No. 1",
+    "opera": "Deux Arabesques",
+    "family": "debussy_piano",
+    "mood": 0.18,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 76,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      45,
+      76
+    ],
+    "description": "Flowing triplet ribbons arching gracefully over warm E-major chords.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 0.33,
+            "midi": [
+              68
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 0.66,
+            "midi": [
+              71
+            ],
+            "dur": 0.34
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 1.33,
+            "midi": [
+              73
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 1.66,
+            "midi": [
+              71
+            ],
+            "dur": 0.34
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 2.33,
+            "midi": [
+              69
+            ],
+            "dur": 0.33
+          },
+          {
+            "beat": 2.66,
+            "midi": [
+              66
+            ],
+            "dur": 0.34
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 2.8
+  },
+  {
+    "id": "deb-reverie",
+    "exNumber": "Rêv.",
+    "name": "Rêverie",
+    "opera": "Rêverie",
+    "family": "debussy_piano",
+    "mood": 0.16,
+    "defaultInstrument": "strings",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 60,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      72
+    ],
+    "description": "Gently swaying dream melody rocking over open-fifth F-major arpeggios.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              53
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 2.12
+  },
+  {
+    "id": "deb-cathedrale",
+    "exNumber": "Prél. I.10",
+    "name": "La Cathédrale Engloutie (Sunken Cathedral)",
+    "opera": "Préludes Book I",
+    "family": "debussy_piano",
+    "mood": 0.3,
+    "defaultInstrument": "brass",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 50,
+    "timeSignature": [
+      6,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      43,
+      67
+    ],
+    "description": "Massive parallel organum fifths rising slowly out of the Breton sea mist.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43,
+              50,
+              55,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45,
+              52,
+              57,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              47,
+              54,
+              59,
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48,
+              55,
+              60,
+              67
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              43,
+              50,
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 0.42
+  },
+  {
+    "id": "deb-voiles",
+    "exNumber": "Prél. I.2",
+    "name": "Voiles (Whole-Tone Sails)",
+    "opera": "Préludes Book I",
+    "family": "debussy_piano",
+    "mood": 0.22,
+    "defaultInstrument": "woodwinds",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 58,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      34,
+      72
+    ],
+    "description": "Weightless whole-tone thirds drifting lazily over a low B♭ pedal.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68,
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              66,
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              64,
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              62,
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              60,
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              62,
+              66
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              34
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              34
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "deb-fille",
+    "exNumber": "Prél. I.8",
+    "name": "La Fille aux Cheveux de Lin",
+    "opera": "Préludes Book I",
+    "family": "debussy_piano",
+    "mood": 0.16,
+    "defaultInstrument": "woodwinds",
+    "key": "Gb major",
+    "transpose": 6,
+    "bpm": 58,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      51,
+      75
+    ],
+    "description": "Pure pentatonic innocence—the Girl with the Flaxen Hair.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54,
+              61
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "deb-neige",
+    "exNumber": "Prél. I.6",
+    "name": "Des Pas sur la Neige (Footsteps in Snow)",
+    "opera": "Préludes Book I",
+    "family": "debussy_piano",
+    "mood": 0.38,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 48,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      69
+    ],
+    "description": "Sparse, halting two-note ostinato leaving lonely footprints across white silence.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              43
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.12
+  },
+  {
+    "id": "deb-vent-ouest",
+    "exNumber": "Prél. I.7",
+    "name": "Ce qu'a vu le Vent d'Ouest",
+    "opera": "Préludes Book I",
+    "family": "debussy_piano",
+    "mood": 0.84,
+    "defaultInstrument": "brass",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 124,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      68
+    ],
+    "description": "Tempestuous Atlantic gusts whipping up thunderous whole-tone chords.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42,
+              49,
+              54,
+              58,
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              42,
+              49,
+              55,
+              60,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49,
+              54
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 0.62
+  },
+  {
+    "id": "deb-reflets",
+    "exNumber": "Img. I.1",
+    "name": "Reflets dans l'Eau",
+    "opera": "Images Book I",
+    "family": "debussy_piano",
+    "mood": 0.18,
+    "defaultInstrument": "harp",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Three-note bell motif shimmering across rippling water reflections.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              68
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 1.12
+  },
+  {
+    "id": "deb-pagodes",
+    "exNumber": "Est. I",
+    "name": "Pagodes (Javanese Gamelan)",
+    "opera": "Estampes",
+    "family": "debussy_piano",
+    "mood": 0.24,
+    "defaultInstrument": "harp",
+    "key": "B major",
+    "transpose": 11,
+    "bpm": 68,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      75
+    ],
+    "description": "Pentatonic gong resonances inspired by the Javanese gamelan at the 1889 Paris Exposition.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              35,
+              42
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              35,
+              42,
+              49
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.38
+  },
+  {
+    "id": "deb-jardins",
+    "exNumber": "Est. III",
+    "name": "Jardins sous la Pluie",
+    "opera": "Estampes",
+    "family": "debussy_piano",
+    "mood": 0.58,
+    "defaultInstrument": "harp",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 132,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      47,
+      76
+    ],
+    "description": "Pattering raindrops sparkling over French nursery tunes.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              66
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              47
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 4.0
+  },
+  {
+    "id": "deb-isle-joyeuse",
+    "exNumber": "L'Isle",
+    "name": "L'Isle Joyeuse (Exuberant Trill)",
+    "opera": "L'Isle joyeuse",
+    "family": "debussy_piano",
+    "mood": 0.68,
+    "defaultInstrument": "brass",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 122,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      81
+    ],
+    "description": "Lydian island sunshine bursting into a triumphant A-major fanfare.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              81
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.62
+  },
+  {
+    "id": "deb-cakewalk",
+    "exNumber": "Child. VI",
+    "name": "Golliwogg's Cakewalk",
+    "opera": "Children's Corner",
+    "family": "debussy_piano",
+    "mood": 0.56,
+    "defaultInstrument": "woodwinds",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 116,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      44,
+      72
+    ],
+    "description": "Witty ragtime syncopation winking playfully at Wagner's Tristan chord.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              44
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 4.0
+  },
+  {
+    "id": "deb-shepherd",
+    "exNumber": "Child. V",
+    "name": "The Little Shepherd",
+    "opera": "Children's Corner",
+    "family": "debussy_piano",
+    "mood": 0.2,
+    "defaultInstrument": "woodwinds",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 60,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      64,
+      76
+    ],
+    "description": "Pastoral piping reed solo echoing across a quiet afternoon hill.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "deb-syrinx",
+    "exNumber": "Syrinx",
+    "name": "Syrinx (Solo Flute)",
+    "opera": "Syrinx",
+    "family": "debussy_piano",
+    "mood": 0.22,
+    "defaultInstrument": "woodwinds",
+    "key": "Bb minor",
+    "transpose": 10,
+    "bpm": 54,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      61,
+      71
+    ],
+    "description": "Pan's haunting, unaccompanied solo flute lament curving through twilight.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "inner",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "deb-quartet",
+    "exNumber": "Op. 10",
+    "name": "Debussy String Quartet Motto",
+    "opera": "String Quartet in G minor",
+    "family": "debussy_piano",
+    "mood": 0.64,
+    "defaultInstrument": "strings",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 118,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      68
+    ],
+    "description": "Incisive Phrygian cyclic motto driving all four movements of the Quartet.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "debussy",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "rav-daphnis-daybreak",
+    "exNumber": "Daph. I",
+    "name": "Daphnis et Chloé: Lever du Jour (Daybreak)",
+    "opera": "Daphnis et Chloé",
+    "family": "ravel_orch",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 58,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      38,
+      71
+    ],
+    "description": "Golden Mediterranean sunrise rising from low murmuring ripples into ecstatic strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              38
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              38
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              38
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 2.44
+  },
+  {
+    "id": "rav-daphnis-pantomime",
+    "exNumber": "Daph. II",
+    "name": "Daphnis: Pan & Syrinx Flute",
+    "opera": "Daphnis et Chloé",
+    "family": "ravel_orch",
+    "mood": 0.26,
+    "defaultInstrument": "woodwinds",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 64,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      47,
+      76
+    ],
+    "description": "Spinning, sunlit solo flute melody weaving over hushed string harmonies.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54,
+              61
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "rav-daphnis-bacchanale",
+    "exNumber": "Daph. III",
+    "name": "Daphnis: Danse Générale",
+    "opera": "Daphnis et Chloé",
+    "family": "ravel_orch",
+    "mood": 0.88,
+    "defaultInstrument": "brass",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 136,
+    "timeSignature": [
+      5,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 10.0,
+    "pitchRange": [
+      40,
+      81
+    ],
+    "description": "Intoxicating, whirling 5/4 Bacchanale exploding in radiant Mediterranean brass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              81
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              40
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              45
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              40
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "rav-pavane",
+    "exNumber": "Pavane",
+    "name": "Pavane pour une Infante Défunte",
+    "opera": "Pavane pour une infante défunte",
+    "family": "ravel_orch",
+    "mood": 0.2,
+    "defaultInstrument": "brass",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      74
+    ],
+    "description": "Noble, bittersweet French horn elegy evoking a Renaissance court dance.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 1.75
+  },
+  {
+    "id": "rav-bolero-a",
+    "exNumber": "Boléro A",
+    "name": "Boléro: Theme A (Flute)",
+    "opera": "Boléro",
+    "family": "ravel_orch",
+    "mood": 0.44,
+    "defaultInstrument": "woodwinds",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 72,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "The hypnotic white-key Spanish melody spinning inexorably over a steady C pedal.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 2.83
+  },
+  {
+    "id": "rav-bolero-b",
+    "exNumber": "Boléro B",
+    "name": "Boléro: Theme B (Phrygian Sigh)",
+    "opera": "Boléro",
+    "family": "ravel_orch",
+    "mood": 0.58,
+    "defaultInstrument": "brass",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 72,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      70
+    ],
+    "description": "The sultry, flattened-second counter-theme winding down toward the bass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 2.33
+  },
+  {
+    "id": "rav-la-valse",
+    "exNumber": "La Valse",
+    "name": "La Valse (Whirling Shadow)",
+    "opera": "La Valse",
+    "family": "ravel_orch",
+    "mood": 0.72,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 132,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      38,
+      78
+    ],
+    "description": "Swirling, feverish Viennese waltz emerging from dark orchestral mist.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              45,
+              54
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              38
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 1.56
+  },
+  {
+    "id": "rav-mother-pavane",
+    "exNumber": "Mère I",
+    "name": "Mother Goose: Pavane of Sleeping Beauty",
+    "opera": "Ma mère l'Oye",
+    "family": "ravel_orch",
+    "mood": 0.14,
+    "defaultInstrument": "woodwinds",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 52,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      69
+    ],
+    "description": "Twenty bars of pure modal flute-and-horn perfection.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41,
+              48
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "rav-mother-pagodas",
+    "exNumber": "Mère III",
+    "name": "Empress of the Pagodas",
+    "opera": "Ma mère l'Oye",
+    "family": "ravel_orch",
+    "mood": 0.4,
+    "defaultInstrument": "harp",
+    "key": "F# major",
+    "transpose": 6,
+    "bpm": 122,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      54,
+      78
+    ],
+    "description": "Glittering black-key pentatonic porcelain bells and celesta.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54,
+              61
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              56,
+              63
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 2.25
+  },
+  {
+    "id": "rav-mother-garden",
+    "exNumber": "Mère V",
+    "name": "Le Jardin Féerique (The Fairy Garden)",
+    "opera": "Ma mère l'Oye",
+    "family": "ravel_orch",
+    "mood": 0.16,
+    "defaultInstrument": "strings",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 54,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      48,
+      76
+    ],
+    "description": "Radiant, slowly blooming C-major string hymnal crowned with celesta and harp.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48,
+              55,
+              64
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              52,
+              59,
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              53,
+              60,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55,
+              62,
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              60,
+              67,
+              76
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 0.67
+  },
+  {
+    "id": "rav-rapsodie-nuit",
+    "exNumber": "Raps. I",
+    "name": "Rapsodie Espagnole: Prélude à la Nuit",
+    "opera": "Rapsodie espagnole",
+    "family": "ravel_orch",
+    "mood": 0.28,
+    "defaultInstrument": "strings",
+    "key": "A minor",
+    "transpose": 9,
+    "bpm": 56,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      45,
+      65
+    ],
+    "description": "Hypnotic four-note descending night motif (F–E–D–C♯) drifting through warm Spanish twilight.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              64
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              61
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              64
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 5.25,
+            "midi": [
+              61
+            ],
+            "dur": 0.75
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "rav-habanera",
+    "exNumber": "Raps. III",
+    "name": "Ravel: Habanera",
+    "opera": "Rapsodie espagnole",
+    "family": "ravel_orch",
+    "mood": 0.42,
+    "defaultInstrument": "woodwinds",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 68,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      49,
+      62
+    ],
+    "description": "Languorous swaying Spanish dance over a pulsing C♯ pedal.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              61
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              56
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              54
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              56
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              56
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              49
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              56
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              49
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 3.5
+  },
+  {
+    "id": "rav-alborada",
+    "exNumber": "Albor.",
+    "name": "Alborada del Gracioso",
+    "opera": "Miroirs (Orchestrated)",
+    "family": "ravel_orch",
+    "mood": 0.68,
+    "defaultInstrument": "harp",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 128,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      50,
+      69
+    ],
+    "description": "Strumming Spanish guitar bursts and crisp jester fanfares.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              52,
+              58,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50,
+              57,
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              62
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "rav-intro-allegro",
+    "exNumber": "Intro.",
+    "name": "Introduction & Allegro (Harp Septet)",
+    "opera": "Introduction and Allegro",
+    "family": "ravel_orch",
+    "mood": 0.24,
+    "defaultInstrument": "harp",
+    "key": "Gb major",
+    "transpose": 6,
+    "bpm": 66,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      39,
+      80
+    ],
+    "description": "Luminous flute-and-clarinet thirds floating over liquid harp arpeggios.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73,
+              77
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75,
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              77,
+              80
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              75,
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73,
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70,
+              73
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              54
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              39
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              58
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 2.25
+  },
+  {
+    "id": "rav-jeux-deau",
+    "exNumber": "Jeux",
+    "name": "Jeux d'Eau (Fountains)",
+    "opera": "Jeux d'eau",
+    "family": "ravel_piano",
+    "mood": 0.22,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 86,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      45,
+      80
+    ],
+    "description": "Sparkling major-seventh water jets inspired by the laughing river god.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              75
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              75
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              80
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 3.75
+  },
+  {
+    "id": "rav-ondine",
+    "exNumber": "Gasp. I",
+    "name": "Ondine (Water Sprite)",
+    "opera": "Gaspard de la nuit",
+    "family": "ravel_piano",
+    "mood": 0.24,
+    "defaultInstrument": "harp",
+    "key": "C# major",
+    "transpose": 1,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Shimmering C♯-major mist beneath Ondine's seductive crystalline song.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              73
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56,
+              65
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49,
+              58
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "rav-gibet",
+    "exNumber": "Gasp. II",
+    "name": "Le Gibet (Tolling B♭ Bell)",
+    "opera": "Gaspard de la nuit",
+    "family": "ravel_piano",
+    "mood": 0.62,
+    "defaultInstrument": "harp",
+    "key": "Eb minor",
+    "transpose": 3,
+    "bpm": 48,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      39,
+      70
+    ],
+    "description": "A single relentless B♭ bell tolling across eerie crimson twilight chords.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.5,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              39,
+              46,
+              54,
+              61
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              47,
+              51,
+              56
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "rav-tombeau-prelude",
+    "exNumber": "Tomb. I",
+    "name": "Le Tombeau de Couperin: Prélude",
+    "opera": "Le Tombeau de Couperin",
+    "family": "ravel_piano",
+    "mood": 0.34,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 116,
+    "timeSignature": [
+      12,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      45,
+      74
+    ],
+    "description": "Quicksilver, bittersweet oboe-and-piano Baroque filigree in E minor.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "rav-tombeau-forlane",
+    "exNumber": "Tomb. III",
+    "name": "Le Tombeau: Forlane",
+    "opera": "Le Tombeau de Couperin",
+    "family": "ravel_piano",
+    "mood": 0.4,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 96,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      48,
+      76
+    ],
+    "description": "Wry, jaunty Venetian dance colored with luminous major-seventh spice.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "rav-tombeau-menuet",
+    "exNumber": "Tomb. V",
+    "name": "Le Tombeau: Menuet",
+    "opera": "Le Tombeau de Couperin",
+    "family": "ravel_piano",
+    "mood": 0.22,
+    "defaultInstrument": "woodwinds",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 84,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      50,
+      79
+    ],
+    "description": "Poised, tender baroque minuet with a heartbreakingly pure oboe line.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "rav-tombeau-rigaudon",
+    "exNumber": "Tomb. IV",
+    "name": "Le Tombeau: Rigaudon",
+    "opera": "Le Tombeau de Couperin",
+    "family": "ravel_piano",
+    "mood": 0.58,
+    "defaultInstrument": "brass",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 126,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      43,
+      72
+    ],
+    "description": "Crisp, sunlit Provençal dance snapping with neoclassical joy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60,
+              64,
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 2.5
+  },
+  {
+    "id": "rav-sonatine",
+    "exNumber": "Sonat.",
+    "name": "Ravel Sonatine (Modéré)",
+    "opera": "Sonatine",
+    "family": "ravel_piano",
+    "mood": 0.26,
+    "defaultInstrument": "strings",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 84,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      49,
+      73
+    ],
+    "description": "Crystalline, falling fourths opening Ravel's jewel-like Sonatine.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              49
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              49
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 2.75
+  },
+  {
+    "id": "rav-barque",
+    "exNumber": "Mir. III",
+    "name": "Une Barque sur l'Océan",
+    "opera": "Miroirs",
+    "family": "ravel_piano",
+    "mood": 0.2,
+    "defaultInstrument": "harp",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 62,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      40,
+      73
+    ],
+    "description": "A solitary sailboat rising and dipping across vast, glowing ocean swells.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              64
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              47
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              56
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              56
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              47
+            ],
+            "dur": 0.5
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 3.0
+  },
+  {
+    "id": "rav-noctuelles",
+    "exNumber": "Mir. I",
+    "name": "Noctuelles (Night Moths)",
+    "opera": "Miroirs",
+    "family": "ravel_piano",
+    "mood": 0.44,
+    "defaultInstrument": "woodwinds",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 116,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      49,
+      73
+    ],
+    "description": "Fluttering chromatic moths darting through a warm summer dark.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "rav-valses-nobles",
+    "exNumber": "Valses",
+    "name": "Valses Nobles et Sentimentales",
+    "opera": "Valses nobles et sentimentales",
+    "family": "ravel_piano",
+    "mood": 0.48,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 122,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      50,
+      69
+    ],
+    "description": "Pungent, bitonal Schubertian waltz chords shimmering with Parisian chic.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55,
+              59,
+              62,
+              66,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55,
+              59,
+              62,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57,
+              61,
+              64,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50,
+              57,
+              66
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "outer",
+    "rhythmicDensity": 0.67
+  },
+  {
+    "id": "rav-quartet",
+    "exNumber": "Quartet",
+    "name": "Ravel String Quartet in F (Opening)",
+    "opera": "String Quartet in F major",
+    "family": "ravel_piano",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 78,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      48,
+      72
+    ],
+    "description": "Glowing, tender opening violin melody floating over warm contrapuntal strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53,
+              60
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "ravel",
+    "ring": "inner",
+    "rhythmicDensity": 1.38
+  }
+]

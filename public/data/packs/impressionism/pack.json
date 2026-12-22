@@ -1,0 +1,101 @@
+{
+  "id": "impressionism",
+  "title": "Endless Impressionism",
+  "tagline": "Debussy & Ravel—moonlight, waves, and shimmering chords without end",
+  "composer": "Debussy & Ravel",
+  "benchmarkHours": 8,
+  "benchmarkLabel": "of Debussy & Ravel",
+  "pedalLabel": "Sea & Bell Pedal",
+  "initialPitch": 1,
+  "motivesUrl": "./data/packs/impressionism/motives.json",
+  "transitionsUrl": "./data/packs/impressionism/transitions.json",
+  "defaults": {
+    "palette": "bayreuth",
+    "pedalEnabled": true,
+    "modulationMode": "wagnerian",
+    "transitionStyle": "dovetail",
+    "mixMode": "depth",
+    "journeyMode": "markov"
+  },
+  "families": [
+    {
+      "id": "debussy_orch",
+      "label": "Debussy Orchestral",
+      "color": "#5b8c8e"
+    },
+    {
+      "id": "debussy_piano",
+      "label": "Debussy Piano & Flute",
+      "color": "#789c68"
+    },
+    {
+      "id": "ravel_orch",
+      "label": "Ravel Orchestral & Ballet",
+      "color": "#d4a84f"
+    },
+    {
+      "id": "ravel_piano",
+      "label": "Ravel Piano & Quartet",
+      "color": "#9b7cb8"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "markov",
+      "label": "Full Debussy & Ravel"
+    },
+    {
+      "id": "debussy",
+      "label": "Debussy Only (30)"
+    },
+    {
+      "id": "ravel",
+      "label": "Ravel Only (26)"
+    },
+    {
+      "id": "water",
+      "label": "Water, Sea & Moonlight"
+    },
+    {
+      "id": "dances",
+      "label": "Waltzes, Boléro & Dances"
+    },
+    {
+      "id": "free",
+      "label": "Free Atmosphere"
+    }
+  ],
+  "openers": {
+    "default": [
+      "deb-clair-de-lune",
+      "deb-faune-flute",
+      "rav-daphnis-daybreak",
+      "rav-pavane",
+      "deb-cathedrale"
+    ],
+    "debussy": [
+      "deb-clair-de-lune",
+      "deb-faune-flute",
+      "deb-mer-dawn",
+      "deb-cathedrale"
+    ],
+    "ravel": [
+      "rav-daphnis-daybreak",
+      "rav-pavane",
+      "rav-mother-pavane",
+      "rav-jeux-deau"
+    ],
+    "water": [
+      "deb-clair-de-lune",
+      "deb-mer-dawn",
+      "deb-reflets",
+      "rav-barque",
+      "rav-jeux-deau"
+    ],
+    "dances": [
+      "rav-bolero-a",
+      "rav-la-valse",
+      "rav-tombeau-menuet"
+    ]
+  }
+}

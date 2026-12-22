@@ -1,0 +1,7215 @@
+[
+  {
+    "id": "tchaik-nut-overture",
+    "exNumber": "Nut. I",
+    "name": "Miniature Overture",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.28,
+    "defaultInstrument": "strings",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 124,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      65,
+      82
+    ],
+    "description": "Feather-light, bass-free twinkling overture for violins, flutes, and triangle.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              82
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 3.0
+  },
+  {
+    "id": "tchaik-nut-march",
+    "exNumber": "Nut. II",
+    "name": "March of the Toy Soldiers",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.48,
+    "defaultInstrument": "brass",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 120,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      50,
+      71
+    ],
+    "description": "Crisp dotted-rhythm brass and clarinet fanfare around the Christmas tree.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 4.75,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 2.25
+  },
+  {
+    "id": "tchaik-nut-sugarplum",
+    "exNumber": "Nut. III",
+    "name": "Dance of the Sugar Plum Fairy",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.34,
+    "defaultInstrument": "harp",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 76,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      47,
+      79
+    ],
+    "description": "Glistening celesta droplets over stealthy pizzicato strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.25,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              47
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 4.0
+  },
+  {
+    "id": "tchaik-nut-trepak",
+    "exNumber": "Nut. IV",
+    "name": "Russian Dance (Trepak)",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.72,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 136,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "Whirling, stomping Cossack dance exploding with tambourine energy.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              62
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              71
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 4.5
+  },
+  {
+    "id": "tchaik-nut-arabian",
+    "exNumber": "Nut. V",
+    "name": "Arabian Dance (Coffee)",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.26,
+    "defaultInstrument": "woodwinds",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 66,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      75
+    ],
+    "description": "Hypnotic sinuous clarinet-and-violin chant floating over a soft open-fifth drone.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "tchaik-nut-chinese",
+    "exNumber": "Nut. VI",
+    "name": "Chinese Dance (Tea)",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.38,
+    "defaultInstrument": "woodwinds",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 126,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      46,
+      84
+    ],
+    "description": "Chirping piccolo & flute runs perched over a bouncy bassoon ostinato.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              81
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              82
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              84
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              82
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 4.25
+  },
+  {
+    "id": "tchaik-nut-mirlitons",
+    "exNumber": "Nut. VII",
+    "name": "Dance of the Reed Flutes",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.32,
+    "defaultInstrument": "woodwinds",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 106,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      45,
+      81
+    ],
+    "description": "Three flutes trading crisp, staccato baroque-tinged arabesques.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              79
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              78
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 4.25
+  },
+  {
+    "id": "tchaik-nut-snowflakes",
+    "exNumber": "Nut. VIII",
+    "name": "Waltz of the Snowflakes",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.36,
+    "defaultInstrument": "strings",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 132,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      45,
+      79
+    ],
+    "description": "Swirling wintry waltz swept upward by wordless chorus and harp.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              52,
+              60
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.56
+  },
+  {
+    "id": "tchaik-nut-flowers",
+    "exNumber": "Nut. IX",
+    "name": "Waltz of the Flowers",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.3,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 126,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      45,
+      76
+    ],
+    "description": "Soaring French-horn waltz melody answered by shimmering harp cascades.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              76
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              54,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              54,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              55,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              52,
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-nut-pasdedeux",
+    "exNumber": "Nut. X",
+    "name": "Grand Pas de Deux (Intrada)",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.44,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      40,
+      79
+    ],
+    "description": "Rapturous, cascading G-major scale descending over sweeping harp arpeggios.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              59
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              40
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              47
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              60
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 2.75
+  },
+  {
+    "id": "tchaik-nut-tree",
+    "exNumber": "Nut. XI",
+    "name": "The Christmas Tree Grows",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.52,
+    "defaultInstrument": "strings",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 68,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      74
+    ],
+    "description": "Magical, swelling nocturnal string climb as the parlor transforms.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              60
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-nut-clara",
+    "exNumber": "Nut. XII",
+    "name": "Clara's Journey to the Kingdom",
+    "opera": "The Nutcracker",
+    "family": "nutcracker",
+    "mood": 0.22,
+    "defaultInstrument": "harp",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 74,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      48,
+      74
+    ],
+    "description": "Dreamy harp-and-woodwind glide through the pine forest.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              67
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              53
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "tchaik-swan-theme",
+    "exNumber": "Swan I",
+    "name": "Swan Theme (By the Lake)",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.66,
+    "defaultInstrument": "woodwinds",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 68,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 14.0,
+    "pitchRange": [
+      42,
+      78
+    ],
+    "description": "The iconic tragic oboe lament gliding over tremolo strings and rippling harp.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 9.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 10.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 11.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 12.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "tchaik-swan-waltz",
+    "exNumber": "Swan II",
+    "name": "Swan Lake Waltz (Act I)",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.34,
+    "defaultInstrument": "strings",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 132,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      40,
+      76
+    ],
+    "description": "Sweeping, joyful imperial ballroom waltz in sparkling A major.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              69
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              47,
+              56
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              52,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "tchaik-swan-cygnets",
+    "exNumber": "Swan III",
+    "name": "Dance of the Little Swans",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.4,
+    "defaultInstrument": "woodwinds",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 126,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Precision staccato oboe quartet tiptoeing over ticking pizzicato bass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              42
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              49
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              47
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              49
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 2.75
+  },
+  {
+    "id": "tchaik-swan-odette",
+    "exNumber": "Swan IV",
+    "name": "White Swan Adagio (Solo Violin)",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.22,
+    "defaultInstrument": "strings",
+    "key": "Gb major",
+    "transpose": 6,
+    "bpm": 58,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      37,
+      78
+    ],
+    "description": "Luminous solo violin and harp love duet beneath the moonlight.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              78
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              37,
+              44
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "tchaik-swan-czardas",
+    "exNumber": "Swan V",
+    "name": "Hungarian Dance (Czardas)",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.68,
+    "defaultInstrument": "strings",
+    "key": "D minor",
+    "transpose": 2,
+    "bpm": 118,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      45,
+      69
+    ],
+    "description": "Fiery gypsy-inflected violin dance accelerating into a dazzling stampede.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 2.75,
+            "midi": [
+              62
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              57
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              45
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 3.5
+  },
+  {
+    "id": "tchaik-swan-spanish",
+    "exNumber": "Swan VI",
+    "name": "Spanish Dance",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.7,
+    "defaultInstrument": "brass",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 122,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      42,
+      74
+    ],
+    "description": "Snapping castanet-style cornet fanfare in bright Phrygian fire.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              42
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              49
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              42
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.4
+  },
+  {
+    "id": "tchaik-swan-neapolitan",
+    "exNumber": "Swan VII",
+    "name": "Neapolitan Dance (Cornet)",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.54,
+    "defaultInstrument": "brass",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 116,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      44,
+      79
+    ],
+    "description": "Jaunty, playful solo cornet melody skipping over crisp chordal bursts.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              51
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              58
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              44
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              46
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 3.75
+  },
+  {
+    "id": "tchaik-swan-mazurka",
+    "exNumber": "Swan VIII",
+    "name": "Swan Lake Mazurka",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.6,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 124,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      45,
+      81
+    ],
+    "description": "Strutting Polish court dance with bold second-beat accents.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              76
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              81
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              79
+            ],
+            "dur": 0.75
+          },
+          {
+            "beat": 3.75,
+            "midi": [
+              78
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              54,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "tchaik-swan-blackswan",
+    "exNumber": "Swan IX",
+    "name": "Black Swan Pas de Deux",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.78,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 112,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      45,
+      78
+    ],
+    "description": "Glittering, seductive Odile fanfare sweeping across the palace ballroom.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              74
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.5
+  },
+  {
+    "id": "tchaik-swan-apotheosis",
+    "exNumber": "Swan X",
+    "name": "Swan Lake Finale Apotheosis",
+    "opera": "Swan Lake",
+    "family": "swan",
+    "mood": 0.56,
+    "defaultInstrument": "brass",
+    "key": "B major",
+    "transpose": 11,
+    "bpm": 64,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      78
+    ],
+    "description": "The tragic Swan Theme transfigured into blazing B-major triumph.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              59,
+              66,
+              75
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              61,
+              68,
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              63,
+              66,
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              64,
+              68,
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              63,
+              66,
+              71
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              35
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              35
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "tchaik-beauty-carabosse",
+    "exNumber": "Sleep. I",
+    "name": "Carabosse's Curse",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.86,
+    "defaultInstrument": "brass",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 108,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      68
+    ],
+    "description": "Thunderous, jagged brass-and-string curse opening The Sleeping Beauty.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53,
+              60,
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              59,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51,
+              57,
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              59,
+              64
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              35
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.0
+  },
+  {
+    "id": "tchaik-beauty-lilac",
+    "exNumber": "Sleep. II",
+    "name": "The Lilac Fairy",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.24,
+    "defaultInstrument": "harp",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 66,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      45,
+      80
+    ],
+    "description": "Radiant, benevolent harp-and-woodwind blessing softening the curse.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              80
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.67
+  },
+  {
+    "id": "tchaik-beauty-waltz",
+    "exNumber": "Sleep. III",
+    "name": "Garland Waltz",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.3,
+    "defaultInstrument": "strings",
+    "key": "Bb major",
+    "transpose": 10,
+    "bpm": 134,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      39,
+      82
+    ],
+    "description": "One of Tchaikovsky's most beloved waltzes—buoyant, sweeping, and sunlit.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              82
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              81
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              77
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              75
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              74
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53,
+              58
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              39
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              55,
+              58
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              46
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-beauty-rose",
+    "exNumber": "Sleep. IV",
+    "name": "Rose Adagio",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.34,
+    "defaultInstrument": "strings",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 58,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      44,
+      70
+    ],
+    "description": "Regal, poised E♭-major string theme as Princess Aurora greets her suitors.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              58
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              46,
+              53
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-beauty-panorama",
+    "exNumber": "Sleep. V",
+    "name": "Panorama (Enchanted Boat)",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.16,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 64,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      79
+    ],
+    "description": "Hypnotic rocking barcarolle floating over a steady drone as the castle sleeps.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              50
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 3.0
+  },
+  {
+    "id": "tchaik-beauty-puss",
+    "exNumber": "Sleep. VI",
+    "name": "Puss in Boots & the White Cat",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.42,
+    "defaultInstrument": "woodwinds",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 110,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      48,
+      75
+    ],
+    "description": "Sly, pawing woodwind meows in crisp playful triple time.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "tchaik-beauty-bluebird",
+    "exNumber": "Sleep. VII",
+    "name": "Bluebird Pas de Deux",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.36,
+    "defaultInstrument": "woodwinds",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 116,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      52,
+      85
+    ],
+    "description": "Fluttering, soaring flute trills and leaps like a bird in flight.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              85
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              83
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              81
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              52
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              57
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "tchaik-beauty-polacca",
+    "exNumber": "Sleep. VIII",
+    "name": "Wedding Polacca Finale",
+    "opera": "The Sleeping Beauty",
+    "family": "beauty",
+    "mood": 0.64,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 112,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      38,
+      79
+    ],
+    "description": "Grand courtly polonaise closing the royal wedding in golden brass.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              62,
+              69,
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              78
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              40
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.17
+  },
+  {
+    "id": "tchaik-sym4-fate",
+    "exNumber": "Sym. 4.I",
+    "name": "Fourth Symphony Fate Fanfare",
+    "opera": "Symphony No. 4",
+    "family": "symphonies",
+    "mood": 0.88,
+    "defaultInstrument": "brass",
+    "key": "F minor",
+    "transpose": 5,
+    "bpm": 86,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      37,
+      68
+    ],
+    "description": "Relentless horn-and-bassoon motto of Destiny opening Symphony No. 4.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              68
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 4.75,
+            "midi": [
+              65
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              41,
+              48
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              37,
+              44
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              41,
+              48
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.33
+  },
+  {
+    "id": "tchaik-sym4-andantino",
+    "exNumber": "Sym. 4.II",
+    "name": "Fourth Symphony Oboe Elegy",
+    "opera": "Symphony No. 4",
+    "family": "symphonies",
+    "mood": 0.34,
+    "defaultInstrument": "woodwinds",
+    "key": "Bb minor",
+    "transpose": 10,
+    "bpm": 64,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 5.0,
+    "pitchRange": [
+      41,
+      66
+    ],
+    "description": "Melancholic solo oboe melody sighing over soft pizzicato strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              42
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.4
+  },
+  {
+    "id": "tchaik-sym4-pizz",
+    "exNumber": "Sym. 4.III",
+    "name": "Pizzicato Ostinato Scherzo",
+    "opera": "Symphony No. 4",
+    "family": "symphonies",
+    "mood": 0.46,
+    "defaultInstrument": "harp",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 128,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      48,
+      77
+    ],
+    "description": "Feather-light, playful plucked string scherzo darting across the orchestra.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.25,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 0.75,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.25,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              74
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 1.75,
+            "midi": [
+              70
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.25,
+            "midi": [
+              72
+            ],
+            "dur": 0.25
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              53
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              48
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              48
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              53
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 4.5
+  },
+  {
+    "id": "tchaik-sym4-finale",
+    "exNumber": "Sym. 4.IV",
+    "name": "Fourth Finale (In the Field a Birch)",
+    "opera": "Symphony No. 4",
+    "family": "symphonies",
+    "mood": 0.76,
+    "defaultInstrument": "brass",
+    "key": "F major",
+    "transpose": 5,
+    "bpm": 134,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      41,
+      77
+    ],
+    "description": "Exuberant Russian folk festival bursting out in full brass and winds.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              77
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              76
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              46
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              41
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "tchaik-sym5-fate",
+    "exNumber": "Sym. 5.I",
+    "name": "Fifth Symphony Fate Clarinet",
+    "opera": "Symphony No. 5",
+    "family": "symphonies",
+    "mood": 0.74,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 60,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      36,
+      60
+    ],
+    "description": "Dark, brooding low-register clarinet motto threading through all four movements.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              60
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              59
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              36,
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-sym5-horn",
+    "exNumber": "Sym. 5.II",
+    "name": "Fifth Symphony Horn Solo (Andante)",
+    "opera": "Symphony No. 5",
+    "family": "symphonies",
+    "mood": 0.22,
+    "defaultInstrument": "brass",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 56,
+    "timeSignature": [
+      12,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      43,
+      71
+    ],
+    "description": "One of the noblest French horn solos in the symphonic repertoire.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.5,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              64
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-sym5-waltz",
+    "exNumber": "Sym. 5.III",
+    "name": "Fifth Symphony Valse",
+    "opera": "Symphony No. 5",
+    "family": "symphonies",
+    "mood": 0.34,
+    "defaultInstrument": "strings",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 120,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      40,
+      76
+    ],
+    "description": "Graceful, gently wistful ballroom waltz in A major.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              76
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              69
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              47,
+              56
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.17
+  },
+  {
+    "id": "tchaik-sym5-finale",
+    "exNumber": "Sym. 5.IV",
+    "name": "Fifth Finale: Fate in E Major",
+    "opera": "Symphony No. 5",
+    "family": "symphonies",
+    "mood": 0.72,
+    "defaultInstrument": "brass",
+    "key": "E major",
+    "transpose": 4,
+    "bpm": 84,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      52,
+      73
+    ],
+    "description": "The dark clarinet Fate motto reborn in blazing E-major orchestral glory.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52,
+              59,
+              68,
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              52,
+              61,
+              69,
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              59,
+              68,
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              52,
+              57,
+              66,
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              56,
+              64,
+              68
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 0.62
+  },
+  {
+    "id": "tchaik-sym6-opening",
+    "exNumber": "Sym. 6.I",
+    "name": "Pathétique Bassoon Opening",
+    "opera": "Symphony No. 6 (Pathétique)",
+    "family": "symphonies",
+    "mood": 0.76,
+    "defaultInstrument": "woodwinds",
+    "key": "E minor",
+    "transpose": 4,
+    "bpm": 54,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      35,
+      57
+    ],
+    "description": "Shadowy solo bassoon rising out of the depths of the double basses.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              55
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              54
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              52
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              51
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              57
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              55
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              40
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              35
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-sym6-love",
+    "exNumber": "Sym. 6.I",
+    "name": "Pathétique Second Theme",
+    "opera": "Symphony No. 6 (Pathétique)",
+    "family": "symphonies",
+    "mood": 0.26,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 62,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      69
+    ],
+    "description": "Heart-aching, tender descending violin melody of unforgettable warmth.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-sym6-waltz",
+    "exNumber": "Sym. 6.II",
+    "name": "Pathétique Limping Waltz (5/4)",
+    "opera": "Symphony No. 6 (Pathétique)",
+    "family": "symphonies",
+    "mood": 0.38,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 116,
+    "timeSignature": [
+      5,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 10.0,
+    "pitchRange": [
+      43,
+      71
+    ],
+    "description": "Graceful, hauntingly asymmetric five-beat waltz in singing cellos.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              64
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              57
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.3
+  },
+  {
+    "id": "tchaik-sym6-march",
+    "exNumber": "Sym. 6.III",
+    "name": "Pathétique Triumphal March",
+    "opera": "Symphony No. 6 (Pathétique)",
+    "family": "symphonies",
+    "mood": 0.82,
+    "defaultInstrument": "brass",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 132,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      43,
+      79
+    ],
+    "description": "Electric, unstoppable military march building to a thunderous false finale.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              79
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              48
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.0
+  },
+  {
+    "id": "tchaik-sym6-adagio",
+    "exNumber": "Sym. 6.IV",
+    "name": "Adagio Lamentoso (Farewell)",
+    "opera": "Symphony No. 6 (Pathétique)",
+    "family": "symphonies",
+    "mood": 0.84,
+    "defaultInstrument": "strings",
+    "key": "B minor",
+    "transpose": 11,
+    "bpm": 52,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      40,
+      78
+    ],
+    "description": "Weeping interlocking violin sigh descending into quiet darkness.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              71
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              47,
+              54
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "tchaik-sym1-winter",
+    "exNumber": "Sym. 1.I",
+    "name": "Winter Daydreams (Flute & Bassoon)",
+    "opera": "Symphony No. 1 (Winter Daydreams)",
+    "family": "symphonies",
+    "mood": 0.28,
+    "defaultInstrument": "woodwinds",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 104,
+    "timeSignature": [
+      2,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 4.0,
+    "pitchRange": [
+      50,
+      75
+    ],
+    "description": "Frosty, shimmering sleigh-ride melody drifting over muted violins.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              55,
+              62
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.25
+  },
+  {
+    "id": "tchaik-rj-friar",
+    "exNumber": "R&J I",
+    "name": "Romeo & Juliet: Friar Laurence",
+    "opera": "Romeo and Juliet",
+    "family": "concertos",
+    "mood": 0.34,
+    "defaultInstrument": "woodwinds",
+    "key": "F# minor",
+    "transpose": 6,
+    "bpm": 56,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      49,
+      61
+    ],
+    "description": "Solemn Russian Orthodox woodwind chorale opening Romeo and Juliet.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              54,
+              57,
+              61
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              52,
+              56,
+              59
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              50,
+              54,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              49,
+              53,
+              56
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 0.5
+  },
+  {
+    "id": "tchaik-rj-love",
+    "exNumber": "R&J II",
+    "name": "Romeo & Juliet Love Theme",
+    "opera": "Romeo and Juliet",
+    "family": "concertos",
+    "mood": 0.24,
+    "defaultInstrument": "strings",
+    "key": "Db major",
+    "transpose": 1,
+    "bpm": 66,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      42,
+      73
+    ],
+    "description": "Sighing, luminous D♭-major melody for English horn, muted violas, and soaring strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              70
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 5.5,
+            "midi": [
+              68
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 9.5,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 10.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 11.0,
+            "midi": [
+              68
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              49,
+              56
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 4.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              44,
+              51
+            ],
+            "dur": 4.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.17
+  },
+  {
+    "id": "tchaik-pc1-opening",
+    "exNumber": "Op. 23",
+    "name": "Piano Concerto No. 1 Fanfare",
+    "opera": "Piano Concerto No. 1",
+    "family": "concertos",
+    "mood": 0.68,
+    "defaultInstrument": "brass",
+    "key": "Bb minor",
+    "transpose": 10,
+    "bpm": 76,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      34,
+      65
+    ],
+    "description": "Monumental four-horn motto answered by sweeping chords and singing strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              60
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              58
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              56
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 7.5,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              61
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              34,
+              41,
+              46
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              37,
+              44,
+              49
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              42,
+              49
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              37,
+              44
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.08
+  },
+  {
+    "id": "tchaik-vc-canzonetta",
+    "exNumber": "Op. 35",
+    "name": "Violin Concerto: Canzonetta",
+    "opera": "Violin Concerto in D",
+    "family": "concertos",
+    "mood": 0.28,
+    "defaultInstrument": "strings",
+    "key": "G minor",
+    "transpose": 7,
+    "bpm": 62,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      43,
+      75
+    ],
+    "description": "Muted, folk-like G-minor song for solo violin over dark winds.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              75
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              70
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              48,
+              55
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "tchaik-serenade-pezzo",
+    "exNumber": "Op. 48.I",
+    "name": "Serenade for Strings: Opening Hymn",
+    "opera": "Serenade for Strings",
+    "family": "concertos",
+    "mood": 0.42,
+    "defaultInstrument": "strings",
+    "key": "C major",
+    "transpose": 0,
+    "bpm": 66,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      43,
+      72
+    ],
+    "description": "Rich, glowing chorale for full string orchestra opening Op. 48.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              48,
+              55,
+              64,
+              72
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              47,
+              55,
+              62,
+              71
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45,
+              52,
+              60,
+              69
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              43,
+              50,
+              59,
+              67
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 0.67
+  },
+  {
+    "id": "tchaik-serenade-waltz",
+    "exNumber": "Op. 48.II",
+    "name": "Serenade for Strings: Valse",
+    "opera": "Serenade for Strings",
+    "family": "concertos",
+    "mood": 0.26,
+    "defaultInstrument": "strings",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 128,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      38,
+      79
+    ],
+    "description": "Silky, effortless G-major string waltz floating on air.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              79
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              71
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50,
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              45,
+              54
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              43
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "inner",
+    "rhythmicDensity": 1.25
+  },
+  {
+    "id": "tchaik-serenade-elegy",
+    "exNumber": "Op. 48.III",
+    "name": "Serenade for Strings: Elegy",
+    "opera": "Serenade for Strings",
+    "family": "concertos",
+    "mood": 0.2,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 54,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 9.0,
+    "pitchRange": [
+      43,
+      71
+    ],
+    "description": "Tender, prayer-like ascending string sigh.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              66
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              66
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              62
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              43,
+              50
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50,
+              57
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.22
+  },
+  {
+    "id": "tchaik-1812-hymn",
+    "exNumber": "Op. 49",
+    "name": "1812 Overture: Russian Hymn",
+    "opera": "1812 Overture",
+    "family": "concertos",
+    "mood": 0.58,
+    "defaultInstrument": "brass",
+    "key": "Eb major",
+    "transpose": 3,
+    "bpm": 64,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      51,
+      72
+    ],
+    "description": "Solemn chant 'O Lord, Save Thy People' rising from warm cellos to cathedral bells.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              51,
+              58,
+              67
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              53,
+              60,
+              68
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              55,
+              63,
+              70
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              56,
+              63,
+              72
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              55,
+              63,
+              70
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 0.83
+  },
+  {
+    "id": "tchaik-marche-slave",
+    "exNumber": "Op. 31",
+    "name": "Marche Slave",
+    "opera": "Marche Slave",
+    "family": "concertos",
+    "mood": 0.8,
+    "defaultInstrument": "brass",
+    "key": "Bb minor",
+    "transpose": 10,
+    "bpm": 78,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "meterGroup": "duple",
+    "totalBeats": 8.0,
+    "pitchRange": [
+      29,
+      66
+    ],
+    "description": "Dark, heavy Serbian folk lament marching beneath brooding timpani.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              65
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              66
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              65
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              63
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.5,
+            "midi": [
+              61
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              60
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              61
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              63
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              65
+            ],
+            "dur": 2.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              34
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              34
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              41
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              30
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              29
+            ],
+            "dur": 2.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.88
+  },
+  {
+    "id": "tchaik-capriccio",
+    "exNumber": "Op. 45",
+    "name": "Capriccio Italien Bugle Call",
+    "opera": "Capriccio Italien",
+    "family": "concertos",
+    "mood": 0.62,
+    "defaultInstrument": "brass",
+    "key": "A major",
+    "transpose": 9,
+    "bpm": 96,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "meterGroup": "compound",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      40,
+      76
+    ],
+    "description": "Sun-drenched Roman cavalry bugle fanfare echoing across the piazza.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              64
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              74
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              73
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              69
+            ],
+            "dur": 1.5
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 3.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              40,
+              47
+            ],
+            "dur": 1.5
+          },
+          {
+            "beat": 4.5,
+            "midi": [
+              45,
+              52
+            ],
+            "dur": 1.5
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.83
+  },
+  {
+    "id": "tchaik-onegin-polonaise",
+    "exNumber": "Onegin I",
+    "name": "Eugene Onegin Polonaise",
+    "opera": "Eugene Onegin",
+    "family": "concertos",
+    "mood": 0.66,
+    "defaultInstrument": "brass",
+    "key": "G major",
+    "transpose": 7,
+    "bpm": 108,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 6.0,
+    "pitchRange": [
+      38,
+      74
+    ],
+    "description": "Dazzling St. Petersburg ballroom polonaise in gleaming brass and strings.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              67
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 0.5,
+            "midi": [
+              69
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              72
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 3.5,
+            "midi": [
+              71
+            ],
+            "dur": 0.5
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              69
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              67
+            ],
+            "dur": 1.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              38
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              43
+            ],
+            "dur": 1.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 2.33
+  },
+  {
+    "id": "tchaik-onegin-waltz",
+    "exNumber": "Onegin II",
+    "name": "Eugene Onegin Waltz",
+    "opera": "Eugene Onegin",
+    "family": "concertos",
+    "mood": 0.38,
+    "defaultInstrument": "strings",
+    "key": "D major",
+    "transpose": 2,
+    "bpm": 132,
+    "timeSignature": [
+      3,
+      4
+    ],
+    "meterGroup": "triple",
+    "totalBeats": 12.0,
+    "pitchRange": [
+      45,
+      78
+    ],
+    "description": "Sweeping, bittersweet country-estate ballroom waltz.",
+    "parts": [
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              78
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 2.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              69
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 5.0,
+            "midi": [
+              71
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              73
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 7.0,
+            "midi": [
+              74
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 8.0,
+            "midi": [
+              76
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 9.0,
+            "midi": [
+              78
+            ],
+            "dur": 3.0
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "beat": 0.0,
+            "midi": [
+              50
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 1.0,
+            "midi": [
+              54,
+              57
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 3.0,
+            "midi": [
+              45
+            ],
+            "dur": 1.0
+          },
+          {
+            "beat": 4.0,
+            "midi": [
+              52,
+              55
+            ],
+            "dur": 2.0
+          },
+          {
+            "beat": 6.0,
+            "midi": [
+              50
+            ],
+            "dur": 3.0
+          }
+        ]
+      }
+    ],
+    "source": "tchaikovsky",
+    "ring": "outer",
+    "rhythmicDensity": 1.17
+  }
+]
