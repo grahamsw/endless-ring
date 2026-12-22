@@ -216,13 +216,80 @@ button {
   color: var(--ink-primary);
 }
 
-/* ---------------- Main Stage ---------------- */
+/* ---------------- Main Stage (3-Column Layout) ---------------- */
 
 .stage-container {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-columns: 252px minmax(0, 1fr) 272px;
   min-height: 0;
   position: relative;
+}
+
+.stage-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.05rem 1.15rem;
+  background: rgba(17, 15, 12, 0.72);
+  min-height: 0;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.rail-left {
+  border-right: 1px solid var(--hairline);
+}
+
+.rail-right {
+  border-left: 1px solid var(--hairline);
+}
+
+.rail-heading {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.rail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.rail-field-label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.rail-left .pack-select,
+.rail-select {
+  width: 100%;
+}
+
+.rail-divider {
+  height: 1px;
+  background: var(--hairline);
+  margin: 0.1rem 0;
+}
+
+.rail-catalog-btn {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.52rem 0.8rem;
+}
+
+.rail-catalog-arrow {
+  font-size: 0.85rem;
+  opacity: 0.8;
 }
 
 .constellation-stage {
@@ -230,6 +297,7 @@ button {
   width: 100%;
   height: 100%;
   min-height: 280px;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -294,13 +362,15 @@ button {
   font-size: 0.8rem;
   color: var(--ink-muted);
   letter-spacing: 0.02em;
+  text-align: center;
+  padding: 0 1rem;
 }
 
 /* Stage Top-Left HUD */
 .stage-hud-top-left {
   position: absolute;
-  top: 1.1rem;
-  left: 1.75rem;
+  top: 0.95rem;
+  left: 1.3rem;
   display: flex;
   gap: 1.4rem;
   pointer-events: none;
@@ -331,34 +401,37 @@ button {
   color: var(--gold-bright);
 }
 
-/* Family Legend & Focus Steering */
+/* Family Legend & Focus Steering (Inside Left Rail) */
 .family-panel {
-  position: absolute;
-  top: 1.05rem;
-  right: 1.75rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .family-legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 0.35rem;
 }
 
 .focus-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.6rem;
   border-radius: var(--radius-sm);
-  background: rgba(18, 16, 13, 0.72);
+  background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--hairline);
   font-size: 0.7rem;
   color: var(--ink-secondary);
+}
+
+.focus-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .focus-label {
@@ -368,11 +441,10 @@ button {
 }
 
 .focus-control input[type='range'] {
-  width: 78px;
+  width: 100%;
 }
 
 .focus-value {
-  min-width: 48px;
   text-align: right;
   color: var(--gold-bright);
   font-weight: 500;
@@ -381,23 +453,24 @@ button {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.6rem;
+  gap: 0.38rem;
+  padding: 0.28rem 0.55rem;
   border-radius: var(--radius-sm);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--ink-secondary);
-  border: 1px solid transparent;
+  background: rgba(239, 232, 216, 0.02);
+  border: 1px solid var(--hairline);
   transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .legend-item:hover {
   color: var(--ink-primary);
-  background: rgba(239, 232, 216, 0.05);
+  background: rgba(239, 232, 216, 0.06);
 }
 
 .legend-item.active {
   color: var(--ink-primary);
-  background: rgba(201, 162, 82, 0.1);
+  background: rgba(201, 162, 82, 0.13);
   border-color: var(--hairline-gold);
 }
 
@@ -406,6 +479,7 @@ button {
   height: 7px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .dot-nature { background: var(--fam-nature); }
@@ -468,28 +542,29 @@ button {
   letter-spacing: 0.03em;
 }
 
-/* ---------------- Active Voices Strip ---------------- */
+/* ---------------- Now Playing Right Rail ---------------- */
 
 .voices-strip {
-  padding: 0.65rem 1.75rem;
-  border-top: 1px solid var(--hairline);
-  background: rgba(18, 16, 13, 0.9);
-  min-height: 62px;
-  display: flex;
-  align-items: center;
+  /* Inherits .stage-rail and .rail-right layout */
+  justify-content: flex-start;
 }
 
 .active-slots {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
+  flex-direction: column;
+  gap: 0.6rem;
   width: 100%;
-  align-items: center;
+  align-items: stretch;
 }
 
 .empty-voices-note {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
   color: var(--ink-muted);
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--hairline);
+  background: rgba(255, 255, 255, 0.015);
 }
 
 .empty-voices-note strong {
@@ -500,13 +575,14 @@ button {
 .slot-pill {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.42rem 0.7rem;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--hairline);
-  transition: opacity 400ms ease, border-color 200ms ease;
-  min-width: 220px;
+  transition: opacity 400ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  width: 100%;
+  min-width: 0;
 }
 
 .slot-pill.is-fading {
@@ -538,6 +614,7 @@ button {
 .slot-info {
   display: flex;
   flex-direction: column;
+  gap: 0.12rem;
   min-width: 0;
   flex: 1;
 }
@@ -545,13 +622,15 @@ button {
 .slot-title-row {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .slot-ex {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
 .slot-name {
@@ -567,7 +646,8 @@ button {
 .slot-meta-row {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   font-size: 0.7rem;
   color: var(--ink-secondary);
 }
@@ -587,7 +667,9 @@ button {
 
 .slot-actions {
   display: flex;
-  gap: 0.2rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex-shrink: 0;
 }
 
 .slot-action-btn {
@@ -611,51 +693,102 @@ button {
   color: var(--gold-bright);
 }
 
-/* ---------------- Conducting Bar ---------------- */
+/* ---------------- Conducting Desk (Option A: Two-Row) ---------------- */
 
 .conducting-bar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  padding: 0.85rem 1.75rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.72rem 1.5rem 0.78rem;
   border-top: 1px solid var(--hairline);
   background: var(--bg-stage);
   z-index: 20;
 }
 
-.transport-group {
+.desk-row {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 1.15rem;
+  flex-wrap: wrap;
 }
 
-.controls-group {
+.desk-row-primary {
+  justify-content: space-between;
+}
+
+.desk-row-flow {
+  padding-top: 0.58rem;
+  border-top: 1px solid var(--hairline);
+  align-items: flex-start;
+}
+
+.desk-cluster {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.35rem;
+  gap: 1.05rem;
+}
+
+.flow-cluster {
   flex: 1;
-  justify-content: flex-end;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.95rem 1.15rem;
+}
+
+.desk-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--hairline);
+  flex-shrink: 0;
+}
+
+.desk-group-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--gold);
+  padding-top: 0.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .control-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  min-width: 118px;
+  gap: 0.22rem;
+  min-width: 112px;
 }
 
 .volume-item {
-  min-width: 92px;
+  min-width: 96px;
+}
+
+.voices-item {
+  min-width: 88px;
+}
+
+.tempo-item {
+  min-width: 102px;
+}
+
+.quality-item {
+  min-width: 118px;
 }
 
 .control-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.7rem;
+  gap: 0.45rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
@@ -665,7 +798,7 @@ button {
   color: var(--ink-primary);
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
 
 .range-ticks {
@@ -1175,7 +1308,21 @@ input[type='range']::-webkit-slider-thumb:hover {
 
 /* ---------------- Responsive ---------------- */
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
+  .stage-container {
+    grid-template-columns: 224px minmax(0, 1fr) 236px;
+  }
+
+  .stage-rail {
+    padding: 0.9rem 0.95rem;
+  }
+
+  .conducting-bar {
+    padding: 0.7rem 1.15rem;
+  }
+}
+
+@media (max-width: 960px) {
   html,
   body {
     overflow: auto;
@@ -1184,21 +1331,21 @@ input[type='range']::-webkit-slider-thumb:hover {
   .app-shell {
     height: auto;
     min-height: 100vh;
-  }
-
-  .constellation-stage {
-    min-height: 440px;
+    width: 100%;
   }
 
   .site-header {
     flex-direction: column;
     align-items: flex-start;
     padding: 0.85rem 1.1rem;
+    gap: 0.75rem;
   }
 
   .header-telemetry {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .ring-timer {
@@ -1206,15 +1353,50 @@ input[type='range']::-webkit-slider-thumb:hover {
     text-align: left;
   }
 
-  .family-panel {
-    display: none;
+  .stage-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(380px, 54vh) auto;
+  }
+
+  .stage-rail {
+    overflow-y: visible;
+    padding: 0.95rem 1.1rem;
+  }
+
+  .rail-left {
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .rail-right {
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .rail-catalog-btn {
+    margin-top: 0.25rem;
+  }
+
+  .constellation-stage {
+    min-height: 380px;
+  }
+
+  .active-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 
   .conducting-bar {
     padding: 0.9rem 1.1rem;
+    gap: 0.8rem;
   }
 
-  .controls-group {
+  .desk-divider {
+    display: none;
+  }
+
+  .desk-row-primary,
+  .flow-cluster {
     justify-content: flex-start;
   }
 }
