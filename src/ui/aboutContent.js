@@ -5,6 +5,16 @@
 export { ABOUT_CONTENT } from './strings.generated.js';
 
 /**
+ * Splits multi-paragraph prose separated by blank lines into clean paragraph strings.
+ */
+export function splitParagraphs(text) {
+  return String(text || '')
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/**
  * Splits plain prose into text and link segments for safe DOM rendering.
  * Strips trailing sentence punctuation (e.g. "https://spiderhats.com,") from URLs.
  */

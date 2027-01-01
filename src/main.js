@@ -1,7 +1,7 @@
 import { RingEngine } from './engine/ringEngine.js';
 import { getInstrumentLabel } from './engine/instruments.js';
 import { ConstellationView } from './ui/constellation.js';
-import { ABOUT_CONTENT, splitTextWithLinks } from './ui/aboutContent.js';
+import { ABOUT_CONTENT, splitParagraphs, splitTextWithLinks } from './ui/aboutContent.js';
 import { createVersionChecker, forceHardReload } from './ui/versionChecker.js';
 import { t, getPackCopy, applyStrings, setFormattedNote } from './ui/strings.js';
 import {
@@ -57,7 +57,7 @@ const DEFAULT_PACK_META = {
     { id: 'walkure', label: 'Die Walküre' },
     { id: 'siegfried', label: 'Siegfried' },
     { id: 'gotterdammerung', label: 'Götterdämmerung' },
-    { id: 'free', label: 'Free Atmosphere' },
+    { id: 'free', label: 'Free Selection' },
   ],
 };
 
@@ -411,7 +411,7 @@ async function boot() {
       emptyEl.className = 'empty-voices-note';
       const emptyNote =
         getPackCopy(activePack.id)?.emptyNote ||
-        'The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.';
+        'The Festspielhaus pit is silent. Press **Begin** or click any motif on the circle.';
       setFormattedNote(emptyEl, emptyNote);
       activeSlotsEl.appendChild(emptyEl);
     } else {
@@ -743,7 +743,9 @@ async function boot() {
       const h = document.createElement('h3');
       h.textContent = sec.heading;
       aboutBody.appendChild(h);
-      appendRichParagraph(sec.body);
+      for (const para of splitParagraphs(sec.body)) {
+        appendRichParagraph(para);
+      }
     }
   }
 

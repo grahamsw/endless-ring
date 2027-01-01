@@ -118,7 +118,7 @@
               <option value="walkure">Die Walküre</option>
               <option value="siegfried">Siegfried</option>
               <option value="gotterdammerung">Götterdämmerung</option>
-              <option value="free">Free Atmosphere</option>
+              <option value="free">Free Selection</option>
             </select>
           </div>
 
@@ -164,8 +164,8 @@
               <span data-str="sound.instrumentation">Instrumentation</span>
             </div>
             <select id="palette-select" class="select-input rail-select" aria-label="Instrumentation">
-              <option value="bayreuth" selected data-str="sound.palette.bayreuth">Bayreuth Pit</option>
-              <option value="moog" data-str="sound.palette.moog">Switched-On Wagner</option>
+              <option value="bayreuth" selected data-str="sound.palette.bayreuth">Orchestral</option>
+              <option value="moog" data-str="sound.palette.moog">Minimoog (Wendy Carlos)</option>
               <option value="organ" data-str="sound.palette.organ">Cathedral Organ</option>
             </select>
           </div>
@@ -199,7 +199,7 @@
             <select id="quality-select" class="select-input rail-select" aria-label="Audio Quality">
               <option value="auto" selected data-str="sound.quality.auto">Auto</option>
               <option value="full" data-str="sound.quality.full">Full (Desktop)</option>
-              <option value="eco" data-str="sound.quality.eco">Eco (Mobile)</option>
+              <option value="eco" data-str="sound.quality.eco">Lo-res (Mobile)</option>
             </select>
           </div>
         </div>
@@ -234,7 +234,7 @@
             <input id="tempo-slider" type="range" min="0.55" max="1.45" step="0.05" value="1.0" />
           </label>
 
-          <label class="control-item" for="dwell-slider" data-str-title="tune.persistenceTitle" title="Average time a motif stays before crossfading to another">
+          <label class="control-item" for="dwell-slider" data-str-title="tune.persistenceTitle" title="Average time a motif stays before transitioning to another">
             <div class="control-header">
               <span data-str="tune.persistence">Persistence</span>
               <span id="dwell-label" class="control-val mono-readout">24s</span>
@@ -267,7 +267,7 @@
               <span data-str="tune.mix">Mix</span>
             </div>
             <select id="mix-select" class="select-input rail-select" aria-label="Texture Depth Mix">
-              <option value="depth" selected data-str="tune.mix.depth">Depth (Murch)</option>
+              <option value="depth" selected data-str="tune.mix.depth">Layered (Foreground/Background)</option>
               <option value="ensemble" data-str="tune.mix.ensemble">Ensemble (Equal)</option>
             </select>
           </div>
@@ -304,9 +304,9 @@
         <div id="center-overlay" class="center-overlay">
           <button id="hero-play-btn" class="hero-play-btn" type="button">
             <span class="hero-play-icon" aria-hidden="true">▶</span>
-            <span id="hero-play-label" class="hero-play-label">Enter the Ring</span>
+            <span id="hero-play-label" class="hero-play-label">Begin</span>
           </button>
-          <p id="hero-hint" class="hero-hint">Click any motif on the ring to summon it into the orchestra</p>
+          <p id="hero-hint" class="hero-hint">Click any motif on the ring to play it</p>
         </div>
 
         <!-- Subtle Key & Dynamic Readout in Stage Corner -->
@@ -340,7 +340,7 @@
             <span>·</span>
             <span id="tooltip-inst">Brass</span>
           </div>
-          <div class="tooltip-cta" data-str="tooltip.cta">Click to summon · Shift+Click to Focus</div>
+          <div class="tooltip-cta" data-str="tooltip.cta">Click to play immediately · Shift+Click to Focus</div>
         </div>
       </section>
 
@@ -358,7 +358,7 @@
             <button id="next-transition-btn" class="secondary-btn" type="button" data-str="perform.pivot" data-str-title="perform.pivotTitle" title="Trigger a Wagnerian pivot transition to a new motif now">
               Pivot
             </button>
-            <button id="modulate-btn" class="secondary-btn" type="button" data-str="perform.modulate" data-str-title="perform.modulateTitle" title="Modulate to a new Wagnerian key now">
+            <button id="modulate-btn" class="secondary-btn" type="button" data-str="perform.modulate" data-str-title="perform.modulateTitle" title="Modulate to a new key now">
               Modulate
             </button>
           </div>
@@ -376,7 +376,7 @@
         <div class="now-playing-section">
           <div class="rail-heading" data-str="nowPlaying.heading">Now Playing</div>
           <div id="active-slots" class="active-slots">
-            <div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Enter the Ring</strong> or click any motif on the circle.</div>
+            <div class="empty-voices-note">The Festspielhaus pit is silent. Press <strong>Begin</strong> or click any motif on the circle.</div>
           </div>
         </div>
       </aside>

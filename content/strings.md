@@ -26,7 +26,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `hud.tonalCenter`: Tonal Center
 - `hud.tempo`: Tempo
 - `hud.dynamic`: Dynamic
-- `tooltip.cta`: Click to summon · Shift+Click to Focus
+- `tooltip.cta`: Click to play immediately · Shift+Click to Focus
 
 ## Left Rail · Tabs
 
@@ -43,7 +43,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `themes.allFamilies`: All
 - `themes.focus`: Focus
 - `themes.focusTitle`: How tightly the orchestra steers toward selected families or custom motifs
-- `themes.focus.visual`: Visual
+- `themes.focus.visual`: Visual only
 - `themes.focus.gentle`: Gentle
 - `themes.focus.focused`: Focused
 - `themes.focus.strict`: Strict
@@ -51,8 +51,8 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 ## Left Rail · Sound
 
 - `sound.instrumentation`: Instrumentation
-- `sound.palette.bayreuth`: Bayreuth Pit
-- `sound.palette.moog`: Switched-On Wagner
+- `sound.palette.bayreuth`: Orchestral
+- `sound.palette.moog`: Minimoog (Wendy Carlos)
 - `sound.palette.organ`: Cathedral Organ
 - `sound.voices`: Voices
 - `sound.voices.solo`: Solo
@@ -62,11 +62,11 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `sound.pedalTitle`: Sustained deep tonic pedal drone
 - `sound.quality`: Quality
 - `sound.quality.auto`: Auto
-- `sound.quality.autoEco`: Auto (Eco)
+- `sound.quality.autoEco`: Auto (Lo-res)
 - `sound.quality.full`: Full (Desktop)
 - `sound.quality.fullShort`: Full
-- `sound.quality.eco`: Eco (Mobile)
-- `sound.quality.ecoShort`: Eco
+- `sound.quality.eco`: Lo-res (Mobile)
+- `sound.quality.ecoShort`: Lo-res
 
 ## Left Rail · Fine-Tune
 
@@ -78,7 +78,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `tune.atmosphere.twilight`: Twilight
 - `tune.tempo`: Tempo
 - `tune.persistence`: Persistence
-- `tune.persistenceTitle`: Average time a motif stays before crossfading to another
+- `tune.persistenceTitle`: Average time a motif stays before transitioning to another
 - `tune.persistence.brief`: Brief
 - `tune.persistence.flowing`: Flowing
 - `tune.persistence.hypnotic`: Hypnotic
@@ -89,7 +89,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `tune.variation.organic`: Organic
 - `tune.variation.wild`: Wild
 - `tune.mix`: Mix
-- `tune.mix.depth`: Depth (Murch)
+- `tune.mix.depth`: Layered (Foreground/Background)
 - `tune.mix.ensemble`: Ensemble (Equal)
 - `tune.transitions`: Transitions
 - `tune.transitions.dovetail`: Wagnerian Pivot
@@ -110,7 +110,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `perform.crossfade`: Crossfade
 - `perform.crossfadeTitle`: Trigger a crossfade to a new motif now
 - `perform.modulate`: Modulate
-- `perform.modulateTitle`: Modulate to a new Wagnerian key now
+- `perform.modulateTitle`: Modulate to a new key now
 - `perform.volume`: Volume
 - `nowPlaying.heading`: Now Playing
 - `nowPlaying.lead`: Lead
@@ -140,16 +140,16 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `selectorName`: Wagner · The Ring Cycle (148)
 - `title`: The Endless Ring
 - `tagline`: If you love the Ring Cycle but just wish it was longer
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: The Festspielhaus pit is silent. Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Rhine Pedal
 - `journey.markov`: Full Ring Markov
 - `journey.rheingold`: Das Rheingold
 - `journey.walkure`: Die Walküre
 - `journey.siegfried`: Siegfried
 - `journey.gotterdammerung`: Götterdämmerung
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.nature`: Nature & Rhine
 - `family.forest`: Forest & Bird
 - `family.gods`: Gold & Gods
@@ -159,10 +159,10 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 ### bach
 - `selectorName`: Bach · The 48, Fugues & Suites (121)
 - `title`: Endless Bach
-- `tagline`: If you love Baroque counterpoint but just wish the fugue never ended
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `tagline`: Non-stop JSB
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Organ Pedal
 - `journey.markov`: Contrapuntal Match
 - `journey.stretto`: Fugue Stretto (5th Answer)
@@ -170,7 +170,7 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `journey.counterpoint`: Art of Fugue & Organ
 - `journey.instrumental`: Brandenburg, Goldberg & Solo
 - `journey.sacred`: Sacred & Chorales
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.preludes`: Preludes & Arias
 - `family.fugues`: Fugues & Inventions
 - `family.organ`: Organ & Ricercars
@@ -181,17 +181,17 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 ### mahler
 - `selectorName`: Mahler · Symphonies 1–10 & Lieder (60)
 - `title`: Endless Mahler
-- `tagline`: If you love Mahler’s symphonies but just wish they were longer
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `tagline`: If you love Mahler’s symphonies but wish they were longer
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Naturlaut Pedal
 - `journey.markov`: Full Mahler Markov
 - `journey.early`: Wunderhorn (Sym. 1–4)
 - `journey.middle`: Middle Instrumental (Sym. 5–7)
 - `journey.late`: Late & Farewell (Sym. 8–10 & Lied)
 - `journey.adagios`: Adagios & Orchestral Lieder
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.nature`: Nature & Bells
 - `family.transcendence`: Light & Adagio
 - `family.heroic`: Brass & Triumph
@@ -202,16 +202,16 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `selectorName`: Stravinsky · Psalms, Ballets & Apollo (60)
 - `title`: Endless Stravinsky
 - `tagline`: Symphony of Psalms, Rite, Firebird, Petrushka & Apollo—in perpetual motion
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Bass Drone
 - `journey.markov`: Full Stravinsky Markov
 - `journey.psalms`: Symphony of Psalms (14)
 - `journey.rite`: The Rite of Spring
 - `journey.ballets`: Russian Ballets
 - `journey.neoclassical`: Psalms & Neoclassical
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.psalms`: Symphony of Psalms
 - `family.rite`: Rite of Spring
 - `family.firebird`: The Firebird
@@ -223,16 +223,16 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 - `selectorName`: Tchaikovsky · Ballets & Symphonies (56)
 - `title`: Endless Tchaikovsky
 - `tagline`: Ballets, waltzes, and Russian symphonic drama—in perpetual motion
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Orchestral Pedal
 - `journey.markov`: Full Tchaikovsky Markov
 - `journey.ballets`: The Three Ballets (30)
 - `journey.nutcracker`: The Nutcracker
 - `journey.waltzes`: Imperial Waltzes & Dances
 - `journey.symphonies`: Symphonies & Overtures
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.nutcracker`: The Nutcracker
 - `family.swan`: Swan Lake
 - `family.beauty`: Sleeping Beauty
@@ -242,17 +242,17 @@ UI labels, dropdown options, tooltips, composer titles/taglines, hero prompts, a
 ### impressionism
 - `selectorName`: Debussy & Ravel · Impressionism (56)
 - `title`: Endless Impressionism
-- `tagline`: Debussy & Ravel—moonlight, waves, and shimmering chords without end
-- `heroCta`: Enter the Ring
-- `heroHint`: Click any motif on the ring to summon it into the orchestra
-- `emptyNote`: The Festspielhaus pit is silent. Press **Enter the Ring** or click any motif on the circle.
+- `tagline`: Debussy & Ravel—endless shimmering
+- `heroCta`: Begin
+- `heroHint`: Click any motif on the ring to play it
+- `emptyNote`: Press **Begin** or click any motif on the circle.
 - `pedalLabel`: Sea & Bell Pedal
 - `journey.markov`: Full Debussy & Ravel
 - `journey.debussy`: Debussy Only (30)
 - `journey.ravel`: Ravel Only (26)
 - `journey.water`: Water, Sea & Moonlight
 - `journey.dances`: Waltzes, Boléro & Dances
-- `journey.free`: Free Atmosphere
+- `journey.free`: Free Selection
 - `family.debussy_orch`: Debussy Orchestral
 - `family.debussy_piano`: Debussy Piano & Flute
 - `family.ravel_orch`: Ravel Orchestral & Ballet
@@ -276,15 +276,17 @@ A full staging of Richard Wagner’s Der Ring des Nibelungen takes roughly fifte
 
 ### Section: How It Works
 
-Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments, Switched-On Wagner (a Minimoog-inspired analog synth), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.
+Every note is synthesized live in your browser using pure Web Audio—switchable on the fly between poorly synthesized orchestral instruments, Switched-On Wagner (a Minimoog-inspired analog synth, à la Wendy Carlos), and Cathedral Organ. Motifs are chosen using a Markov chain and scene co-occurrence map trained on all 37 scenes of the Ring, joined by common-tone Wagnerian pivot modulations and phrase-end dovetailing.
+
+The Ring was the motivation for this—Bach and Stravinsky are more or less failed experiments (why don’t they work? I have theories). Mahler is the other fairly successful one—which probably says something about 19th-century composition. (They wrote video game music.)
 
 ### Section: Playing the Constellation
 
-Click any star on the ring (or search the 148 Motifs index) to summon a motif into the mix. Shift+Click stars—or toggle family pills in the top-right—to build a Focus pool, then dial the Focus slider from loose inspiration to strict repetition. Pin any active motif with ★ or click its instrument tag to re-orchestrate it live.
+Click any star on the ring (or search the motif index) to bring a motif into the mix. Shift+Click stars—or toggle family pills in the Themes panel—to build a Focus pool, then dial the Focus slider from loose inspiration to strict repetition. Pin any active motif with ★ or click its instrument tag to re-orchestrate it live.
 
 ### Section: Credits & Sources
 
-Music by Richard Wagner (1848–1874, public domain). Core motif numbering and taxonomy adapted from Deryck Cooke’s An Introduction to Der Ring des Nibelungen, combined with public muscript transcriptions from Peter Billam’s Ring leitmotif archive.
+All music is public domain. Core motif numbering and taxonomy adapted from Deryck Cooke’s An Introduction to Der Ring des Nibelungen, combined with public muscript transcriptions from Peter Billam’s Ring leitmotif archive.
 
 ### Section: Part of the Spiderhats Universe of Unnecessary Content
 
