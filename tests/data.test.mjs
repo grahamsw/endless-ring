@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ABOUT_CONTENT, splitTextWithLinks } from '../src/ui/aboutContent.js';
+import { ABOUT_CONTENT, splitParagraphs, splitTextWithLinks } from '../src/ui/aboutContent.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const motives = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/motives.json'), 'utf8'));
@@ -123,6 +123,13 @@ test('About & Contact content and index.html modal hooks are well-formed', () =>
   assert.ok(link, 'expected spiderhats.com to be parsed as a link');
   assert.equal(link.href, 'https://spiderhats.com');
   assert.equal(link.label, 'spiderhats.com');
+
+  assert.deepEqual(splitParagraphs('A\n\nB\n\n\nC'), ['A', 'B', 'C']);
+  const howItWorks = ABOUT_CONTENT.sections.find((s) => s.heading === 'How It Works');
+  assert.ok(howItWorks, 'expected How It Works section in ABOUT_CONTENT');
+  const howItWorksParas = splitParagraphs(howItWorks.body);
+  assert.equal(howItWorksParas.length, 2, 'expected How It Works to contain 2 paragraphs');
+  assert.ok(howItWorksParas.every((p) => p.length > 0), 'expected non-empty paragraphs');
 });
 
 test('all pluggable packs (ring, bach, mahler, stravinsky, tchaikovsky, impressionism) pass motif & transition integrity checks', () => {
